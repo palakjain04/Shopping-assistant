@@ -1,0 +1,66 @@
+openapi: 3.0.0
+info:
+  title: search_catalog
+  version: 1.0.0
+  description: Plain-language search for vague, style or gift requests (Agent Search index).
+servers:
+  - url: https://__REGION__-__PROJECT_ID__.cloudfunctions.net
+paths:
+  /search_catalog:
+    post:
+      operationId: search_catalog
+      summary: Plain-language search for vague, style or gift requests (Agent Search index).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [query]
+              properties:
+                query: {type: string, description: "The shopper's words"}
+                price_max: {type: number}
+                bike_model: {type: string, enum: ["classic-350", "goan-classic-350", "bullet-350", "classic-650", "hunter-350", "guerrilla-450", "interceptor-650", "continental-gt-650", "meteor-350", "super-meteor-650", "shotgun-650", "himalayan-450", "scram-440", "bear-650"]}
+                gender: {type: string, enum: ["men", "women"]}
+                gift: {type: boolean}
+                limit: {type: integer, minimum: 1, maximum: 20}
+      responses:
+        "200":
+          description: Tool result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  results:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: string}
+                        name: {type: string}
+                        category: {type: string}
+                        gender: {type: string}
+                        price: {type: number, description: "Price in INR. Quote exactly."}
+                        mrp: {type: number}
+                        discountPct: {type: number}
+                        rating: {type: number}
+                        colors: {type: array, items: {type: string}}
+                        sizesInStock: {type: array, items: {type: string}}
+                        certification: {type: string, nullable: true}
+                        waterproof: {type: boolean}
+                        fitment: {type: string}
+                        compatibleBikes: {type: array, items: {type: string}}
+                        lowStock: {type: boolean}
+                        features: {type: array, items: {type: string}}
+                  total: {type: integer}
+                  relaxed: {type: array, items: {type: string}, description: "Filters dropped because nothing matched. If not empty, tell the shopper there was no exact match."}
+                  source: {type: string}
+        "400":
+          description: Bad input. Read `error` and fix the arguments.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error: {type: string}

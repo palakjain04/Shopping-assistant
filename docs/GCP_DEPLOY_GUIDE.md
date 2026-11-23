@@ -3,7 +3,9 @@
 Who this is for: you, on the machine that has Google Cloud access, after the code has been pushed to GitHub.
 Where to run it: **Google Cloud Shell** in the browser (console.cloud.google.com, then the `>_` icon at the top right). It already has `gcloud`, `git`, Node and Python, so you install nothing on that machine.
 
-> Status: written before the build. The order of steps and the console clicks are final. File and folder names marked *(build)* are produced during the build, and this guide is updated at the end of each milestone so it matches the repo exactly.
+> Status: steps 1-9 match the repo (M3 prep done). Step 10 (store front on Cloud Run) is finalised in M5.
+>
+> Original note: written before the build. The order of steps and the console clicks are final. File and folder names marked *(build)* are produced during the build, and this guide is updated at the end of each milestone so it matches the repo exactly.
 
 ---
 
@@ -118,9 +120,10 @@ gcloud services enable dialogflow.googleapis.com discoveryengine.googleapis.com 
 ## 5. Upload the catalog
 
 ```bash
-python3 scripts/validate_data.py          # (build) must print 0 errors
+python3 scripts/validate_data.py          # must end with "0 errors"
+python3 scripts/build_jsonl.py            # rebuilds data/catalog_jsonlines.json
 gcloud storage buckets create gs://$BUCKET --location=$REGION
-gcloud storage cp data/catalog_jsonlines.json gs://$BUCKET/   # (build) file name
+gcloud storage cp data/catalog_jsonlines.json gs://$BUCKET/
 ```
 
 ---
@@ -136,19 +139,16 @@ Console, **AI Applications** (search "AI Applications" in the top bar):
    - Import: single file, synchronisation **one time**.
    - Tick **Exclude from generative AI features**.
    - Name: `re-catalog`.
-4. Copy the **data store ID** (looks like `re-catalog_1234567890`). Put it in `scripts/env.sh` as `CATALOG`, then `source scripts/env.sh` again.
-5. Apply the schema (makes fields searchable and retrievable):
+4. Copy the **data store ID** (looks like `re-catalog_1234567890`) into `scripts/env.sh` as `CATALOG`, then `source scripts/env.sh` again.
+   Optional: copy the **app ID** into `SEARCH_ENGINE_ID` (the function then searches the app instead of the data store).
+5. Apply the schema (makes the fields searchable and retrievable):
 ```bash
-curl -X PATCH \
-  -H "Authorization: Bearer $(gcloud auth print-access-token)" \
-  -H "Content-Type: application/json" \
-  -H "X-Goog-User-Project: $PROJECT_ID" \
-  "https://discoveryengine.googleapis.com/v1beta/projects/$PROJECT_ID/locations/global/collections/default_collection/dataStores/$CATALOG/schemas/default_schema" \
-  -d @scripts/datastore_schema.json        # (build)
+curl -X PATCH   -H "Authorization: Bearer $(gcloud auth print-access-token)"   -H "Content-Type: application/json"   -H "X-Goog-User-Project: $PROJECT_ID"   "https://discoveryengine.googleapis.com/v1beta/projects/$PROJECT_ID/locations/global/collections/default_collection/dataStores/$CATALOG/schemas/default_schema"   -d @scripts/datastore_schema.json
 ```
-6. Wait 10-15 minutes. In the app's **Preview** tab search `helmet`, `monsoon jacket`, `gloves`. Results must show name, price and description.
+   It returns a long-running operation. If it complains about a field, delete that field from `scripts/datastore_schema.json` and run it again.
+6. Wait 10-15 minutes. In the app's **Preview** tab search `helmet`, `monsoon jacket`, `gloves`. Results must show the title and description.
 
-Exit check: the 10 searches in `docs/SEARCH_TESTS.md` *(build)* return the expected items.
+Exit check: run the 10 searches in `docs/SEARCH_TESTS.md` in Preview and record pass/fail in that file.
 
 ---
 
@@ -157,8 +157,7 @@ Exit check: the 10 searches in `docs/SEARCH_TESTS.md` *(build)* return the expec
 ```bash
 gcloud iam service-accounts create $SERVICE_ACCOUNT_NAME --display-name="RE assistant tools"
 for r in roles/discoveryengine.viewer roles/dialogflow.client roles/logging.logWriter; do
-  gcloud projects add-iam-policy-binding $PROJECT_ID \
-    --member="serviceAccount:$FUNCTIONS_SERVICE_ACCOUNT" --role="$r"
+  gcloud projects add-iam-policy-binding $PROJECT_ID     --member="serviceAccount:$FUNCTIONS_SERVICE_ACCOUNT" --role="$r"
 done
 ```
 
@@ -166,47 +165,43 @@ done
 
 ## 8. Deploy the tool functions
 
-Order matters: deploy, then copy the URL into env.sh, then the next one.
+All four functions share one folder (`functions/`): the same code, deployed four times with different entry points. The script copies the catalog JSON in, deploys, then prints the URLs.
 
 ```bash
 source scripts/env.sh
-bash functions/deploy_all.sh              # (build) deploys search_products, search_catalog, get_product, store_info
+bash functions/deploy_all.sh                 # all four (about 2-3 min each)
+bash functions/deploy_all.sh get_product     # or just one, after a change
 ```
 
-What the script runs for each function (for reference):
+The tools stay **private** (`--no-allow-unauthenticated`): only you and the agent can call them. Check them with your own identity token:
+
 ```bash
-gcloud functions deploy search_products --gen2 --region=$REGION \
-  --runtime=python312 --source=functions/search_products --entry-point=main \
-  --trigger-http --service-account=$FUNCTIONS_SERVICE_ACCOUNT \
-  --set-env-vars=PROJECT_ID=$PROJECT_ID,SEARCH_DATASTORE_LOCATION=$SEARCH_DATASTORE_LOCATION,CATALOG=$CATALOG \
-  --min-instances=0 --max-instances=3 --no-allow-unauthenticated
+bash functions/smoke_test.sh
 ```
 
-The tools stay **private**: only the agent may call them (step 9.3). Test them with your own identity token:
+It runs 9 checks: gender filter, budget, pink-boots relax, gift under budget, Agent Search in use, compare, Ladakh bundle, delivery, and a bad-input 400. All must say PASS. The "uses Agent Search" check fails if `CATALOG` was empty at deploy time or indexing hasn't finished; the function then quietly falls back to local ranking, so nothing breaks.
+
+A single manual call, if you want to see the JSON:
 ```bash
 URL=$(gcloud functions describe search_products --region=$REGION --gen2 --format="value(serviceConfig.uri)")
-curl -s -X POST "$URL" \
-  -H "Authorization: Bearer $(gcloud auth print-identity-token)" \
-  -H "Content-Type: application/json" \
-  -d '{"query":"monsoon jacket","bike_model":"Himalayan","price_max":9000}' | python3 -m json.tool
+curl -s -X POST "$URL" -H "Authorization: Bearer $(gcloud auth print-identity-token)"   -H "Content-Type: application/json"   -d '{"category":"Riding Jackets","waterproof":true,"price_max":9000,"bike_model":"himalayan-450"}' | python3 -m json.tool
 ```
 
-Exit check: each tool returns correct JSON in under ~2 s (warm), and a clear error message for bad input (e.g. `{"price_max":"abc"}`).
+Exit check: `smoke_test.sh` prints `9 passed, 0 failed`.
+
+Logs: Console -> Cloud Run -> pick the function -> Logs. Each call logs one line `{"tool": ..., "status": ..., "ms": ...}`.
 
 ---
 
 ## 9. Create the agent
 
-### 9.1 Create and restore
-1. Console -> **Conversational Agents** (dialogflow.cloud.google.com/cx or the "Agent Builder / Conversational Agents" page).
-2. **Create agent** -> **Build your own** -> name `re-gear-agent`, location **asia-south1**, time zone Asia/Kolkata, language English.
-3. Agent settings -> **Restore** -> upload `agent/re-gear-agent.zip` *(build)*. This brings the playbook, instructions and the three tools.
+Follow **`agent/README.md`**. It walks through the console clicks: create the agent, paste the playbook, add the four OpenAPI tools and two function tools, choose the model, test in the simulator, then export the agent zip into the repo.
 
-### 9.2 Pick the model
-Agent settings -> **Generative AI** -> model: choose the newest Gemini listed that is **not 2.5** (2.5 retires 23 Dec 2026). Write the exact model name in `docs/HANDOVER.md`.
-
-### 9.3 Point the tools at your functions
-For each tool (Tools tab): open it, replace the server URL in the OpenAPI schema with your function URL, and set **Authentication -> Service agent auth -> ID token**. Then give the Dialogflow service agent permission to call the functions:
+Before you start, render the tool specs with your project id and region:
+```bash
+bash scripts/render_agent_tools.sh           # writes agent/build/*.yaml
+```
+and let the agent call the private functions:
 ```bash
 PROJECT_NUMBER=$(gcloud projects describe $PROJECT_ID --format="value(projectNumber)")
 DF_AGENT="service-${PROJECT_NUMBER}@gcp-sa-dialogflow.iam.gserviceaccount.com"
@@ -214,9 +209,9 @@ for f in search_products search_catalog get_product store_info; do
   gcloud functions add-invoker-policy-binding $f --region=$REGION --member="serviceAccount:$DF_AGENT"
 done
 ```
+(If this says the service agent doesn't exist, create the agent first (agent/README.md step 1), then run it again.)
 
-### 9.4 Test in the simulator
-Run the 10 hand-written conversations in `docs/CONVERSATIONS.md` *(build)*. Each must call the right tool and invent nothing (check every price against the tool result).
+Exit check: the 10 conversations in `docs/CONVERSATIONS.md` work in the simulator, with the right tool calls and no invented facts.
 
 ---
 
@@ -247,13 +242,11 @@ If `gcloud run deploy --source` is denied: you are missing `roles/serviceusage.s
 
 ```bash
 gcloud run services update shop --region=$REGION --min-instances=1
-for f in search_products search_catalog get_product store_info; do
-  gcloud functions deploy $f --gen2 --region=$REGION --min-instances=1 --source=functions/$f --update-env-vars=X=1
-done
+MIN_INSTANCES=1 bash functions/deploy_all.sh
 ```
 - Run every prompt in `docs/TEST_PROMPTS.md` on the public URL; recheck every price in confirmations.
 - Record the backup video.
-- After the demo, set min-instances back to 0 (same commands with `0`).
+- After the demo, set min-instances back to 0: `gcloud run services update shop --region=$REGION --min-instances=0` and `bash functions/deploy_all.sh`.
 
 ---
 

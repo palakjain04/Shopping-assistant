@@ -1,0 +1,44 @@
+openapi: 3.0.0
+info:
+  title: store_info
+  version: 1.0.0
+  description: Demo offers, or a delivery check for a pincode.
+servers:
+  - url: https://__REGION__-__PROJECT_ID__.cloudfunctions.net
+paths:
+  /store_info:
+    post:
+      operationId: store_info
+      summary: Demo offers, or a delivery check for a pincode.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [type]
+              properties:
+                type: {type: string, enum: ["offers", "delivery"]}
+                pincode: {type: string, description: "6 digits, for type delivery"}
+      responses:
+        "200":
+          description: Tool result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  type: {type: string}
+                  offers: {type: array, items: {type: object}}
+                  pincode: {type: string}
+                  valid: {type: boolean}
+                  result: {type: object, nullable: true, description: "city, state, deliverable, days, cod"}
+                  note: {type: string}
+        "400":
+          description: Bad input. Read `error` and fix the arguments.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error: {type: string}

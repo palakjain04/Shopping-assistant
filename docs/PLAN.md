@@ -29,7 +29,7 @@ Cloud Run "shop" (Next.js server)
 ## Repo layout
 ```
 web/            Next.js app (App Router, TS) – pages, components, lib/assistant/*, Dockerfile
-functions/      search_products, search_catalog, get_product, store_info (Python 3.12) + deploy_all.sh
+functions/      main.py (4 entry points) + logic.py (port of the TS tools) + deploy_all.sh, smoke_test.sh, tests/
 agent/          playbook text, tool OpenAPI specs, exported re-gear-agent.zip
 data/           products.json, offers.json, sizeGuides.json, bikes.json, pincodes.json, profiles.json,
                 catalog_jsonlines.json (generated), DATA.md
@@ -78,12 +78,14 @@ The storefront comes before the GCP layers (unlike the earlier build) because th
 - [x] Mock passes the 18 TEST_PROMPTS
 
 **M3: Index + tools** (GCP machine, guide §5-8)
-- [ ] Bucket + upload; data store + schema; preview searches
-- [ ] Deploy 4 functions privately; curl tests
+- [x] Prep (here): functions/ (4 tools, one codebase), 29 local tests, 39/39 parity with the mock tools, deploy_all.sh, smoke_test.sh, datastore_schema.json
+- [ ] Bucket + upload; data store + schema; preview searches (you)
+- [ ] Deploy 4 functions privately; smoke_test.sh 9/9 (you)
 
 **M4: Agent** (guide §9)
+- [x] Prep (here): agent/playbook.md, OpenAPI specs, function-tool schemas, agent/README.md console steps
 - [ ] Spike: confirm the tool trace in `detectIntent` (else use `[[id]]` markers)
-- [ ] Playbook + tools + function tools; model newer than 2.5
+- [ ] Playbook + tools + function tools; model newer than 2.5 (you, following agent/README.md)
 - [ ] 10 conversations pass in the simulator; export zip into `agent/`
 
 **M5: Connect + deploy** (guide §10)

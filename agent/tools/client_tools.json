@@ -1,0 +1,37 @@
+{
+  "_comment": "Function tools for Conversational Agents. They are NOT called by the agent's servers: the shop backend receives the call in the detectIntent response, checks stock in the catalog, tells the browser to update the cart, and returns the result to the agent. Paste each inputSchema / outputSchema into Tools -> Create -> Type: Function.",
+  "add_to_cart": {
+    "description": "Add a product to the shopper's demo bag. Confirm to the shopper ONLY when the result has ok: true.",
+    "inputSchema": {
+      "type": "object",
+      "required": ["id", "size", "color"],
+      "properties": {
+        "id": { "type": "string", "description": "Product id from a tool result, e.g. RE-JKT-001" },
+        "size": { "type": "string", "description": "One of the product's sizesInStock" },
+        "color": { "type": "string", "description": "One of the product's colors" },
+        "qty": { "type": "integer", "minimum": 1, "maximum": 5 }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "ok": { "type": "boolean" },
+        "reason": { "type": "string", "description": "unknown_product | invalid_size | invalid_color | out_of_stock | limit" },
+        "inStockSizes": { "type": "array", "items": { "type": "string" } },
+        "price": { "type": "number" }
+      }
+    }
+  },
+  "add_to_wishlist": {
+    "description": "Save a product to the shopper's wishlist.",
+    "inputSchema": {
+      "type": "object",
+      "required": ["id"],
+      "properties": { "id": { "type": "string" } }
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": { "ok": { "type": "boolean" } }
+    }
+  }
+}

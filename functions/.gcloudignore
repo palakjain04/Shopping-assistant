@@ -1,0 +1,6 @@
+tests/
+__pycache__/
+*.pyc
+.gcloudignore
+deploy_all.sh
+smoke_test.sh

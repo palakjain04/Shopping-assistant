@@ -1,0 +1,52 @@
+openapi: 3.0.0
+info:
+  title: get_product
+  version: 1.0.0
+  description: Product details, comparison of 2-3 ids, complete-the-kit, a layered bundle for a goal, or a size guide.
+servers:
+  - url: https://__REGION__-__PROJECT_ID__.cloudfunctions.net
+paths:
+  /get_product:
+    post:
+      operationId: get_product
+      summary: Product details, comparison of 2-3 ids, complete-the-kit, a layered bundle for a goal, or a size guide.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mode]
+              properties:
+                ids: {type: array, items: {type: string}, description: "Product ids from earlier results"}
+                mode: {type: string, enum: ["details", "compare", "complete_the_kit", "bundle", "size_guide"]}
+                goal: {type: string, enum: ["high-altitude", "monsoon", "city-summer", "starter"], description: "For mode bundle"}
+                gender: {type: string, enum: ["men", "women"]}
+                size: {type: string}
+                shoe_size: {type: string, description: "e.g. UK 9"}
+                bike_model: {type: string, enum: ["classic-350", "goan-classic-350", "bullet-350", "classic-650", "hunter-350", "guerrilla-450", "interceptor-650", "continental-gt-650", "meteor-350", "super-meteor-650", "shotgun-650", "himalayan-450", "scram-440", "bear-650"]}
+                budget: {type: number}
+                product_type: {type: string, enum: ["tops", "bottoms", "helmets", "gloves", "boots"], description: "For size_guide without an id"}
+      responses:
+        "200":
+          description: Tool result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  mode: {type: string}
+                  products: {type: array, items: {type: object}}
+                  base: {type: object, nullable: true}
+                  bundle: {type: object, description: "items (slot, product, size), total, mrpTotal, overBudget, droppedSlots"}
+                  key: {type: string, nullable: true}
+                  guide: {type: object, nullable: true}
+                  unknown: {type: array, items: {type: string}}
+        "400":
+          description: Bad input. Read `error` and fix the arguments.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error: {type: string}

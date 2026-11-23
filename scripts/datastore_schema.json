@@ -1,0 +1,30 @@
+{
+  "structSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "id": { "type": "string", "retrievable": true, "indexable": true },
+      "product_id": { "type": "string", "retrievable": true, "indexable": true },
+      "title": { "type": "string", "keyPropertyMapping": "title", "retrievable": true, "searchable": true },
+      "description": { "type": "string", "keyPropertyMapping": "description", "retrievable": true, "searchable": true },
+      "search_text": { "type": "string", "searchable": true, "retrievable": false },
+      "department": { "type": "string", "retrievable": true, "indexable": true, "searchable": true },
+      "category": { "type": "string", "retrievable": true, "indexable": true, "searchable": true },
+      "subcategory": { "type": "string", "retrievable": true, "indexable": true, "searchable": true },
+      "gender": { "type": "string", "retrievable": true, "indexable": true, "searchable": true },
+      "colors": { "type": "string", "retrievable": true, "searchable": true },
+      "sizes": { "type": "string", "retrievable": true, "searchable": true },
+      "season": { "type": "string", "retrievable": true, "searchable": true },
+      "rider_type": { "type": "string", "retrievable": true, "searchable": true },
+      "fits_bikes": { "type": "string", "retrievable": true, "searchable": true },
+      "certification": { "type": "string", "retrievable": true, "searchable": true },
+      "tags": { "type": "string", "retrievable": true, "searchable": true },
+      "image": { "type": "string", "retrievable": true },
+      "price": { "type": "number", "retrievable": true, "indexable": true },
+      "mrp": { "type": "number", "retrievable": true },
+      "rating": { "type": "number", "retrievable": true, "indexable": true },
+      "in_stock": { "type": "boolean", "retrievable": true, "indexable": true },
+      "waterproof": { "type": "boolean", "retrievable": true, "indexable": true }
+    }
+  }
+}
