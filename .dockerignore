@@ -1,0 +1,15 @@
+# Only web/ and data/ are needed to build the shop image
+**/node_modules
+**/.next
+**/.env*
+!web/.env.example
+.git
+reference
+BRAND_ASSETS
+docs
+functions
+agent
+scripts
+**/__pycache__
+*.md
+!web/**/*.md

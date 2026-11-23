@@ -89,9 +89,10 @@ The storefront comes before the GCP layers (unlike the earlier build) because th
 - [ ] 10 conversations pass in the simulator; export zip into `agent/`
 
 **M5: Connect + deploy** (guide §10)
-- [ ] Phase 6: `provider.ts` dialogflow mode, block builder, id validation
-- [ ] Access code + daily limit
-- [ ] Deploy `shop` to Cloud Run; run DEMO_SCRIPT on the public URL
+- [x] Phase 6: `provider.ts` dialogflow mode (v3beta1 detectIntent, tool trace -> blocks, catalog id/price validation, add_to_cart function-tool round trip, price guard, CHIPS line, page context, fallback to mock)
+- [x] Access code + daily limit
+- [x] Dockerfile + scripts/deploy_shop.sh; production build tested locally (272/272 mock, 22/22 dialogflow path with DIALOGFLOW_FAKE)
+- [ ] Deploy `shop` to Cloud Run; run DEMO_SCRIPT on the public URL (you)
 
 **M6: Test + handover** (Phase 9)
 - [ ] Grow TEST_PROMPTS to 50-100; score; fix

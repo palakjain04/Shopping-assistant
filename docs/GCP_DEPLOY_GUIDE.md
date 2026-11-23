@@ -3,7 +3,7 @@
 Who this is for: you, on the machine that has Google Cloud access, after the code has been pushed to GitHub.
 Where to run it: **Google Cloud Shell** in the browser (console.cloud.google.com, then the `>_` icon at the top right). It already has `gcloud`, `git`, Node and Python, so you install nothing on that machine.
 
-> Status: steps 1-9 match the repo (M3 prep done). Step 10 (store front on Cloud Run) is finalised in M5.
+> Status: steps 1-10 match the repo (M3 and M5 prep done, tested locally). Nothing here has run on Google Cloud yet.
 >
 > Original note: written before the build. The order of steps and the console clicks are final. File and folder names marked *(build)* are produced during the build, and this guide is updated at the end of each milestone so it matches the repo exactly.
 
@@ -217,24 +217,28 @@ Exit check: the 10 conversations in `docs/CONVERSATIONS.md` work in the simulato
 
 ## 10. Deploy the store front + chat (`shop`)
 
-The store front calls the agent from its server side (Dialogflow `detectIntent`), so the browser never sees project credentials and our own chat UI can draw carousels, comparisons and bundles.
+The store runs on Cloud Run as one container (the repo-root `Dockerfile`). Its server calls the agent with `detectIntent`, so the browser never sees project credentials, and our own chat UI draws the carousels, comparisons and bundles from the agent's tool results.
 
-1. Put the agent ID into env: Agent settings -> copy the agent ID -> add `export AGENT_ID=...` to `scripts/env.sh`, re-source.
-2. Deploy:
+1. Put the agent ID in `scripts/env.sh` (`AGENT_ID`, agent/README.md step 9) and run `source scripts/env.sh`.
+2. Deploy (Cloud Build builds the container; the first build takes about 5-8 minutes):
 ```bash
-bash web/deploy_shop.sh                   # (build)
+ACCESS_CODE=pick-a-code bash scripts/deploy_shop.sh
 ```
-which runs roughly:
+   It prints the public URL. The shop runs as `re-assistant-sa`, which already has `roles/dialogflow.client`.
+3. Open the URL on a laptop and a phone. The chat asks for the access code once per browser session.
+4. Run the full test set against the live site:
 ```bash
-gcloud run deploy shop --source=web --region=$REGION \
-  --service-account=$FUNCTIONS_SERVICE_ACCOUNT \
-  --set-env-vars=PROVIDER=dialogflow,PROJECT_ID=$PROJECT_ID,AGENT_LOCATION=$REGION,AGENT_ID=$AGENT_ID,ACCESS_CODE=<pick-one>,DAILY_MSG_LIMIT=60 \
-  --min-instances=0 --max-instances=3 --allow-unauthenticated
+BASE=<the URL> ACCESS_CODE=pick-a-code node scripts/run_test_prompts.mjs
 ```
-3. Open the printed URL on a laptop and a phone.
+   Some checks are worded for the mock (for example the exact clarifying question), so a few may differ with the real agent. Send me the output and I'll sort real problems from wording differences.
 
-If `--allow-unauthenticated` is blocked by org policy: ask the admin for an exception on the `shop` service only, or deploy without it and demo through `gcloud run services proxy shop --region=$REGION` (works only on your machine).
-If `gcloud run deploy --source` is denied: you are missing `roles/serviceusage.serviceUsageConsumer` or Cloud Build rights; ask for them (the earlier build had to fall back to a function here).
+Useful variations:
+- `PROVIDER=mock bash scripts/deploy_shop.sh`: deploy the store with the rule-based assistant (no agent needed), e.g. to show the UI before the agent is ready.
+- `PUBLIC=0 bash scripts/deploy_shop.sh`: private service. View it with `gcloud run services proxy shop --region=$REGION` (works only on your machine).
+- Logs: Console -> Cloud Run -> shop -> Logs. Each chat turn logs `[assistant] dialogflow answered in N ms tools=...`. If the agent fails, it logs the error and the shopper gets a mock answer instead (`mock-fallback`).
+
+If `--allow-unauthenticated` is blocked by org policy: ask the admin for an exception on the `shop` service only, or use `PUBLIC=0` as above.
+If `gcloud run deploy --source` is denied: you are missing `roles/serviceusage.serviceUsageConsumer`, `roles/cloudbuild.builds.editor` or `roles/artifactregistry.writer` (the earlier build had to fall back to a function here).
 
 ---
 
