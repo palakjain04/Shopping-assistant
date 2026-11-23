@@ -61,12 +61,12 @@ The storefront comes before the GCP layers (unlike the earlier build) because th
 ## Checklist (CLAUDE.md phases 0-9)
 
 **M1: Access, brief and data**
-- [ ] Phase 0: scaffold `web/` (Next.js, Tailwind, shadcn, Framer Motion, Embla, Zustand), `.env.example`, git init, .gitignore checked
+- [x] Phase 0: scaffold `web/` (Next.js, Tailwind, shadcn, Framer Motion, Embla, Zustand), `.env.example`, git init, .gitignore checked
 - [ ] Send the admin access request (GCP_DEPLOY_GUIDE §1.2)
 - [ ] Fill REQUIREMENTS.md (you)
-- [ ] Phase 2 data: products (60-80), offers, size guides, bikes, pincodes, profiles, DATA.md
-- [ ] `validate_data.py` + `build_jsonl.py`
-- [ ] docs/CONVERSATIONS.md (10) and docs/SEARCH_TESTS.md (10)
+- [x] Phase 2 data: products (60-80), offers, size guides, bikes, pincodes, profiles, DATA.md
+- [x] `validate_data.py` + `build_jsonl.py` (+ `make_placeholders.py`)
+- [x] docs/CONVERSATIONS.md (10) and docs/SEARCH_TESTS.md (10)
 
 **M2: Storefront + mock assistant**
 - [ ] Phase 1 design system: tokens, fonts, buttons, pills, swatches, card
@@ -108,4 +108,4 @@ Plan for about Rs. 500 to 1,000 per month (5 to 10 USD) once credits end. Set a 
 ## Tracker
 | Task | Owner | Deliverable | Status | % |
 |---|---|---|---|---|
-| M1 Access, brief and data | Claude + you | data + brief | not started | 0 |
+| M1 Access, brief and data | Claude + you | data + brief | built; waiting on access request + REQUIREMENTS | 70 |
