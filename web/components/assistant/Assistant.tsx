@@ -137,11 +137,16 @@ function Panel({ onClose }: { onClose: () => void }) {
         className="fixed inset-0 z-50 flex flex-col bg-white md:inset-y-0 md:right-0 md:left-auto md:w-[min(720px,100vw)] md:shadow-2xl"
       >
         <header className="flex items-start justify-between gap-4 px-5 pt-5 md:px-10 md:pt-8">
-          <h2 className="flex items-start text-[26px] font-bold tracking-tight md:text-[30px]">
-            {ASSISTANT_NAME}
-            <Sparkles className="ml-1 size-5 text-re-red" />
-            <span className="t-eyebrow ml-1.5 -translate-y-1 text-[9px] text-mute">Demo</span>
-          </h2>
+          <div className="flex items-center gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/re-logo.avif" alt="Royal Enfield" width={1288} height={182} className="h-[18px] w-auto md:h-5" />
+            <span aria-hidden className="h-7 w-px bg-line" />
+            <h2 className="flex items-start text-[24px] font-bold tracking-tight md:text-[28px]">
+              {ASSISTANT_NAME}
+              <Sparkles className="ml-1 size-5 text-re-red" />
+              <span className="t-eyebrow ml-1.5 -translate-y-1 text-[9px] text-mute">Demo</span>
+            </h2>
+          </div>
           <div className="flex items-center gap-5 pt-1.5">
             {messages.length > 0 && (
               <button type="button" onClick={clear} disabled={streaming} className="text-[15px] underline underline-offset-2 disabled:opacity-40">Clear chat</button>
@@ -195,8 +200,9 @@ function Welcome({ compact }: { compact: boolean }) {
     <div>
       <div className="on-dark relative isolate overflow-hidden bg-bar px-6 py-7 text-white">
         <Image src="/art/assistant.svg" alt="" fill unoptimized className="-z-10 object-cover opacity-70" />
-        <Sparkles className="size-6 text-re-red" />
-        <p className="font-serif mt-3 text-[28px] leading-tight md:text-[32px]">Describe the ride.<br />We&apos;ll find the gear.</p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/re-logo-white.webp" alt="Royal Enfield" width={238} height={45} className="h-6 w-auto" />
+        <p className="font-serif mt-4 text-[28px] leading-tight md:text-[32px]">Describe the ride.<br />We&apos;ll find the gear.</p>
         <p className="mt-2 text-[15px] text-white/85">Bike, route, weather, budget: say it like you would to a store expert.</p>
       </div>
       <p className="mt-6 text-[16px] leading-relaxed">{WELCOME_TEXT}</p>

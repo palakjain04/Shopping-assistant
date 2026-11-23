@@ -21,12 +21,18 @@ Two RE surfaces appear in the screenshots, and the demo uses both:
 | `mist` | `#F2F2F2` | Pincode input, offer cards |
 | `line` | `#E3E3E3` | Nav divider, card and accordion rules |
 | `mute` | `#6B6B6B` | Struck-through MRP, filter counts |
-| `re-red` | `#D7261E` | Wordmark, KNOW MORE / EXPLORE links, active-nav underline glow |
+| `re-red` | `#DA281C` (sampled from the logo) | Wordmark, KNOW MORE / EXPLORE links, active-nav underline glow |
 | `sale-red` | `#E0261C` | "Sale" badge, "Only 3 left!" |
 | `gold` | `#E3A21A` | "Book a test ride" text on dark (accent CTA) |
 | `ok-green` | `#1E8E3E` | Delivery available (ours, not in screenshots) |
 
 Contrast: red on white and gold on `#3A3A3A` are checked in Phase 1. Gold is used for large text only.
+
+## 1b. Logo
+Client-approved files in /BRAND_ASSETS, served from `web/public/brand/`:
+- `re-logo.avif`: red wordmark, 1288x182, transparent. Used in the header, footer, mobile menu and chat panel header.
+- `re-logo-white.webp`: white wordmark, 238x45. Used on photo overlays (the chat welcome banner).
+- A "Gear store / Demo" label always sits beside the logo. Minimum height is 18px; no recolouring, stretching or effects.
 
 ## 2. Typography
 

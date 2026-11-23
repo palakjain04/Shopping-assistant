@@ -4,19 +4,41 @@ import { cn } from "@/lib/utils";
 import { formatINR, formatINRShort } from "@/lib/format";
 import { swatchFor } from "@/lib/catalog";
 
-/** Placeholder wordmark until the client-approved logo is confirmed (see BRAND_ASSETS). */
-export function Logo({ className, tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
+/**
+ * Client-approved Royal Enfield wordmark (BRAND_ASSETS). Red on dark by default,
+ * white for photo overlays. "Gear store · demo" keeps the demo labelling visible.
+ */
+export function Logo({
+  className,
+  variant = "red",
+  size = "md",
+  label = true,
+  tone = "light",
+}: {
+  className?: string;
+  variant?: "red" | "white";
+  size?: "sm" | "md" | "lg";
+  label?: boolean;
+  tone?: "light" | "dark";
+}) {
+  const h = size === "sm" ? "h-[18px]" : size === "lg" ? "h-9" : "h-[22px] md:h-7";
   return (
-    <Link href="/" aria-label="Gear store home (demo)" className={cn("group inline-flex items-baseline gap-2", className)}>
-      <span
-        className={cn(
-          "font-serif text-[26px] leading-none font-bold tracking-[0.04em]",
-          tone === "light" ? "text-white" : "text-ink",
-        )}
-      >
-        RE<span className="text-re-red">·</span>GEAR
-      </span>
-      <span className={cn("t-eyebrow hidden sm:inline", tone === "light" ? "text-white/55" : "text-mute")}>Demo store</span>
+    <Link href="/" aria-label="Royal Enfield gear store (demo), home" className={cn("group inline-flex items-center gap-3", className)}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- tiny brand file, no optimisation needed */}
+      <img
+        src={variant === "red" ? "/brand/re-logo.avif" : "/brand/re-logo-white.webp"}
+        alt="Royal Enfield"
+        width={variant === "red" ? 1288 : 238}
+        height={variant === "red" ? 182 : 45}
+        className={cn("w-auto", h)}
+      />
+      {label && (
+        <span className={cn("t-eyebrow hidden border-l pl-3 leading-tight sm:inline", tone === "light" ? "border-white/25 text-white/70" : "border-black/20 text-mute")}>
+          Gear store
+          <br />
+          <span className="text-gold">Demo</span>
+        </span>
+      )}
     </Link>
   );
 }

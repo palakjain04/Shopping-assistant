@@ -4,6 +4,7 @@ STACK DECISION (2026-11-23, overrides anything below that conflicts)
 - PROVIDER=dialogflow | mock. OpenRouter is no longer the primary path; keep it only as an optional fallback if the user asks.
 - Hosting: Cloud Run service "shop" (not Vercel).
 - This machine has no GCP access. Build and test in mock mode here; the user deploys from another machine via GitHub using docs/GCP_DEPLOY_GUIDE.md. Keep that guide current after each milestone.
+- Brand: the user asked (2026-11-23) to use the logo files in /BRAND_ASSETS clearly. Red wordmark (re-logo.avif) on dark/white UI, white wordmark (logo.webp) on photo overlays; brand red #da281c is sampled from it. Keep a visible "Demo" label next to the logo. Product images remain placeholders.
 - Design reference: the store pages follow royalenfield.store (white body, black top bar, condensed type), the menus/hero follow royalenfield.com (dark). See DESIGN_NOTES.md.
 
 ROLE
