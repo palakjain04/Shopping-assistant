@@ -68,13 +68,82 @@ def card(p: dict, dark: bool) -> str:
 """
 
 
+def landscape(w: int, h: int, sky_top: str, sky_bottom: str, ridge: list[str], label: str = "") -> str:
+    """Original layered-mountain artwork used for hero, tiles and stories."""
+    layers = []
+    for i, col in enumerate(ridge):
+        base = h * (0.45 + i * 0.13)
+        pts = []
+        steps = 9
+        for s in range(steps + 1):
+            x = w * s / steps
+            amp = h * (0.16 - i * 0.03)
+            y = base - amp * (0.5 + 0.5 * ((s * (37 + i * 11)) % 7) / 6)
+            pts.append(f"{x:.0f},{y:.0f}")
+        layers.append(f'<polygon points="0,{h} {" ".join(pts)} {w},{h}" fill="{col}"/>')
+    road = (f'<path d="M{w*0.46:.0f} {h} C {w*0.5:.0f} {h*0.85:.0f}, {w*0.52:.0f} {h*0.78:.0f}, {w*0.56:.0f} {h*0.72:.0f}" '
+            f'stroke="#d9cdb4" stroke-opacity="0.35" stroke-width="{w*0.012:.0f}" fill="none"/>')
+    text = (f'<text x="{w-24}" y="36" text-anchor="end" font-family="Arial, sans-serif" font-size="18" '
+            f'fill="#ffffff" fill-opacity="0.55">{html.escape(label)}</text>') if label else ""
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated mountain road (demo artwork)">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{sky_top}"/><stop offset="1" stop-color="{sky_bottom}"/></linearGradient></defs>
+  <rect width="{w}" height="{h}" fill="url(#sky)"/>
+  <circle cx="{w*0.72:.0f}" cy="{h*0.28:.0f}" r="{h*0.07:.0f}" fill="#f3d9a4" fill-opacity="0.85"/>
+  {''.join(layers)}
+  {road}
+  {text}
+</svg>
+"""
+
+
+def tile(category: str) -> str:
+    glyph = GLYPH.get(category, GLYPH["Merchandise"])
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="{html.escape(category)} (demo artwork)">
+  <defs><radialGradient id="g" cx="0.5" cy="0.4" r="0.7"><stop offset="0" stop-color="#4a4233"/><stop offset="1" stop-color="#151515"/></radialGradient></defs>
+  <rect width="600" height="600" fill="url(#g)"/>
+  <g transform="translate(130 90) scale(1.7)" fill="none" stroke="#e9e2d3" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"><path d="{glyph}"/></g>
+  <text x="576" y="34" text-anchor="end" font-family="Arial, sans-serif" font-size="16" fill="#ffffff" fill-opacity="0.45">DEMO ARTWORK</text>
+</svg>
+"""
+
+
+BIKE_GLYPH = ("M120 300 A70 70 0 1 0 120.1 300 M480 300 A70 70 0 1 0 480.1 300 M120 300 L210 190 L330 190 L400 230 L480 300 "
+              "M210 190 L250 260 L340 260 L400 230 M330 190 L350 150 L420 150 M200 170 L270 170 M400 230 L430 140 L470 130")
+
+
+def bike(name: str, family: str) -> str:
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="{html.escape(name)} silhouette (demo artwork)">
+  <rect width="600" height="420" fill="#111111"/>
+  <text x="300" y="250" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="96" font-weight="900" fill="#ffffff" fill-opacity="0.05">{html.escape(family.upper())}</text>
+  <g fill="none" stroke="#e9e2d3" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="{BIKE_GLYPH}"/></g>
+</svg>
+"""
+
+
 def main() -> None:
     products = json.loads((ROOT / "data" / "products.json").read_text(encoding="utf-8"))
+    bikes = json.loads((ROOT / "data" / "bikes.json").read_text(encoding="utf-8"))
     OUT.mkdir(parents=True, exist_ok=True)
     for p in products:
         (OUT / f"{p['id']}-1.svg").write_text(card(p, dark=False), encoding="utf-8")
         (OUT / f"{p['id']}-2.svg").write_text(card(p, dark=True), encoding="utf-8")
     print(f"Wrote {len(products) * 2} placeholder images to {OUT.relative_to(ROOT)}")
+
+    art = OUT.parent / "art"
+    art.mkdir(exist_ok=True)
+    (art / "hero.svg").write_text(landscape(1920, 1080, "#2a2522", "#7b5a3c", ["#4b3a2d", "#33291f", "#1f1914", "#0f0c0a"], "DEMO ARTWORK"), encoding="utf-8")
+    (art / "story.svg").write_text(landscape(1200, 900, "#25303a", "#8fa0a8", ["#5d6b70", "#3f4a4f", "#262d31", "#121618"], "DEMO ARTWORK"), encoding="utf-8")
+    (art / "monsoon.svg").write_text(landscape(1600, 600, "#1f2a2a", "#4d6461", ["#2f4441", "#22322f", "#172220", "#0c1312"], "DEMO ARTWORK"), encoding="utf-8")
+    (art / "assistant.svg").write_text(landscape(1200, 420, "#3b2f25", "#a77a4b", ["#5c4532", "#3f3024", "#2a2019", "#16110d"]), encoding="utf-8")
+    tiles = art / "tiles"
+    tiles.mkdir(exist_ok=True)
+    for cat in sorted({p["category"] for p in products}):
+        (tiles / f"{cat.lower().replace(' ', '-')}.svg").write_text(tile(cat), encoding="utf-8")
+    bdir = art / "bikes"
+    bdir.mkdir(exist_ok=True)
+    for b in bikes:
+        (bdir / f"{b['id']}.svg").write_text(bike(b["name"], b["family"]), encoding="utf-8")
+    print(f"Wrote hero, story, banner, {len(list(tiles.iterdir()))} category tiles and {len(bikes)} bike silhouettes to {art.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

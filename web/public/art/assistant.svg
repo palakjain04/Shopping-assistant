@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated mountain road (demo artwork)">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2f25"/><stop offset="1" stop-color="#a77a4b"/></linearGradient></defs>
+  <rect width="1200" height="420" fill="url(#sky)"/>
+  <circle cx="864" cy="118" r="29" fill="#f3d9a4" fill-opacity="0.85"/>
+  <polygon points="0,420 0,155 133,144 267,133 400,122 533,150 667,139 800,127 933,155 1067,144 1200,133 1200,420" fill="#5c4532"/><polygon points="0,420 0,216 133,189 267,194 400,198 533,203 667,207 800,212 933,216 1067,189 1200,194 1200,420" fill="#3f3024"/><polygon points="0,420 0,277 133,267 267,256 400,270 533,260 667,274 800,263 933,277 1067,267 1200,256 1200,420" fill="#2a2019"/><polygon points="0,420 0,338 133,338 267,338 400,338 533,338 667,338 800,338 933,338 1067,338 1200,338 1200,420" fill="#16110d"/>
+  <path d="M552 420 C 600 357, 624 328, 672 302" stroke="#d9cdb4" stroke-opacity="0.35" stroke-width="14" fill="none"/>
+  
+</svg>

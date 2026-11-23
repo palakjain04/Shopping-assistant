@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Tees (demo artwork)">
+  <defs><radialGradient id="g" cx="0.5" cy="0.4" r="0.7"><stop offset="0" stop-color="#4a4233"/><stop offset="1" stop-color="#151515"/></radialGradient></defs>
+  <rect width="600" height="600" fill="url(#g)"/>
+  <g transform="translate(130 90) scale(1.7)" fill="none" stroke="#e9e2d3" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"><path d="M60 45 L85 35 C90 45 110 45 115 35 L140 45 L165 75 L145 90 L140 80 L140 170 L60 170 L60 80 L55 90 L35 75 Z"/></g>
+  <text x="576" y="34" text-anchor="end" font-family="Arial, sans-serif" font-size="16" fill="#ffffff" fill-opacity="0.45">DEMO ARTWORK</text>
+</svg>

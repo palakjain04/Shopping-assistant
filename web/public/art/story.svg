@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated mountain road (demo artwork)">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25303a"/><stop offset="1" stop-color="#8fa0a8"/></linearGradient></defs>
+  <rect width="1200" height="900" fill="url(#sky)"/>
+  <circle cx="864" cy="252" r="63" fill="#f3d9a4" fill-opacity="0.85"/>
+  <polygon points="0,900 0,333 133,309 267,285 400,261 533,321 667,297 800,273 933,333 1067,309 1200,285 1200,900" fill="#5d6b70"/><polygon points="0,900 0,464 133,405 267,415 400,425 533,434 667,444 800,454 933,464 1067,405 1200,415 1200,900" fill="#3f4a4f"/><polygon points="0,900 0,594 133,572 267,549 400,579 533,556 667,586 800,564 933,594 1067,572 1200,549 1200,900" fill="#262d31"/><polygon points="0,900 0,725 133,725 267,725 400,725 533,725 667,725 800,725 933,725 1067,725 1200,725 1200,900" fill="#121618"/>
+  <path d="M552 900 C 600 765, 624 702, 672 648" stroke="#d9cdb4" stroke-opacity="0.35" stroke-width="14" fill="none"/>
+  <text x="1176" y="36" text-anchor="end" font-family="Arial, sans-serif" font-size="18" fill="#ffffff" fill-opacity="0.55">DEMO ARTWORK</text>
+</svg>

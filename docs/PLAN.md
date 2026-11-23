@@ -68,14 +68,14 @@ The storefront comes before the GCP layers (unlike the earlier build) because th
 - [x] `validate_data.py` + `build_jsonl.py` (+ `make_placeholders.py`)
 - [x] docs/CONVERSATIONS.md (10) and docs/SEARCH_TESTS.md (10)
 
-**M2: Storefront + mock assistant**
-- [ ] Phase 1 design system: tokens, fonts, buttons, pills, swatches, card
-- [ ] Phase 3 pages: header + mega-menu, home, listing (filters, sort, skeletons), product page, cart, wishlist, search, mock checkout, footer with demo note
-- [ ] Phase 4 assistant shell: launcher, panel, messages, input, voice, starter chips, mock replies
-- [ ] Phase 5 rich blocks: carousel, comparison, bundle, size_guide, cart_confirmation, chips, offer_card, delivery_result, error + retry
-- [ ] Phase 7 context: page awareness, remembered bike/budget/size/gender, cart summary
-- [ ] Phase 8 polish + phone layout
-- [ ] Mock passes the 18 TEST_PROMPTS
+**M2: Storefront + mock assistant** (test runner: `node scripts/run_test_prompts.mjs`, transcripts in docs/test-runs/)
+- [x] Phase 1 design system: tokens, fonts, buttons, pills, swatches, card
+- [x] Phase 3 pages: header + mega-menu, home, listing (filters, sort, skeletons), product page, cart, wishlist, search, mock checkout, footer with demo note
+- [x] Phase 4 assistant shell: launcher, panel, messages, input, voice, starter chips, mock replies
+- [x] Phase 5 rich blocks: carousel, comparison, bundle, size_guide, cart_confirmation, chips, offer_card, delivery_result, error + retry
+- [x] Phase 7 context: page awareness, remembered bike/budget/size/gender, cart summary
+- [x] Phase 8 polish + phone layout
+- [x] Mock passes the 18 TEST_PROMPTS
 
 **M3: Index + tools** (GCP machine, guide §5-8)
 - [ ] Bucket + upload; data store + schema; preview searches
@@ -109,3 +109,4 @@ Plan for about Rs. 500 to 1,000 per month (5 to 10 USD) once credits end. Set a 
 | Task | Owner | Deliverable | Status | % |
 |---|---|---|---|---|
 | M1 Access, brief and data | Claude + you | data + brief | built; waiting on access request + REQUIREMENTS | 70 |
+| M2 Storefront + mock assistant | Claude | all pages + chat on mock | done; 17/17 automated prompts pass (#18 phone check done by script, needs your visual review) | 95 |

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Hoodies (demo artwork)">
+  <defs><radialGradient id="g" cx="0.5" cy="0.4" r="0.7"><stop offset="0" stop-color="#4a4233"/><stop offset="1" stop-color="#151515"/></radialGradient></defs>
+  <rect width="600" height="600" fill="url(#g)"/>
+  <g transform="translate(130 90) scale(1.7)" fill="none" stroke="#e9e2d3" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"><path d="M60 50 L80 40 C85 25 115 25 120 40 L140 50 L165 85 L148 95 L140 85 L140 170 L60 170 L60 85 L52 95 L35 85 Z M80 40 C85 60 115 60 120 40 M75 130 L125 130 L120 150 L80 150 Z"/></g>
+  <text x="576" y="34" text-anchor="end" font-family="Arial, sans-serif" font-size="16" fill="#ffffff" fill-opacity="0.45">DEMO ARTWORK</text>
+</svg>
