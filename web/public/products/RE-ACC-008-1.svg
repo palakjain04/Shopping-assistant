@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="650 Twins Bar-End Mirrors (demo image)">
+  <rect width="800" height="1000" fill="#efedea"/>
+  <circle cx="400" cy="370.0" r="264.0" fill="#1c1c1c" opacity="0.22"/>
+  <g transform="translate(179.99999999999997 150) scale(2.2)" fill="none" stroke="#1c1c1c" stroke-width="2.91" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M55 140 A28 28 0 1 0 55.1 140 M145 140 A28 28 0 1 0 145.1 140 M55 140 L90 85 L130 85 L145 140 M90 85 L80 60 L65 60 M130 85 L140 65 L155 65"/>
+  </g>
+  <text x="400" y="870" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" letter-spacing="4" fill="#6b6b6b">BIKE ACCESSORIES</text>
+  <text x="400" y="915" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="600" fill="#1c1c1c">650 Twins Bar-End Mirrors</text>
+  <text x="770" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="20" fill="#6b6b6b">DEMO IMAGE</text>
+</svg>

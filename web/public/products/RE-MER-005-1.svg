@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="1:12 Scale Heritage Bike Model (demo image)">
+  <rect width="800" height="1000" fill="#efedea"/>
+  <circle cx="400" cy="370.0" r="264.0" fill="#1c1c1c" opacity="0.22"/>
+  <g transform="translate(179.99999999999997 150) scale(2.2)" fill="none" stroke="#1c1c1c" stroke-width="2.91" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M100 35 L118 80 L165 82 L128 110 L141 158 L100 130 L59 158 L72 110 L35 82 L82 80 Z"/>
+  </g>
+  <text x="400" y="870" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" letter-spacing="4" fill="#6b6b6b">MERCHANDISE</text>
+  <text x="400" y="915" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="600" fill="#1c1c1c">1:12 Scale Heritage Bike Model</text>
+  <text x="770" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="20" fill="#6b6b6b">DEMO IMAGE</text>
+</svg>

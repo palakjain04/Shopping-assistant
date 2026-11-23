@@ -1,0 +1,64 @@
+[
+  {
+    "id": "P1",
+    "name": "Arjun (sample)",
+    "bike": "himalayan-450",
+    "riderType": "adventure",
+    "gender": "men",
+    "sizes": {
+      "tops": "L",
+      "bottoms": "L",
+      "helmets": "L",
+      "gloves": "L",
+      "boots": "UK 9"
+    },
+    "budget": 15000,
+    "notes": "Plans a Ladakh trip; owns a helmet already; prefers black and khaki.",
+    "recentlyViewed": [
+      "RE-JKT-002",
+      "RE-BOT-001",
+      "RE-LUG-001"
+    ]
+  },
+  {
+    "id": "P2",
+    "name": "Meera (sample)",
+    "bike": "hunter-350",
+    "riderType": "urban",
+    "gender": "women",
+    "sizes": {
+      "tops": "M",
+      "bottoms": "S",
+      "helmets": "S",
+      "gloves": "S",
+      "boots": "UK 5"
+    },
+    "budget": 8000,
+    "notes": "City commuter in Bengaluru; wants lighter summer gear and a women's-fit helmet.",
+    "recentlyViewed": [
+      "RE-JKT-006",
+      "RE-HLM-007"
+    ]
+  },
+  {
+    "id": "P3",
+    "name": "Kabir (sample)",
+    "bike": "classic-350",
+    "riderType": "cruiser",
+    "gender": "men",
+    "sizes": {
+      "tops": "XL",
+      "bottoms": "XL",
+      "helmets": "XL",
+      "gloves": "XL",
+      "boots": "UK 10"
+    },
+    "budget": 6000,
+    "notes": "Weekend rider; likes heritage styling; often buys gifts for his riding group.",
+    "recentlyViewed": [
+      "RE-JKT-007",
+      "RE-LUG-004",
+      "RE-ACC-001"
+    ]
+  }
+]

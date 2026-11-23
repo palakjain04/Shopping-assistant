@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="CE Level 2 Back Protector (demo image)">
+  <rect width="800" height="1000" fill="#efedea"/>
+  <circle cx="400" cy="370.0" r="264.0" fill="#1c1c1c" opacity="0.22"/>
+  <g transform="translate(179.99999999999997 150) scale(2.2)" fill="none" stroke="#1c1c1c" stroke-width="2.91" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M100 30 C130 30 150 45 150 70 L150 150 C150 165 125 175 100 175 C75 175 50 165 50 150 L50 70 C50 45 70 30 100 30 Z M70 75 L130 75 M70 105 L130 105 M70 135 L130 135"/>
+  </g>
+  <text x="400" y="870" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" letter-spacing="4" fill="#6b6b6b">PROTECTION</text>
+  <text x="400" y="915" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="600" fill="#1c1c1c">CE Level 2 Back Protector</text>
+  <text x="770" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="20" fill="#6b6b6b">DEMO IMAGE</text>
+</svg>

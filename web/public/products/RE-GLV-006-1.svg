@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Women&#x27;s Winter Thermal Gloves (demo image)">
+  <rect width="800" height="1000" fill="#efedea"/>
+  <circle cx="400" cy="370.0" r="264.0" fill="#1c1c1c" opacity="0.22"/>
+  <g transform="translate(179.99999999999997 150) scale(2.2)" fill="none" stroke="#1c1c1c" stroke-width="2.91" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M70 170 L70 95 L60 70 L72 66 L82 90 L82 40 L94 40 L96 85 L98 32 L110 32 L110 85 L114 38 L126 40 L124 92 L132 60 L143 64 L132 120 L130 170 Z"/>
+  </g>
+  <text x="400" y="870" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" letter-spacing="4" fill="#6b6b6b">GLOVES</text>
+  <text x="400" y="915" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="600" fill="#1c1c1c">Women&#x27;s Winter Thermal Gloves</text>
+  <text x="770" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="20" fill="#6b6b6b">DEMO IMAGE</text>
+</svg>

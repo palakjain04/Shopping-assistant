@@ -1,0 +1,178 @@
+[
+  {
+    "pincode": "110001",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "deliverable": true,
+    "days": 2,
+    "cod": true
+  },
+  {
+    "pincode": "400001",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "deliverable": true,
+    "days": 2,
+    "cod": true
+  },
+  {
+    "pincode": "411001",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "deliverable": true,
+    "days": 3,
+    "cod": true
+  },
+  {
+    "pincode": "560001",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "deliverable": true,
+    "days": 2,
+    "cod": true
+  },
+  {
+    "pincode": "600001",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "deliverable": true,
+    "days": 2,
+    "cod": true
+  },
+  {
+    "pincode": "700001",
+    "city": "Kolkata",
+    "state": "West Bengal",
+    "deliverable": true,
+    "days": 3,
+    "cod": true
+  },
+  {
+    "pincode": "500001",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "deliverable": true,
+    "days": 3,
+    "cod": true
+  },
+  {
+    "pincode": "380001",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "deliverable": true,
+    "days": 3,
+    "cod": true
+  },
+  {
+    "pincode": "452001",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "deliverable": true,
+    "days": 3,
+    "cod": true
+  },
+  {
+    "pincode": "462001",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "deliverable": true,
+    "days": 4,
+    "cod": true
+  },
+  {
+    "pincode": "302001",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "deliverable": true,
+    "days": 3,
+    "cod": true
+  },
+  {
+    "pincode": "226001",
+    "city": "Lucknow",
+    "state": "Uttar Pradesh",
+    "deliverable": true,
+    "days": 4,
+    "cod": true
+  },
+  {
+    "pincode": "160017",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "deliverable": true,
+    "days": 3,
+    "cod": true
+  },
+  {
+    "pincode": "682001",
+    "city": "Kochi",
+    "state": "Kerala",
+    "deliverable": true,
+    "days": 4,
+    "cod": true
+  },
+  {
+    "pincode": "403001",
+    "city": "Panaji",
+    "state": "Goa",
+    "deliverable": true,
+    "days": 3,
+    "cod": true
+  },
+  {
+    "pincode": "248001",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "deliverable": true,
+    "days": 4,
+    "cod": true
+  },
+  {
+    "pincode": "175131",
+    "city": "Manali",
+    "state": "Himachal Pradesh",
+    "deliverable": true,
+    "days": 6,
+    "cod": false
+  },
+  {
+    "pincode": "194101",
+    "city": "Leh",
+    "state": "Ladakh",
+    "deliverable": true,
+    "days": 7,
+    "cod": false
+  },
+  {
+    "pincode": "737101",
+    "city": "Gangtok",
+    "state": "Sikkim",
+    "deliverable": true,
+    "days": 7,
+    "cod": false
+  },
+  {
+    "pincode": "781001",
+    "city": "Guwahati",
+    "state": "Assam",
+    "deliverable": true,
+    "days": 5,
+    "cod": true
+  },
+  {
+    "pincode": "190001",
+    "city": "Srinagar",
+    "state": "Jammu and Kashmir",
+    "deliverable": true,
+    "days": 6,
+    "cod": false
+  },
+  {
+    "pincode": "744101",
+    "city": "Port Blair",
+    "state": "Andaman and Nicobar",
+    "deliverable": false,
+    "days": null,
+    "cod": false
+  }
+]

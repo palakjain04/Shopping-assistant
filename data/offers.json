@@ -1,0 +1,42 @@
+[
+  {
+    "id": "OFF-01",
+    "code": "RIDEON300",
+    "title": "₹300 off orders above ₹3,000",
+    "type": "flat",
+    "value": 300,
+    "minOrder": 3000,
+    "appliesTo": "all",
+    "validTill": "2026-12-31"
+  },
+  {
+    "id": "OFF-02",
+    "code": "MONSOON10",
+    "title": "10% off waterproof gear above ₹5,000",
+    "type": "percent",
+    "value": 10,
+    "minOrder": 5000,
+    "appliesTo": "tag:waterproof",
+    "validTill": "2026-12-31"
+  },
+  {
+    "id": "OFF-03",
+    "code": "KITUP1500",
+    "title": "₹1,500 off when your order is above ₹15,000",
+    "type": "flat",
+    "value": 1500,
+    "minOrder": 15000,
+    "appliesTo": "all",
+    "validTill": "2026-12-31"
+  },
+  {
+    "id": "OFF-04",
+    "code": "FIRSTGEAR",
+    "title": "₹250 off your first order above ₹2,000",
+    "type": "flat",
+    "value": 250,
+    "minOrder": 2000,
+    "appliesTo": "first-order",
+    "validTill": "2026-12-31"
+  }
+]

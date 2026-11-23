@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Steel Camping Mug (demo image)">
+  <rect width="800" height="1000" fill="#1c1c1c"/>
+  <circle cx="400" cy="380.0" r="192.0" fill="#ece2cc" opacity="0.35"/>
+  <g transform="translate(240.0 220) scale(1.6)" fill="none" stroke="#f2f2f2" stroke-width="4.00" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M100 35 L118 80 L165 82 L128 110 L141 158 L100 130 L59 158 L72 110 L35 82 L82 80 Z"/>
+  </g>
+  <text x="400" y="830" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" letter-spacing="4" fill="#9a9a9a">MERCHANDISE</text>
+  <text x="400" y="875" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="600" fill="#f2f2f2">Steel Camping Mug</text>
+  <text x="770" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="20" fill="#9a9a9a">DEMO IMAGE</text>
+</svg>

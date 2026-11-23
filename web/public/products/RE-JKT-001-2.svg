@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Sahyadri Monsoon WP Riding Jacket (demo image)">
+  <rect width="800" height="1000" fill="#1c1c1c"/>
+  <circle cx="400" cy="380.0" r="192.0" fill="#1c1c1c" opacity="0.35"/>
+  <g transform="translate(240.0 220) scale(1.6)" fill="none" stroke="#f2f2f2" stroke-width="4.00" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M60 40 L90 30 L100 45 L110 30 L140 40 L165 80 L150 90 L140 75 L140 170 L60 170 L60 75 L50 90 L35 80 Z M100 45 L100 170"/>
+  </g>
+  <text x="400" y="830" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" letter-spacing="4" fill="#9a9a9a">RIDING JACKETS</text>
+  <text x="400" y="875" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="600" fill="#f2f2f2">Sahyadri Monsoon WP Riding Jacket</text>
+  <text x="770" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="20" fill="#9a9a9a">DEMO IMAGE</text>
+</svg>

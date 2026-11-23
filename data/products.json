@@ -1,0 +1,4274 @@
+[
+  {
+    "id": "RE-JKT-001",
+    "name": "Sahyadri Monsoon WP Riding Jacket",
+    "department": "Gear",
+    "category": "Riding Jackets",
+    "subcategory": "Touring Jackets",
+    "gender": "men",
+    "price": 8490,
+    "mrp": 9990,
+    "discountPct": 15,
+    "rating": 4.8,
+    "reviewCount": 589,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "sizeStock": {
+      "S": 39,
+      "M": 12,
+      "L": 26,
+      "XL": 3,
+      "XXL": 38,
+      "3XL": 29
+    },
+    "stock": 147,
+    "colors": [
+      "Black",
+      "Olive"
+    ],
+    "material": "600D polyester shell with waterproof breathable membrane",
+    "season": [
+      "monsoon"
+    ],
+    "riderType": [
+      "adventure",
+      "touring"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "CE Level 1 armour",
+    "waterproof": true,
+    "isNew": false,
+    "tags": [
+      "waterproof",
+      "monsoon",
+      "armour",
+      "reflective"
+    ],
+    "features": [
+      "CE Level 1 shoulder and elbow armour",
+      "Back protector pocket",
+      "Fully taped seams",
+      "Reflective panels"
+    ],
+    "images": [
+      "/products/RE-JKT-001-1.svg",
+      "/products/RE-JKT-001-2.svg"
+    ],
+    "description": "A fully waterproof touring jacket built for long rides through Western Ghats monsoons."
+  },
+  {
+    "id": "RE-JKT-002",
+    "name": "Zanskar Adventure Touring Jacket",
+    "department": "Gear",
+    "category": "Riding Jackets",
+    "subcategory": "Adventure Jackets",
+    "gender": "men",
+    "price": 14990,
+    "mrp": 14990,
+    "discountPct": 0,
+    "rating": 4.5,
+    "reviewCount": 54,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "sizeStock": {
+      "S": 12,
+      "M": 25,
+      "L": 2,
+      "XL": 22,
+      "XXL": 37,
+      "3XL": 15
+    },
+    "stock": 113,
+    "colors": [
+      "Khaki",
+      "Black"
+    ],
+    "material": "Abrasion-resistant textile with removable waterproof liner",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "adventure"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "CE Level 2 armour",
+    "waterproof": true,
+    "isNew": false,
+    "tags": [
+      "waterproof",
+      "adventure",
+      "armour",
+      "high-altitude",
+      "vented"
+    ],
+    "features": [
+      "CE Level 2 shoulder, elbow and back armour",
+      "Removable waterproof liner",
+      "Front and back vents",
+      "Eight pockets"
+    ],
+    "images": [
+      "/products/RE-JKT-002-1.svg",
+      "/products/RE-JKT-002-2.svg"
+    ],
+    "description": "A layered adventure jacket for high passes and dusty trails alike."
+  },
+  {
+    "id": "RE-JKT-003",
+    "name": "Konkan Mesh Summer Jacket",
+    "department": "Gear",
+    "category": "Riding Jackets",
+    "subcategory": "Mesh Jackets",
+    "gender": "men",
+    "price": 6990,
+    "mrp": 7490,
+    "discountPct": 7,
+    "rating": 3.8,
+    "reviewCount": 627,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "sizeStock": {
+      "S": 38,
+      "M": 22,
+      "L": 17,
+      "XL": 16,
+      "XXL": 6,
+      "3XL": 27
+    },
+    "stock": 126,
+    "colors": [
+      "Black",
+      "Grey"
+    ],
+    "material": "Large-panel polyester mesh",
+    "season": [
+      "summer"
+    ],
+    "riderType": [
+      "urban",
+      "touring"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "CE Level 1 armour",
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "summer",
+      "mesh",
+      "armour",
+      "breathable"
+    ],
+    "features": [
+      "CE Level 1 shoulder and elbow armour",
+      "Full mesh chest and back",
+      "Adjustable waist"
+    ],
+    "images": [
+      "/products/RE-JKT-003-1.svg",
+      "/products/RE-JKT-003-2.svg"
+    ],
+    "description": "Maximum airflow for hot coastal rides without giving up armour."
+  },
+  {
+    "id": "RE-JKT-004",
+    "name": "Spiti Layered 3-in-1 Jacket",
+    "department": "Gear",
+    "category": "Riding Jackets",
+    "subcategory": "Adventure Jackets",
+    "gender": "men",
+    "price": 11490,
+    "mrp": 12990,
+    "discountPct": 12,
+    "rating": 4.7,
+    "reviewCount": 373,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "sizeStock": {
+      "S": 30,
+      "M": 33,
+      "L": 6,
+      "XL": 26,
+      "XXL": 6,
+      "3XL": 24
+    },
+    "stock": 125,
+    "colors": [
+      "Black",
+      "Sand"
+    ],
+    "material": "Textile shell, waterproof liner and quilted thermal liner",
+    "season": [
+      "winter"
+    ],
+    "riderType": [
+      "adventure",
+      "touring"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "CE Level 1 armour",
+    "waterproof": true,
+    "isNew": false,
+    "tags": [
+      "waterproof",
+      "winter",
+      "thermal",
+      "armour",
+      "high-altitude"
+    ],
+    "features": [
+      "Three layers: shell, rain liner, thermal liner",
+      "CE Level 1 armour",
+      "Storm collar",
+      "Waterproof"
+    ],
+    "images": [
+      "/products/RE-JKT-004-1.svg",
+      "/products/RE-JKT-004-2.svg"
+    ],
+    "description": "Three jackets in one for cold mornings and warm afternoons on mountain rides."
+  },
+  {
+    "id": "RE-JKT-005",
+    "name": "Rohtang Women's Touring Jacket",
+    "department": "Gear",
+    "category": "Riding Jackets",
+    "subcategory": "Touring Jackets",
+    "gender": "women",
+    "price": 9490,
+    "mrp": 10490,
+    "discountPct": 10,
+    "rating": 3.8,
+    "reviewCount": 472,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeStock": {
+      "XS": 8,
+      "S": 39,
+      "M": 32,
+      "L": 10,
+      "XL": 36
+    },
+    "stock": 125,
+    "colors": [
+      "Black",
+      "Maroon"
+    ],
+    "material": "Women's-cut textile with waterproof membrane",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "touring"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "CE Level 1 armour",
+    "waterproof": true,
+    "isNew": false,
+    "tags": [
+      "waterproof",
+      "armour",
+      "womens-fit"
+    ],
+    "features": [
+      "Women's cut with waist adjusters",
+      "CE Level 1 armour",
+      "Waterproof membrane",
+      "Reflective piping"
+    ],
+    "images": [
+      "/products/RE-JKT-005-1.svg",
+      "/products/RE-JKT-005-2.svg"
+    ],
+    "description": "A touring jacket cut for women riders, waterproof and armoured."
+  },
+  {
+    "id": "RE-JKT-006",
+    "name": "Marina Women's Mesh Jacket",
+    "department": "Gear",
+    "category": "Riding Jackets",
+    "subcategory": "Mesh Jackets",
+    "gender": "women",
+    "price": 6490,
+    "mrp": 6490,
+    "discountPct": 0,
+    "rating": 4.6,
+    "reviewCount": 178,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeStock": {
+      "XS": 22,
+      "S": 27,
+      "M": 33,
+      "L": 20,
+      "XL": 34
+    },
+    "stock": 136,
+    "colors": [
+      "Grey",
+      "Teal"
+    ],
+    "material": "Polyester mesh with textile overlays",
+    "season": [
+      "summer"
+    ],
+    "riderType": [
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "CE Level 1 armour",
+    "waterproof": false,
+    "isNew": true,
+    "tags": [
+      "summer",
+      "mesh",
+      "armour",
+      "womens-fit"
+    ],
+    "features": [
+      "CE Level 1 shoulder and elbow armour",
+      "Mesh panels",
+      "Women's cut"
+    ],
+    "images": [
+      "/products/RE-JKT-006-1.svg",
+      "/products/RE-JKT-006-2.svg"
+    ],
+    "description": "Light and cool for city rides in the heat."
+  },
+  {
+    "id": "RE-JKT-007",
+    "name": "Heritage Waxed Cotton Riding Jacket",
+    "department": "Gear",
+    "category": "Riding Jackets",
+    "subcategory": "Heritage Jackets",
+    "gender": "men",
+    "price": 9990,
+    "mrp": 11490,
+    "discountPct": 13,
+    "rating": 4.3,
+    "reviewCount": 565,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "sizeStock": {
+      "S": 33,
+      "M": 15,
+      "L": 9,
+      "XL": 26,
+      "XXL": 36,
+      "3XL": 35
+    },
+    "stock": 154,
+    "colors": [
+      "Brown",
+      "Olive"
+    ],
+    "material": "Waxed cotton canvas, water-resistant",
+    "season": [
+      "winter",
+      "all-season"
+    ],
+    "riderType": [
+      "cruiser",
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "CE Level 1 armour",
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "heritage",
+      "water-resistant",
+      "armour"
+    ],
+    "features": [
+      "Water-resistant waxed cotton",
+      "CE Level 1 armour",
+      "Corduroy collar",
+      "Bellows pockets"
+    ],
+    "images": [
+      "/products/RE-JKT-007-1.svg",
+      "/products/RE-JKT-007-2.svg"
+    ],
+    "description": "A classic-look waxed jacket with hidden armour. Water-resistant, not waterproof."
+  },
+  {
+    "id": "RE-JKT-008",
+    "name": "Thar Leather Cafe Jacket",
+    "department": "Gear",
+    "category": "Riding Jackets",
+    "subcategory": "Leather Jackets",
+    "gender": "men",
+    "price": 15990,
+    "mrp": 17990,
+    "discountPct": 11,
+    "rating": 4.1,
+    "reviewCount": 107,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "sizeStock": {
+      "S": 40,
+      "M": 14,
+      "L": 12,
+      "XL": 1,
+      "XXL": 38,
+      "3XL": 0
+    },
+    "stock": 105,
+    "colors": [
+      "Black",
+      "Brown"
+    ],
+    "material": "1.1 mm cowhide leather",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "urban",
+      "cruiser"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "CE Level 2 armour",
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "leather",
+      "armour",
+      "cafe-racer"
+    ],
+    "features": [
+      "CE Level 2 shoulder and elbow armour",
+      "Full-grain leather",
+      "Quilted shoulders"
+    ],
+    "images": [
+      "/products/RE-JKT-008-1.svg",
+      "/products/RE-JKT-008-2.svg"
+    ],
+    "description": "A café-racer leather jacket with serious protection."
+  },
+  {
+    "id": "RE-PNT-001",
+    "name": "Sahyadri Monsoon WP Riding Pants",
+    "department": "Gear",
+    "category": "Riding Pants",
+    "subcategory": "Touring Pants",
+    "gender": "men",
+    "price": 5990,
+    "mrp": 6990,
+    "discountPct": 14,
+    "rating": 4.6,
+    "reviewCount": 283,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "sizeStock": {
+      "S": 38,
+      "M": 37,
+      "L": 13,
+      "XL": 40,
+      "XXL": 23,
+      "3XL": 21
+    },
+    "stock": 172,
+    "colors": [
+      "Black"
+    ],
+    "material": "600D polyester with waterproof membrane",
+    "season": [
+      "monsoon"
+    ],
+    "riderType": [
+      "adventure",
+      "touring"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "CE Level 1 armour",
+    "waterproof": true,
+    "isNew": false,
+    "tags": [
+      "waterproof",
+      "monsoon",
+      "armour"
+    ],
+    "features": [
+      "CE Level 1 knee and hip armour",
+      "Taped seams",
+      "Jacket zip connector"
+    ],
+    "images": [
+      "/products/RE-PNT-001-1.svg",
+      "/products/RE-PNT-001-2.svg"
+    ],
+    "description": "Waterproof pants that pair with the Sahyadri jacket."
+  },
+  {
+    "id": "RE-PNT-002",
+    "name": "Zanskar Adventure Pants",
+    "department": "Gear",
+    "category": "Riding Pants",
+    "subcategory": "Adventure Pants",
+    "gender": "men",
+    "price": 8990,
+    "mrp": 8990,
+    "discountPct": 0,
+    "rating": 4.6,
+    "reviewCount": 451,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "sizeStock": {
+      "S": 32,
+      "M": 22,
+      "L": 33,
+      "XL": 30,
+      "XXL": 26,
+      "3XL": 29
+    },
+    "stock": 172,
+    "colors": [
+      "Khaki",
+      "Black"
+    ],
+    "material": "Textile with removable waterproof liner",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "adventure"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "CE Level 2 armour",
+    "waterproof": true,
+    "isNew": false,
+    "tags": [
+      "waterproof",
+      "adventure",
+      "armour",
+      "high-altitude"
+    ],
+    "features": [
+      "CE Level 2 knee armour",
+      "Removable waterproof liner",
+      "Thigh vents"
+    ],
+    "images": [
+      "/products/RE-PNT-002-1.svg",
+      "/products/RE-PNT-002-2.svg"
+    ],
+    "description": "Adventure pants built to match the Zanskar jacket."
+  },
+  {
+    "id": "RE-PNT-003",
+    "name": "Urban Armoured Riding Jeans",
+    "department": "Gear",
+    "category": "Riding Pants",
+    "subcategory": "Riding Jeans",
+    "gender": "men",
+    "price": 4490,
+    "mrp": 4990,
+    "discountPct": 10,
+    "rating": 4.7,
+    "reviewCount": 419,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "sizeStock": {
+      "S": 25,
+      "M": 37,
+      "L": 18,
+      "XL": 28,
+      "XXL": 36,
+      "3XL": 15
+    },
+    "stock": 159,
+    "colors": [
+      "Indigo"
+    ],
+    "material": "Stretch denim with aramid lining",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "CE Level 1 armour",
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "armour",
+      "denim",
+      "everyday"
+    ],
+    "features": [
+      "Aramid-lined seat and knees",
+      "CE Level 1 knee armour",
+      "Looks like regular jeans"
+    ],
+    "images": [
+      "/products/RE-PNT-003-1.svg",
+      "/products/RE-PNT-003-2.svg"
+    ],
+    "description": "Everyday jeans with hidden protection."
+  },
+  {
+    "id": "RE-PNT-004",
+    "name": "Rohtang Women's Touring Pants",
+    "department": "Gear",
+    "category": "Riding Pants",
+    "subcategory": "Touring Pants",
+    "gender": "women",
+    "price": 7490,
+    "mrp": 7990,
+    "discountPct": 6,
+    "rating": 4.7,
+    "reviewCount": 33,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeStock": {
+      "XS": 33,
+      "S": 39,
+      "M": 23,
+      "L": 38,
+      "XL": 7
+    },
+    "stock": 140,
+    "colors": [
+      "Black"
+    ],
+    "material": "Women's-cut textile with waterproof membrane",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "touring"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "CE Level 1 armour",
+    "waterproof": true,
+    "isNew": false,
+    "tags": [
+      "waterproof",
+      "armour",
+      "womens-fit"
+    ],
+    "features": [
+      "CE Level 1 knee and hip armour",
+      "Waterproof",
+      "Women's cut"
+    ],
+    "images": [
+      "/products/RE-PNT-004-1.svg",
+      "/products/RE-PNT-004-2.svg"
+    ],
+    "description": "Matches the Rohtang women's jacket."
+  },
+  {
+    "id": "RE-PNT-005",
+    "name": "Women's Armoured Riding Jeans",
+    "department": "Gear",
+    "category": "Riding Pants",
+    "subcategory": "Riding Jeans",
+    "gender": "women",
+    "price": 4290,
+    "mrp": 4290,
+    "discountPct": 0,
+    "rating": 4.7,
+    "reviewCount": 494,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeStock": {
+      "XS": 20,
+      "S": 40,
+      "M": 17,
+      "L": 21,
+      "XL": 39
+    },
+    "stock": 137,
+    "colors": [
+      "Indigo",
+      "Black"
+    ],
+    "material": "Stretch denim with aramid lining",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "CE Level 1 armour",
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "armour",
+      "denim",
+      "womens-fit"
+    ],
+    "features": [
+      "Aramid-lined",
+      "CE Level 1 knee armour",
+      "High-rise women's fit"
+    ],
+    "images": [
+      "/products/RE-PNT-005-1.svg",
+      "/products/RE-PNT-005-2.svg"
+    ],
+    "description": "Protective riding jeans cut for women."
+  },
+  {
+    "id": "RE-HLM-001",
+    "name": "Trailblazer Full-Face Helmet",
+    "department": "Gear",
+    "category": "Helmets",
+    "subcategory": "Full-Face",
+    "gender": "unisex",
+    "price": 4990,
+    "mrp": 5490,
+    "discountPct": 9,
+    "rating": 4.6,
+    "reviewCount": 369,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeStock": {
+      "S": 39,
+      "M": 32,
+      "L": 7,
+      "XL": 36
+    },
+    "stock": 114,
+    "colors": [
+      "Matte Black",
+      "Gloss White"
+    ],
+    "material": "Polycarbonate shell, EPS liner",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "touring",
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "ISI, DOT",
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "full-face",
+      "certified",
+      "pinlock-ready"
+    ],
+    "features": [
+      "ISI and DOT certified",
+      "Pinlock-ready visor",
+      "Removable washable lining"
+    ],
+    "images": [
+      "/products/RE-HLM-001-1.svg",
+      "/products/RE-HLM-001-2.svg"
+    ],
+    "description": "An all-round full-face helmet for daily rides and weekend tours."
+  },
+  {
+    "id": "RE-HLM-002",
+    "name": "Ridgeback ADV Helmet",
+    "department": "Gear",
+    "category": "Helmets",
+    "subcategory": "Adventure",
+    "gender": "unisex",
+    "price": 8490,
+    "mrp": 8990,
+    "discountPct": 6,
+    "rating": 4.5,
+    "reviewCount": 45,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeStock": {
+      "S": 36,
+      "M": 14,
+      "L": 39,
+      "XL": 35
+    },
+    "stock": 124,
+    "colors": [
+      "Matte Black",
+      "Sand"
+    ],
+    "material": "Fibreglass composite shell",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "adventure",
+      "off-road"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "ECE 22.06, ISI",
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "adventure",
+      "certified",
+      "peak",
+      "high-altitude"
+    ],
+    "features": [
+      "ECE 22.06 and ISI certified",
+      "Removable peak",
+      "Drop-down sun visor",
+      "Goggle-compatible"
+    ],
+    "images": [
+      "/products/RE-HLM-002-1.svg",
+      "/products/RE-HLM-002-2.svg"
+    ],
+    "description": "A dual-sport helmet with peak and visor for trails and tarmac."
+  },
+  {
+    "id": "RE-HLM-003",
+    "name": "Heritage Open-Face Helmet",
+    "department": "Gear",
+    "category": "Helmets",
+    "subcategory": "Open-Face",
+    "gender": "unisex",
+    "price": 2990,
+    "mrp": 3290,
+    "discountPct": 9,
+    "rating": 4.0,
+    "reviewCount": 204,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeStock": {
+      "S": 38,
+      "M": 22,
+      "L": 27,
+      "XL": 26
+    },
+    "stock": 113,
+    "colors": [
+      "Gloss Black",
+      "Cream",
+      "Red"
+    ],
+    "material": "ABS shell, leather-look trim",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "urban",
+      "cruiser"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "ISI",
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "open-face",
+      "certified",
+      "heritage",
+      "gift"
+    ],
+    "features": [
+      "ISI certified",
+      "Snap-on peak",
+      "Leather-look trim"
+    ],
+    "images": [
+      "/products/RE-HLM-003-1.svg",
+      "/products/RE-HLM-003-2.svg"
+    ],
+    "description": "A retro open-face helmet for relaxed city rides."
+  },
+  {
+    "id": "RE-HLM-004",
+    "name": "Cafe Retro Full-Face Helmet",
+    "department": "Gear",
+    "category": "Helmets",
+    "subcategory": "Full-Face",
+    "gender": "unisex",
+    "price": 5990,
+    "mrp": 5990,
+    "discountPct": 0,
+    "rating": 4.4,
+    "reviewCount": 327,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeStock": {
+      "S": 40,
+      "M": 37,
+      "L": 21,
+      "XL": 35
+    },
+    "stock": 133,
+    "colors": [
+      "Gloss Black",
+      "Silver"
+    ],
+    "material": "Fibreglass shell",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "ISI, DOT",
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "full-face",
+      "certified",
+      "cafe-racer"
+    ],
+    "features": [
+      "ISI and DOT certified",
+      "Retro chin bar",
+      "Wide field of view"
+    ],
+    "images": [
+      "/products/RE-HLM-004-1.svg",
+      "/products/RE-HLM-004-2.svg"
+    ],
+    "description": "Vintage looks with modern certification."
+  },
+  {
+    "id": "RE-HLM-005",
+    "name": "Modular Flip-Up Tourer Helmet",
+    "department": "Gear",
+    "category": "Helmets",
+    "subcategory": "Modular",
+    "gender": "unisex",
+    "price": 9990,
+    "mrp": 10990,
+    "discountPct": 9,
+    "rating": 4.6,
+    "reviewCount": 582,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeStock": {
+      "S": 23,
+      "M": 2,
+      "L": 25,
+      "XL": 14
+    },
+    "stock": 64,
+    "colors": [
+      "Matte Grey"
+    ],
+    "material": "Polycarbonate shell, flip-up chin bar",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "touring"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "ECE 22.06, ISI",
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "modular",
+      "certified",
+      "sun-visor"
+    ],
+    "features": [
+      "ECE 22.06 and ISI certified",
+      "Flip-up chin bar",
+      "Internal sun visor",
+      "Intercom pockets"
+    ],
+    "images": [
+      "/products/RE-HLM-005-1.svg",
+      "/products/RE-HLM-005-2.svg"
+    ],
+    "description": "Flip up the chin bar at fuel stops. Built for long tours."
+  },
+  {
+    "id": "RE-HLM-006",
+    "name": "Monsoon Anti-Fog Full-Face Helmet",
+    "department": "Gear",
+    "category": "Helmets",
+    "subcategory": "Full-Face",
+    "gender": "unisex",
+    "price": 3990,
+    "mrp": 4490,
+    "discountPct": 11,
+    "rating": 4.2,
+    "reviewCount": 267,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeStock": {
+      "S": 7,
+      "M": 16,
+      "L": 18,
+      "XL": 25
+    },
+    "stock": 66,
+    "colors": [
+      "Black",
+      "Yellow"
+    ],
+    "material": "Polycarbonate shell",
+    "season": [
+      "monsoon"
+    ],
+    "riderType": [
+      "urban",
+      "touring"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "ISI",
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "full-face",
+      "certified",
+      "anti-fog",
+      "monsoon"
+    ],
+    "features": [
+      "ISI certified",
+      "Anti-fog visor coating",
+      "Chin curtain"
+    ],
+    "images": [
+      "/products/RE-HLM-006-1.svg",
+      "/products/RE-HLM-006-2.svg"
+    ],
+    "description": "Keeps the view clear through rain and humidity."
+  },
+  {
+    "id": "RE-HLM-007",
+    "name": "Women's Fit Full-Face Helmet",
+    "department": "Gear",
+    "category": "Helmets",
+    "subcategory": "Full-Face",
+    "gender": "women",
+    "price": 4790,
+    "mrp": 4790,
+    "discountPct": 0,
+    "rating": 4.6,
+    "reviewCount": 465,
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ],
+    "sizeStock": {
+      "XS": 9,
+      "S": 28,
+      "M": 22
+    },
+    "stock": 59,
+    "colors": [
+      "Matte Teal",
+      "Gloss White"
+    ],
+    "material": "Polycarbonate shell, slimmer cheek pads",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "urban",
+      "touring"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "ISI, DOT",
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "full-face",
+      "certified",
+      "womens-fit"
+    ],
+    "features": [
+      "ISI and DOT certified",
+      "Smaller shell sizes",
+      "Ponytail-friendly lining"
+    ],
+    "images": [
+      "/products/RE-HLM-007-1.svg",
+      "/products/RE-HLM-007-2.svg"
+    ],
+    "description": "A full-face helmet sized for smaller heads."
+  },
+  {
+    "id": "RE-HLM-008",
+    "name": "Carbon Lite Touring Helmet",
+    "department": "Gear",
+    "category": "Helmets",
+    "subcategory": "Full-Face",
+    "gender": "unisex",
+    "price": 18990,
+    "mrp": 21990,
+    "discountPct": 14,
+    "rating": 4.1,
+    "reviewCount": 134,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeStock": {
+      "S": 28,
+      "M": 36,
+      "L": 8,
+      "XL": 24
+    },
+    "stock": 96,
+    "colors": [
+      "Carbon"
+    ],
+    "material": "Carbon fibre shell",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "touring"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "ECE 22.06",
+    "waterproof": false,
+    "isNew": true,
+    "tags": [
+      "full-face",
+      "certified",
+      "lightweight",
+      "premium"
+    ],
+    "features": [
+      "ECE 22.06 certified",
+      "Carbon shell around 1.3 kg",
+      "Pinlock included"
+    ],
+    "images": [
+      "/products/RE-HLM-008-1.svg",
+      "/products/RE-HLM-008-2.svg"
+    ],
+    "description": "Our lightest touring helmet, for long days in the saddle."
+  },
+  {
+    "id": "RE-GLV-001",
+    "name": "Sahyadri Waterproof Gloves",
+    "department": "Gear",
+    "category": "Gloves",
+    "subcategory": "Touring Gloves",
+    "gender": "unisex",
+    "price": 2490,
+    "mrp": 2790,
+    "discountPct": 11,
+    "rating": 4.2,
+    "reviewCount": 561,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "sizeStock": {
+      "S": 17,
+      "M": 9,
+      "L": 20,
+      "XL": 38,
+      "XXL": 32
+    },
+    "stock": 116,
+    "colors": [
+      "Black"
+    ],
+    "material": "Textile with waterproof insert",
+    "season": [
+      "monsoon"
+    ],
+    "riderType": [
+      "touring"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": true,
+    "isNew": false,
+    "tags": [
+      "waterproof",
+      "monsoon",
+      "knuckle-protection"
+    ],
+    "features": [
+      "Waterproof insert",
+      "Knuckle protection",
+      "Visor wiper on thumb"
+    ],
+    "images": [
+      "/products/RE-GLV-001-1.svg",
+      "/products/RE-GLV-001-2.svg"
+    ],
+    "description": "Dry hands through the monsoon."
+  },
+  {
+    "id": "RE-GLV-002",
+    "name": "Spiti Winter Gauntlet Gloves",
+    "department": "Gear",
+    "category": "Gloves",
+    "subcategory": "Winter Gloves",
+    "gender": "unisex",
+    "price": 3290,
+    "mrp": 3490,
+    "discountPct": 6,
+    "rating": 4.7,
+    "reviewCount": 135,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "sizeStock": {
+      "S": 24,
+      "M": 36,
+      "L": 20,
+      "XL": 7,
+      "XXL": 29
+    },
+    "stock": 116,
+    "colors": [
+      "Black"
+    ],
+    "material": "Textile and leather, thermal insulation",
+    "season": [
+      "winter"
+    ],
+    "riderType": [
+      "adventure",
+      "touring"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": true,
+    "isNew": false,
+    "tags": [
+      "winter",
+      "waterproof",
+      "thermal",
+      "high-altitude"
+    ],
+    "features": [
+      "Thermal insulation",
+      "Waterproof",
+      "Long gauntlet cuff",
+      "Hard knuckle"
+    ],
+    "images": [
+      "/products/RE-GLV-002-1.svg",
+      "/products/RE-GLV-002-2.svg"
+    ],
+    "description": "Warm, waterproof gauntlets for cold high-altitude rides."
+  },
+  {
+    "id": "RE-GLV-003",
+    "name": "Konkan Summer Mesh Gloves",
+    "department": "Gear",
+    "category": "Gloves",
+    "subcategory": "Summer Gloves",
+    "gender": "unisex",
+    "price": 1490,
+    "mrp": 1690,
+    "discountPct": 12,
+    "rating": 4.2,
+    "reviewCount": 346,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "sizeStock": {
+      "S": 7,
+      "M": 25,
+      "L": 17,
+      "XL": 17,
+      "XXL": 25
+    },
+    "stock": 91,
+    "colors": [
+      "Black",
+      "Grey"
+    ],
+    "material": "Mesh and leather palm",
+    "season": [
+      "summer"
+    ],
+    "riderType": [
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "summer",
+      "mesh",
+      "touchscreen"
+    ],
+    "features": [
+      "Ventilated mesh back",
+      "Leather palm",
+      "Touchscreen fingertip"
+    ],
+    "images": [
+      "/products/RE-GLV-003-1.svg",
+      "/products/RE-GLV-003-2.svg"
+    ],
+    "description": "Cool, light gloves for city riding."
+  },
+  {
+    "id": "RE-GLV-004",
+    "name": "Zanskar Adventure Gloves",
+    "department": "Gear",
+    "category": "Gloves",
+    "subcategory": "Adventure Gloves",
+    "gender": "men",
+    "price": 2790,
+    "mrp": 2790,
+    "discountPct": 0,
+    "rating": 4.0,
+    "reviewCount": 436,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "sizeStock": {
+      "S": 32,
+      "M": 13,
+      "L": 31,
+      "XL": 27,
+      "XXL": 22
+    },
+    "stock": 125,
+    "colors": [
+      "Black/Sand"
+    ],
+    "material": "Goatskin and textile",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "adventure",
+      "off-road"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "adventure",
+      "knuckle-protection"
+    ],
+    "features": [
+      "Hard knuckle",
+      "Reinforced palm",
+      "Short cuff for trail riding"
+    ],
+    "images": [
+      "/products/RE-GLV-004-1.svg",
+      "/products/RE-GLV-004-2.svg"
+    ],
+    "description": "Tough gloves for trails and long adventure days."
+  },
+  {
+    "id": "RE-GLV-005",
+    "name": "Women's Touring Gloves",
+    "department": "Gear",
+    "category": "Gloves",
+    "subcategory": "Touring Gloves",
+    "gender": "women",
+    "price": 2190,
+    "mrp": 2390,
+    "discountPct": 8,
+    "rating": 4.1,
+    "reviewCount": 590,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeStock": {
+      "XS": 27,
+      "S": 32,
+      "M": 28,
+      "L": 24
+    },
+    "stock": 111,
+    "colors": [
+      "Black",
+      "Maroon"
+    ],
+    "material": "Leather and textile",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "touring",
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "womens-fit",
+      "touchscreen",
+      "knuckle-protection"
+    ],
+    "features": [
+      "Women's fit",
+      "Touchscreen fingertip",
+      "Soft knuckle protection"
+    ],
+    "images": [
+      "/products/RE-GLV-005-1.svg",
+      "/products/RE-GLV-005-2.svg"
+    ],
+    "description": "All-season touring gloves sized for women."
+  },
+  {
+    "id": "RE-GLV-006",
+    "name": "Women's Winter Thermal Gloves",
+    "department": "Gear",
+    "category": "Gloves",
+    "subcategory": "Winter Gloves",
+    "gender": "women",
+    "price": 2690,
+    "mrp": 2690,
+    "discountPct": 0,
+    "rating": 4.6,
+    "reviewCount": 107,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeStock": {
+      "XS": 9,
+      "S": 31,
+      "M": 10,
+      "L": 14
+    },
+    "stock": 64,
+    "colors": [
+      "Black"
+    ],
+    "material": "Textile with thermal and waterproof layers",
+    "season": [
+      "winter"
+    ],
+    "riderType": [
+      "touring"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": true,
+    "isNew": false,
+    "tags": [
+      "winter",
+      "waterproof",
+      "thermal",
+      "womens-fit"
+    ],
+    "features": [
+      "Thermal lining",
+      "Waterproof",
+      "Women's fit"
+    ],
+    "images": [
+      "/products/RE-GLV-006-1.svg",
+      "/products/RE-GLV-006-2.svg"
+    ],
+    "description": "Warm winter gloves cut for women."
+  },
+  {
+    "id": "RE-GLV-007",
+    "name": "Heritage Leather Short Gloves",
+    "department": "Gear",
+    "category": "Gloves",
+    "subcategory": "Leather Gloves",
+    "gender": "men",
+    "price": 1990,
+    "mrp": 2290,
+    "discountPct": 13,
+    "rating": 4.6,
+    "reviewCount": 405,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "sizeStock": {
+      "S": 38,
+      "M": 21,
+      "L": 21,
+      "XL": 9,
+      "XXL": 17
+    },
+    "stock": 106,
+    "colors": [
+      "Brown",
+      "Black"
+    ],
+    "material": "Full-grain leather",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "cruiser",
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "leather",
+      "heritage",
+      "gift"
+    ],
+    "features": [
+      "Full-grain leather",
+      "Snap cuff",
+      "Padded palm"
+    ],
+    "images": [
+      "/products/RE-GLV-007-1.svg",
+      "/products/RE-GLV-007-2.svg"
+    ],
+    "description": "Classic short leather gloves."
+  },
+  {
+    "id": "RE-BOT-001",
+    "name": "Ridgeline Adventure Boots",
+    "department": "Gear",
+    "category": "Boots",
+    "subcategory": "Adventure Boots",
+    "gender": "men",
+    "price": 11990,
+    "mrp": 12990,
+    "discountPct": 8,
+    "rating": 4.2,
+    "reviewCount": 165,
+    "sizes": [
+      "UK 6",
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10",
+      "UK 11"
+    ],
+    "sizeStock": {
+      "UK 6": 27,
+      "UK 7": 25,
+      "UK 8": 31,
+      "UK 9": 15,
+      "UK 10": 13,
+      "UK 11": 12
+    },
+    "stock": 123,
+    "colors": [
+      "Black"
+    ],
+    "material": "Leather and synthetic with waterproof membrane",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "adventure",
+      "off-road"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": true,
+    "isNew": false,
+    "tags": [
+      "waterproof",
+      "adventure",
+      "high-altitude",
+      "armour"
+    ],
+    "features": [
+      "Ankle and shin protection",
+      "Waterproof membrane",
+      "Oil-resistant sole"
+    ],
+    "images": [
+      "/products/RE-BOT-001-1.svg",
+      "/products/RE-BOT-001-2.svg"
+    ],
+    "description": "Tall adventure boots for rocky trails and river crossings."
+  },
+  {
+    "id": "RE-BOT-002",
+    "name": "Monsoon Trail Riding Boots",
+    "department": "Gear",
+    "category": "Boots",
+    "subcategory": "Touring Boots",
+    "gender": "men",
+    "price": 7490,
+    "mrp": 7990,
+    "discountPct": 6,
+    "rating": 3.9,
+    "reviewCount": 36,
+    "sizes": [
+      "UK 6",
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10",
+      "UK 11"
+    ],
+    "sizeStock": {
+      "UK 6": 23,
+      "UK 7": 18,
+      "UK 8": 12,
+      "UK 9": 38,
+      "UK 10": 24,
+      "UK 11": 12
+    },
+    "stock": 127,
+    "colors": [
+      "Brown",
+      "Black"
+    ],
+    "material": "Leather with waterproof membrane",
+    "season": [
+      "monsoon"
+    ],
+    "riderType": [
+      "touring"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": true,
+    "isNew": false,
+    "tags": [
+      "waterproof",
+      "monsoon"
+    ],
+    "features": [
+      "Waterproof membrane",
+      "Gear-shift pad",
+      "Ankle protection"
+    ],
+    "images": [
+      "/products/RE-BOT-002-1.svg",
+      "/products/RE-BOT-002-2.svg"
+    ],
+    "description": "Mid-height boots that stay dry in heavy rain."
+  },
+  {
+    "id": "RE-BOT-003",
+    "name": "Heritage Lace-Up Riding Boots",
+    "department": "Gear",
+    "category": "Boots",
+    "subcategory": "Casual Riding Boots",
+    "gender": "men",
+    "price": 4790,
+    "mrp": 5490,
+    "discountPct": 13,
+    "rating": 3.9,
+    "reviewCount": 576,
+    "sizes": [
+      "UK 6",
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10",
+      "UK 11"
+    ],
+    "sizeStock": {
+      "UK 6": 28,
+      "UK 7": 22,
+      "UK 8": 15,
+      "UK 9": 2,
+      "UK 10": 13,
+      "UK 11": 20
+    },
+    "stock": 100,
+    "colors": [
+      "Tan",
+      "Dark Brown"
+    ],
+    "material": "Full-grain leather",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "urban",
+      "cruiser"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "heritage",
+      "leather"
+    ],
+    "features": [
+      "Full-grain leather",
+      "Reinforced toe",
+      "Gear-shift pad"
+    ],
+    "images": [
+      "/products/RE-BOT-003-1.svg",
+      "/products/RE-BOT-003-2.svg"
+    ],
+    "description": "Classic lace-up boots you can ride and walk in."
+  },
+  {
+    "id": "RE-BOT-004",
+    "name": "Urban Riding Sneakers",
+    "department": "Gear",
+    "category": "Boots",
+    "subcategory": "Riding Shoes",
+    "gender": "unisex",
+    "price": 3990,
+    "mrp": 3990,
+    "discountPct": 0,
+    "rating": 4.5,
+    "reviewCount": 405,
+    "sizes": [
+      "UK 5",
+      "UK 6",
+      "UK 7",
+      "UK 8",
+      "UK 9",
+      "UK 10",
+      "UK 11"
+    ],
+    "sizeStock": {
+      "UK 5": 19,
+      "UK 6": 13,
+      "UK 7": 37,
+      "UK 8": 16,
+      "UK 9": 18,
+      "UK 10": 19,
+      "UK 11": 11
+    },
+    "stock": 133,
+    "colors": [
+      "Black",
+      "Sand"
+    ],
+    "material": "Suede and textile",
+    "season": [
+      "summer"
+    ],
+    "riderType": [
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "summer",
+      "everyday"
+    ],
+    "features": [
+      "Ankle cups",
+      "Reinforced toe box",
+      "Grippy sole"
+    ],
+    "images": [
+      "/products/RE-BOT-004-1.svg",
+      "/products/RE-BOT-004-2.svg"
+    ],
+    "description": "Riding shoes that look like everyday sneakers."
+  },
+  {
+    "id": "RE-BOT-005",
+    "name": "Women's Touring Boots",
+    "department": "Gear",
+    "category": "Boots",
+    "subcategory": "Touring Boots",
+    "gender": "women",
+    "price": 6990,
+    "mrp": 7490,
+    "discountPct": 7,
+    "rating": 4.7,
+    "reviewCount": 191,
+    "sizes": [
+      "UK 3",
+      "UK 4",
+      "UK 5",
+      "UK 6",
+      "UK 7",
+      "UK 8"
+    ],
+    "sizeStock": {
+      "UK 3": 36,
+      "UK 4": 22,
+      "UK 5": 11,
+      "UK 6": 37,
+      "UK 7": 33,
+      "UK 8": 24
+    },
+    "stock": 163,
+    "colors": [
+      "Black"
+    ],
+    "material": "Leather with waterproof membrane",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "touring"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": true,
+    "isNew": false,
+    "tags": [
+      "waterproof",
+      "womens-fit"
+    ],
+    "features": [
+      "Women's last",
+      "Waterproof",
+      "Ankle protection"
+    ],
+    "images": [
+      "/products/RE-BOT-005-1.svg",
+      "/products/RE-BOT-005-2.svg"
+    ],
+    "description": "Waterproof touring boots built on a women's last."
+  },
+  {
+    "id": "RE-LUG-001",
+    "name": "Himalayan 450 Aluminium Pannier Set",
+    "department": "Accessories",
+    "category": "Luggage",
+    "subcategory": "Panniers",
+    "gender": "unisex",
+    "price": 32990,
+    "mrp": 34990,
+    "discountPct": 6,
+    "rating": 4.1,
+    "reviewCount": 100,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 33
+    },
+    "stock": 33,
+    "colors": [
+      "Silver",
+      "Black"
+    ],
+    "material": "Aluminium boxes with mounting rails",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "adventure"
+    ],
+    "fitment": "specific",
+    "compatibleBikes": [
+      "himalayan-450"
+    ],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "panniers",
+      "adventure",
+      "lockable",
+      "high-altitude"
+    ],
+    "features": [
+      "Two 35 L lockable boxes",
+      "Bike-specific rails included",
+      "Dust and water resistant"
+    ],
+    "images": [
+      "/products/RE-LUG-001-1.svg",
+      "/products/RE-LUG-001-2.svg"
+    ],
+    "description": "Lockable aluminium panniers made for the Himalayan 450."
+  },
+  {
+    "id": "RE-LUG-002",
+    "name": "Universal Waterproof Tail Bag 40L",
+    "department": "Accessories",
+    "category": "Luggage",
+    "subcategory": "Tail Bags",
+    "gender": "unisex",
+    "price": 4490,
+    "mrp": 4990,
+    "discountPct": 10,
+    "rating": 4.3,
+    "reviewCount": 381,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 39
+    },
+    "stock": 39,
+    "colors": [
+      "Black"
+    ],
+    "material": "Welded PVC tarpaulin",
+    "season": [
+      "monsoon",
+      "all-season"
+    ],
+    "riderType": [
+      "touring",
+      "adventure"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": true,
+    "isNew": false,
+    "tags": [
+      "waterproof",
+      "monsoon",
+      "touring"
+    ],
+    "features": [
+      "40 L capacity",
+      "Fully waterproof roll-top",
+      "Universal straps"
+    ],
+    "images": [
+      "/products/RE-LUG-002-1.svg",
+      "/products/RE-LUG-002-2.svg"
+    ],
+    "description": "A waterproof tail bag that straps onto almost any bike."
+  },
+  {
+    "id": "RE-LUG-003",
+    "name": "Magnetic Tank Bag 12L",
+    "department": "Accessories",
+    "category": "Luggage",
+    "subcategory": "Tank Bags",
+    "gender": "unisex",
+    "price": 2790,
+    "mrp": 2990,
+    "discountPct": 7,
+    "rating": 4.5,
+    "reviewCount": 227,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 27
+    },
+    "stock": 27,
+    "colors": [
+      "Black"
+    ],
+    "material": "Textile with magnetic base",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "touring"
+    ],
+    "fitment": "specific",
+    "compatibleBikes": [
+      "classic-350",
+      "goan-classic-350",
+      "bullet-350",
+      "classic-650",
+      "hunter-350",
+      "meteor-350",
+      "interceptor-650",
+      "continental-gt-650",
+      "super-meteor-650",
+      "shotgun-650"
+    ],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "tank-bag",
+      "touring"
+    ],
+    "features": [
+      "Magnetic base",
+      "Phone window",
+      "Rain cover included"
+    ],
+    "images": [
+      "/products/RE-LUG-003-1.svg",
+      "/products/RE-LUG-003-2.svg"
+    ],
+    "description": "A quick-fit tank bag for steel-tank models."
+  },
+  {
+    "id": "RE-LUG-004",
+    "name": "Classic 350 Canvas Saddle Bags",
+    "department": "Accessories",
+    "category": "Luggage",
+    "subcategory": "Saddle Bags",
+    "gender": "unisex",
+    "price": 5490,
+    "mrp": 5990,
+    "discountPct": 8,
+    "rating": 4.1,
+    "reviewCount": 75,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 13
+    },
+    "stock": 13,
+    "colors": [
+      "Olive",
+      "Brown"
+    ],
+    "material": "Waxed canvas with leather straps",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "cruiser",
+      "touring"
+    ],
+    "fitment": "specific",
+    "compatibleBikes": [
+      "classic-350",
+      "goan-classic-350",
+      "bullet-350"
+    ],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "heritage",
+      "saddle-bags",
+      "gift"
+    ],
+    "features": [
+      "Pair of 15 L bags",
+      "Fits the factory frame",
+      "Rain covers included"
+    ],
+    "images": [
+      "/products/RE-LUG-004-1.svg",
+      "/products/RE-LUG-004-2.svg"
+    ],
+    "description": "Heritage-style saddle bags for the Classic family."
+  },
+  {
+    "id": "RE-LUG-005",
+    "name": "Roll-Top Dry Bag 25L",
+    "department": "Accessories",
+    "category": "Luggage",
+    "subcategory": "Dry Bags",
+    "gender": "unisex",
+    "price": 1990,
+    "mrp": 1990,
+    "discountPct": 0,
+    "rating": 4.6,
+    "reviewCount": 393,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 13
+    },
+    "stock": 13,
+    "colors": [
+      "Yellow",
+      "Black"
+    ],
+    "material": "Welded PVC",
+    "season": [
+      "monsoon"
+    ],
+    "riderType": [
+      "adventure",
+      "touring"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": true,
+    "isNew": false,
+    "tags": [
+      "waterproof",
+      "monsoon",
+      "gift"
+    ],
+    "features": [
+      "25 L capacity",
+      "Roll-top closure",
+      "Shoulder strap"
+    ],
+    "images": [
+      "/products/RE-LUG-005-1.svg",
+      "/products/RE-LUG-005-2.svg"
+    ],
+    "description": "A simple waterproof bag for everything that must stay dry."
+  },
+  {
+    "id": "RE-LUG-006",
+    "name": "Riding Backpack 22L with Rain Cover",
+    "department": "Accessories",
+    "category": "Luggage",
+    "subcategory": "Backpacks",
+    "gender": "unisex",
+    "price": 2990,
+    "mrp": 3290,
+    "discountPct": 9,
+    "rating": 4.2,
+    "reviewCount": 57,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 40
+    },
+    "stock": 40,
+    "colors": [
+      "Black",
+      "Grey"
+    ],
+    "material": "Polyester",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "urban",
+      "touring"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "backpack",
+      "gift"
+    ],
+    "features": [
+      "22 L capacity",
+      "Rain cover",
+      "Chest strap",
+      "Helmet holder"
+    ],
+    "images": [
+      "/products/RE-LUG-006-1.svg",
+      "/products/RE-LUG-006-2.svg"
+    ],
+    "description": "A daily riding backpack with a built-in rain cover."
+  },
+  {
+    "id": "RE-PRT-001",
+    "name": "CE Level 2 Back Protector",
+    "department": "Gear",
+    "category": "Protection",
+    "subcategory": "Armour",
+    "gender": "unisex",
+    "price": 2990,
+    "mrp": 3290,
+    "discountPct": 9,
+    "rating": 4.5,
+    "reviewCount": 202,
+    "sizes": [
+      "S/M",
+      "L/XL"
+    ],
+    "sizeStock": {
+      "S/M": 40,
+      "L/XL": 35
+    },
+    "stock": 75,
+    "colors": [
+      "Black"
+    ],
+    "material": "Viscoelastic foam",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "touring",
+      "adventure",
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "CE Level 2",
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "armour",
+      "back-protector"
+    ],
+    "features": [
+      "CE Level 2",
+      "Fits most jacket back pockets",
+      "Perforated for airflow"
+    ],
+    "images": [
+      "/products/RE-PRT-001-1.svg",
+      "/products/RE-PRT-001-2.svg"
+    ],
+    "description": "Upgrade your jacket's back pad to Level 2."
+  },
+  {
+    "id": "RE-PRT-002",
+    "name": "Chest Protector Insert",
+    "department": "Gear",
+    "category": "Protection",
+    "subcategory": "Armour",
+    "gender": "unisex",
+    "price": 1490,
+    "mrp": 1490,
+    "discountPct": 0,
+    "rating": 4.1,
+    "reviewCount": 542,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 18
+    },
+    "stock": 18,
+    "colors": [
+      "Black"
+    ],
+    "material": "Viscoelastic foam",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "touring",
+      "adventure"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": "CE Level 1",
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "armour"
+    ],
+    "features": [
+      "Two-piece chest insert",
+      "Fits most textile jackets"
+    ],
+    "images": [
+      "/products/RE-PRT-002-1.svg",
+      "/products/RE-PRT-002-2.svg"
+    ],
+    "description": "Adds chest protection to your riding jacket."
+  },
+  {
+    "id": "RE-PRT-003",
+    "name": "Off-Road Knee Guard Set",
+    "department": "Gear",
+    "category": "Protection",
+    "subcategory": "Armour",
+    "gender": "unisex",
+    "price": 1790,
+    "mrp": 1990,
+    "discountPct": 10,
+    "rating": 4.0,
+    "reviewCount": 541,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 18
+    },
+    "stock": 18,
+    "colors": [
+      "Black"
+    ],
+    "material": "Hard shell over foam",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "off-road",
+      "adventure"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "armour",
+      "off-road"
+    ],
+    "features": [
+      "Hard-shell knee cups",
+      "Adjustable straps"
+    ],
+    "images": [
+      "/products/RE-PRT-003-1.svg",
+      "/products/RE-PRT-003-2.svg"
+    ],
+    "description": "Strap-on knee guards for trail days."
+  },
+  {
+    "id": "RE-PRT-004",
+    "name": "Thermal Base Layer Set",
+    "department": "Gear",
+    "category": "Protection",
+    "subcategory": "Layering",
+    "gender": "unisex",
+    "price": 2490,
+    "mrp": 2490,
+    "discountPct": 0,
+    "rating": 4.2,
+    "reviewCount": 414,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "sizeStock": {
+      "S": 14,
+      "M": 8,
+      "L": 37,
+      "XL": 30,
+      "XXL": 36
+    },
+    "stock": 125,
+    "colors": [
+      "Black"
+    ],
+    "material": "Merino-blend knit",
+    "season": [
+      "winter"
+    ],
+    "riderType": [
+      "adventure",
+      "touring"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "thermal",
+      "winter",
+      "high-altitude",
+      "layering"
+    ],
+    "features": [
+      "Top and bottom",
+      "Merino blend",
+      "Flat seams"
+    ],
+    "images": [
+      "/products/RE-PRT-004-1.svg",
+      "/products/RE-PRT-004-2.svg"
+    ],
+    "description": "A warm base layer for cold mornings on high passes."
+  },
+  {
+    "id": "RE-PRT-005",
+    "name": "Neck Gaiter and Balaclava Set",
+    "department": "Gear",
+    "category": "Protection",
+    "subcategory": "Layering",
+    "gender": "unisex",
+    "price": 790,
+    "mrp": 890,
+    "discountPct": 11,
+    "rating": 4.0,
+    "reviewCount": 249,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 31
+    },
+    "stock": 31,
+    "colors": [
+      "Black",
+      "Grey"
+    ],
+    "material": "Fleece and stretch knit",
+    "season": [
+      "winter"
+    ],
+    "riderType": [
+      "adventure",
+      "touring",
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "winter",
+      "layering",
+      "gift"
+    ],
+    "features": [
+      "Fleece neck gaiter",
+      "Thin balaclava for under the helmet"
+    ],
+    "images": [
+      "/products/RE-PRT-005-1.svg",
+      "/products/RE-PRT-005-2.svg"
+    ],
+    "description": "Keeps wind out of your collar and helmet."
+  },
+  {
+    "id": "RE-PRT-006",
+    "name": "Packable Rain Over-Suit",
+    "department": "Gear",
+    "category": "Protection",
+    "subcategory": "Rainwear",
+    "gender": "unisex",
+    "price": 2290,
+    "mrp": 2490,
+    "discountPct": 8,
+    "rating": 4.6,
+    "reviewCount": 95,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "sizeStock": {
+      "S": 26,
+      "M": 27,
+      "L": 24,
+      "XL": 8,
+      "XXL": 33
+    },
+    "stock": 118,
+    "colors": [
+      "Yellow/Black"
+    ],
+    "material": "PU-coated nylon",
+    "season": [
+      "monsoon"
+    ],
+    "riderType": [
+      "touring",
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": true,
+    "isNew": false,
+    "tags": [
+      "waterproof",
+      "monsoon",
+      "rainwear"
+    ],
+    "features": [
+      "Fits over riding gear",
+      "Packs into its own pouch",
+      "Hi-vis panels"
+    ],
+    "images": [
+      "/products/RE-PRT-006-1.svg",
+      "/products/RE-PRT-006-2.svg"
+    ],
+    "description": "A two-piece rain suit to pull over any jacket."
+  },
+  {
+    "id": "RE-ACC-001",
+    "name": "Classic 350 Touring Seat",
+    "department": "Accessories",
+    "category": "Bike Accessories",
+    "subcategory": "Seats",
+    "gender": "unisex",
+    "price": 4990,
+    "mrp": 5490,
+    "discountPct": 9,
+    "rating": 4.7,
+    "reviewCount": 612,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 20
+    },
+    "stock": 20,
+    "colors": [
+      "Brown",
+      "Black"
+    ],
+    "material": "Gel foam with vinyl cover",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "touring",
+      "cruiser"
+    ],
+    "fitment": "specific",
+    "compatibleBikes": [
+      "classic-350",
+      "goan-classic-350"
+    ],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "comfort",
+      "touring"
+    ],
+    "features": [
+      "Gel insert",
+      "Wider rider base",
+      "Bolt-on fit"
+    ],
+    "images": [
+      "/products/RE-ACC-001-1.svg",
+      "/products/RE-ACC-001-2.svg"
+    ],
+    "description": "A softer, wider seat for long days on the Classic."
+  },
+  {
+    "id": "RE-ACC-002",
+    "name": "Himalayan 450 Engine Guard",
+    "department": "Accessories",
+    "category": "Bike Accessories",
+    "subcategory": "Protection",
+    "gender": "unisex",
+    "price": 3990,
+    "mrp": 3990,
+    "discountPct": 0,
+    "rating": 4.6,
+    "reviewCount": 65,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 15
+    },
+    "stock": 15,
+    "colors": [
+      "Black"
+    ],
+    "material": "Powder-coated steel tube",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "adventure",
+      "off-road"
+    ],
+    "fitment": "specific",
+    "compatibleBikes": [
+      "himalayan-450"
+    ],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "crash-guard",
+      "adventure"
+    ],
+    "features": [
+      "Steel tube frame",
+      "Bolt-on fit"
+    ],
+    "images": [
+      "/products/RE-ACC-002-1.svg",
+      "/products/RE-ACC-002-2.svg"
+    ],
+    "description": "Protects the engine when the trail bites back."
+  },
+  {
+    "id": "RE-ACC-003",
+    "name": "Himalayan 450 Tall Touring Windscreen",
+    "department": "Accessories",
+    "category": "Bike Accessories",
+    "subcategory": "Windscreens",
+    "gender": "unisex",
+    "price": 3490,
+    "mrp": 3790,
+    "discountPct": 8,
+    "rating": 4.2,
+    "reviewCount": 574,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 9
+    },
+    "stock": 9,
+    "colors": [
+      "Clear",
+      "Tinted"
+    ],
+    "material": "Polycarbonate",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "adventure",
+      "touring"
+    ],
+    "fitment": "specific",
+    "compatibleBikes": [
+      "himalayan-450"
+    ],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "windscreen",
+      "touring",
+      "high-altitude"
+    ],
+    "features": [
+      "Taller than stock",
+      "Scratch-resistant coating"
+    ],
+    "images": [
+      "/products/RE-ACC-003-1.svg",
+      "/products/RE-ACC-003-2.svg"
+    ],
+    "description": "Less wind on your chest on long highway stretches."
+  },
+  {
+    "id": "RE-ACC-004",
+    "name": "Hunter 350 Flyscreen",
+    "department": "Accessories",
+    "category": "Bike Accessories",
+    "subcategory": "Windscreens",
+    "gender": "unisex",
+    "price": 1990,
+    "mrp": 2190,
+    "discountPct": 9,
+    "rating": 4.6,
+    "reviewCount": 269,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 15
+    },
+    "stock": 15,
+    "colors": [
+      "Black"
+    ],
+    "material": "ABS",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "urban"
+    ],
+    "fitment": "specific",
+    "compatibleBikes": [
+      "hunter-350"
+    ],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "styling"
+    ],
+    "features": [
+      "Compact sporty look",
+      "Bolt-on fit"
+    ],
+    "images": [
+      "/products/RE-ACC-004-1.svg",
+      "/products/RE-ACC-004-2.svg"
+    ],
+    "description": "A small flyscreen for a sharper front end."
+  },
+  {
+    "id": "RE-ACC-005",
+    "name": "Cruiser Backrest with Pad",
+    "department": "Accessories",
+    "category": "Bike Accessories",
+    "subcategory": "Backrests",
+    "gender": "unisex",
+    "price": 2490,
+    "mrp": 2490,
+    "discountPct": 0,
+    "rating": 4.7,
+    "reviewCount": 250,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 27
+    },
+    "stock": 27,
+    "colors": [
+      "Black"
+    ],
+    "material": "Steel frame, foam pad",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "cruiser",
+      "touring"
+    ],
+    "fitment": "specific",
+    "compatibleBikes": [
+      "meteor-350",
+      "super-meteor-650"
+    ],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "comfort",
+      "pillion"
+    ],
+    "features": [
+      "Padded pillion backrest",
+      "Bolt-on fit"
+    ],
+    "images": [
+      "/products/RE-ACC-005-1.svg",
+      "/products/RE-ACC-005-2.svg"
+    ],
+    "description": "More comfort for your pillion on long rides."
+  },
+  {
+    "id": "RE-ACC-006",
+    "name": "Aluminium Phone Mount with USB Charger",
+    "department": "Accessories",
+    "category": "Bike Accessories",
+    "subcategory": "Electronics",
+    "gender": "unisex",
+    "price": 2290,
+    "mrp": 2590,
+    "discountPct": 12,
+    "rating": 4.8,
+    "reviewCount": 134,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 12
+    },
+    "stock": 12,
+    "colors": [
+      "Black"
+    ],
+    "material": "Aluminium",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "touring",
+      "urban",
+      "adventure"
+    ],
+    "fitment": "specific",
+    "compatibleBikes": [
+      "classic-350",
+      "goan-classic-350",
+      "bullet-350",
+      "classic-650",
+      "hunter-350",
+      "guerrilla-450",
+      "interceptor-650",
+      "continental-gt-650",
+      "meteor-350",
+      "super-meteor-650",
+      "shotgun-650",
+      "himalayan-450",
+      "scram-440",
+      "bear-650"
+    ],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "navigation",
+      "gift",
+      "charger"
+    ],
+    "features": [
+      "Vibration damper",
+      "USB-C charger",
+      "Handlebar clamp"
+    ],
+    "images": [
+      "/products/RE-ACC-006-1.svg",
+      "/products/RE-ACC-006-2.svg"
+    ],
+    "description": "A secure phone mount with charging for navigation."
+  },
+  {
+    "id": "RE-ACC-007",
+    "name": "Classic Tank Pad",
+    "department": "Accessories",
+    "category": "Bike Accessories",
+    "subcategory": "Styling",
+    "gender": "unisex",
+    "price": 990,
+    "mrp": 1190,
+    "discountPct": 17,
+    "rating": 4.7,
+    "reviewCount": 356,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 20
+    },
+    "stock": 20,
+    "colors": [
+      "Black/Chrome"
+    ],
+    "material": "Rubber with chrome trim",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "cruiser",
+      "urban"
+    ],
+    "fitment": "specific",
+    "compatibleBikes": [
+      "classic-350",
+      "bullet-350",
+      "goan-classic-350"
+    ],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "styling",
+      "gift"
+    ],
+    "features": [
+      "Protects tank paint",
+      "Peel-and-stick"
+    ],
+    "images": [
+      "/products/RE-ACC-007-1.svg",
+      "/products/RE-ACC-007-2.svg"
+    ],
+    "description": "A small tank pad that protects the paint."
+  },
+  {
+    "id": "RE-ACC-008",
+    "name": "650 Twins Bar-End Mirrors",
+    "department": "Accessories",
+    "category": "Bike Accessories",
+    "subcategory": "Mirrors",
+    "gender": "unisex",
+    "price": 2790,
+    "mrp": 2990,
+    "discountPct": 7,
+    "rating": 4.1,
+    "reviewCount": 272,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 33
+    },
+    "stock": 33,
+    "colors": [
+      "Black"
+    ],
+    "material": "Machined aluminium",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "urban"
+    ],
+    "fitment": "specific",
+    "compatibleBikes": [
+      "interceptor-650",
+      "continental-gt-650"
+    ],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "styling",
+      "cafe-racer"
+    ],
+    "features": [
+      "Pair of mirrors",
+      "Anti-vibration mount"
+    ],
+    "images": [
+      "/products/RE-ACC-008-1.svg",
+      "/products/RE-ACC-008-2.svg"
+    ],
+    "description": "Clean café-style mirrors for the 650 twins."
+  },
+  {
+    "id": "RE-ACC-009",
+    "name": "Auxiliary LED Fog Lamp Kit",
+    "department": "Accessories",
+    "category": "Bike Accessories",
+    "subcategory": "Lighting",
+    "gender": "unisex",
+    "price": 6490,
+    "mrp": 6990,
+    "discountPct": 7,
+    "rating": 4.5,
+    "reviewCount": 530,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 13
+    },
+    "stock": 13,
+    "colors": [
+      "Black"
+    ],
+    "material": "Aluminium housing, LED",
+    "season": [
+      "all-season",
+      "monsoon"
+    ],
+    "riderType": [
+      "adventure",
+      "touring"
+    ],
+    "fitment": "specific",
+    "compatibleBikes": [
+      "himalayan-450",
+      "scram-440",
+      "guerrilla-450",
+      "bear-650"
+    ],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "lighting",
+      "adventure",
+      "monsoon"
+    ],
+    "features": [
+      "Pair of LED lamps",
+      "Switch and wiring harness",
+      "Mounting brackets"
+    ],
+    "images": [
+      "/products/RE-ACC-009-1.svg",
+      "/products/RE-ACC-009-2.svg"
+    ],
+    "description": "Extra light for fog and night rides. Check local rules on auxiliary lights."
+  },
+  {
+    "id": "RE-ACC-010",
+    "name": "All-Weather Bike Cover",
+    "department": "Accessories",
+    "category": "Bike Accessories",
+    "subcategory": "Covers",
+    "gender": "unisex",
+    "price": 1490,
+    "mrp": 1690,
+    "discountPct": 12,
+    "rating": 4.0,
+    "reviewCount": 411,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 19
+    },
+    "stock": 19,
+    "colors": [
+      "Grey"
+    ],
+    "material": "Polyester with waterproof coating",
+    "season": [
+      "monsoon",
+      "all-season"
+    ],
+    "riderType": [
+      "urban",
+      "cruiser",
+      "touring"
+    ],
+    "fitment": "specific",
+    "compatibleBikes": [
+      "classic-350",
+      "goan-classic-350",
+      "bullet-350",
+      "classic-650",
+      "hunter-350",
+      "guerrilla-450",
+      "interceptor-650",
+      "continental-gt-650",
+      "meteor-350",
+      "super-meteor-650",
+      "shotgun-650",
+      "himalayan-450",
+      "scram-440",
+      "bear-650"
+    ],
+    "certification": null,
+    "waterproof": true,
+    "isNew": false,
+    "tags": [
+      "waterproof",
+      "monsoon",
+      "gift"
+    ],
+    "features": [
+      "Waterproof coating",
+      "Elastic hem",
+      "Lock holes"
+    ],
+    "images": [
+      "/products/RE-ACC-010-1.svg",
+      "/products/RE-ACC-010-2.svg"
+    ],
+    "description": "Keeps your bike dry and dust-free when parked."
+  },
+  {
+    "id": "RE-TEE-001",
+    "name": "Heritage Script Tee",
+    "department": "Apparel",
+    "category": "Tees",
+    "subcategory": "Graphic Tees",
+    "gender": "men",
+    "price": 1290,
+    "mrp": 1290,
+    "discountPct": 0,
+    "rating": 4.7,
+    "reviewCount": 75,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "sizeStock": {
+      "S": 30,
+      "M": 25,
+      "L": 17,
+      "XL": 17,
+      "XXL": 21,
+      "3XL": 20
+    },
+    "stock": 130,
+    "colors": [
+      "Black",
+      "White"
+    ],
+    "material": "100% cotton, 180 GSM",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "urban",
+      "cruiser"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "graphic",
+      "gift",
+      "cotton"
+    ],
+    "features": [
+      "Soft cotton",
+      "Vintage script print"
+    ],
+    "images": [
+      "/products/RE-TEE-001-1.svg",
+      "/products/RE-TEE-001-2.svg"
+    ],
+    "description": "A soft cotton tee with a vintage script print."
+  },
+  {
+    "id": "RE-TEE-002",
+    "name": "Ride the Mountains Graphic Tee",
+    "department": "Apparel",
+    "category": "Tees",
+    "subcategory": "Graphic Tees",
+    "gender": "men",
+    "price": 1190,
+    "mrp": 1390,
+    "discountPct": 14,
+    "rating": 4.6,
+    "reviewCount": 66,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "sizeStock": {
+      "S": 18,
+      "M": 6,
+      "L": 14,
+      "XL": 12,
+      "XXL": 23,
+      "3XL": 28
+    },
+    "stock": 101,
+    "colors": [
+      "Olive",
+      "Black"
+    ],
+    "material": "100% cotton",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "adventure"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "graphic",
+      "gift",
+      "cotton"
+    ],
+    "features": [
+      "Mountain road print",
+      "Regular fit"
+    ],
+    "images": [
+      "/products/RE-TEE-002-1.svg",
+      "/products/RE-TEE-002-2.svg"
+    ],
+    "description": "For riders who'd rather be on a mountain road."
+  },
+  {
+    "id": "RE-TEE-003",
+    "name": "Piston Crest Tee",
+    "department": "Apparel",
+    "category": "Tees",
+    "subcategory": "Graphic Tees",
+    "gender": "unisex",
+    "price": 990,
+    "mrp": 1190,
+    "discountPct": 17,
+    "rating": 4.7,
+    "reviewCount": 494,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "sizeStock": {
+      "S": 29,
+      "M": 23,
+      "L": 14,
+      "XL": 8,
+      "XXL": 36,
+      "3XL": 9
+    },
+    "stock": 119,
+    "colors": [
+      "Grey Melange",
+      "Navy"
+    ],
+    "material": "Cotton blend",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "graphic",
+      "gift"
+    ],
+    "features": [
+      "Crest chest print",
+      "Relaxed fit"
+    ],
+    "images": [
+      "/products/RE-TEE-003-1.svg",
+      "/products/RE-TEE-003-2.svg"
+    ],
+    "description": "An easy everyday tee with a small crest."
+  },
+  {
+    "id": "RE-TEE-004",
+    "name": "Women's Open Road Tee",
+    "department": "Apparel",
+    "category": "Tees",
+    "subcategory": "Graphic Tees",
+    "gender": "women",
+    "price": 1090,
+    "mrp": 1090,
+    "discountPct": 0,
+    "rating": 4.6,
+    "reviewCount": 74,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeStock": {
+      "XS": 8,
+      "S": 9,
+      "M": 35,
+      "L": 26,
+      "XL": 20
+    },
+    "stock": 98,
+    "colors": [
+      "White",
+      "Maroon"
+    ],
+    "material": "100% cotton",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "urban",
+      "touring"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "graphic",
+      "gift",
+      "womens-fit"
+    ],
+    "features": [
+      "Women's fit",
+      "Open-road print"
+    ],
+    "images": [
+      "/products/RE-TEE-004-1.svg",
+      "/products/RE-TEE-004-2.svg"
+    ],
+    "description": "A soft women's tee with an open-road print."
+  },
+  {
+    "id": "RE-TEE-005",
+    "name": "Quick-Dry Riding Base Tee",
+    "department": "Apparel",
+    "category": "Tees",
+    "subcategory": "Performance Tees",
+    "gender": "unisex",
+    "price": 1490,
+    "mrp": 1490,
+    "discountPct": 0,
+    "rating": 4.6,
+    "reviewCount": 354,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "sizeStock": {
+      "S": 36,
+      "M": 13,
+      "L": 17,
+      "XL": 24,
+      "XXL": 10,
+      "3XL": 25
+    },
+    "stock": 125,
+    "colors": [
+      "Black"
+    ],
+    "material": "Polyester performance knit",
+    "season": [
+      "summer"
+    ],
+    "riderType": [
+      "touring",
+      "adventure"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "quick-dry",
+      "layering",
+      "summer"
+    ],
+    "features": [
+      "Moisture-wicking",
+      "Flat seams under armour"
+    ],
+    "images": [
+      "/products/RE-TEE-005-1.svg",
+      "/products/RE-TEE-005-2.svg"
+    ],
+    "description": "Wear it under your jacket to stay dry on hot rides."
+  },
+  {
+    "id": "RE-TEE-006",
+    "name": "Women's Café Racer Crop Tee",
+    "department": "Apparel",
+    "category": "Tees",
+    "subcategory": "Graphic Tees",
+    "gender": "women",
+    "price": 990,
+    "mrp": 1190,
+    "discountPct": 17,
+    "rating": 4.1,
+    "reviewCount": 188,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "sizeStock": {
+      "XS": 30,
+      "S": 6,
+      "M": 20,
+      "L": 40
+    },
+    "stock": 96,
+    "colors": [
+      "Black"
+    ],
+    "material": "Cotton",
+    "season": [
+      "summer"
+    ],
+    "riderType": [
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": true,
+    "tags": [
+      "graphic",
+      "womens-fit"
+    ],
+    "features": [
+      "Cropped fit",
+      "Café racer print"
+    ],
+    "images": [
+      "/products/RE-TEE-006-1.svg",
+      "/products/RE-TEE-006-2.svg"
+    ],
+    "description": "A cropped tee with a café racer print."
+  },
+  {
+    "id": "RE-TEE-007",
+    "name": "Long-Sleeve Thermal Riding Tee",
+    "department": "Apparel",
+    "category": "Tees",
+    "subcategory": "Performance Tees",
+    "gender": "men",
+    "price": 1690,
+    "mrp": 1690,
+    "discountPct": 0,
+    "rating": 3.9,
+    "reviewCount": 21,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "sizeStock": {
+      "S": 13,
+      "M": 36,
+      "L": 31,
+      "XL": 37,
+      "XXL": 27,
+      "3XL": 17
+    },
+    "stock": 161,
+    "colors": [
+      "Black",
+      "Charcoal"
+    ],
+    "material": "Brushed polyester",
+    "season": [
+      "winter"
+    ],
+    "riderType": [
+      "touring",
+      "adventure"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "thermal",
+      "winter",
+      "layering",
+      "high-altitude"
+    ],
+    "features": [
+      "Brushed inside for warmth",
+      "Thumb loops"
+    ],
+    "images": [
+      "/products/RE-TEE-007-1.svg",
+      "/products/RE-TEE-007-2.svg"
+    ],
+    "description": "A warm long-sleeve layer for winter rides."
+  },
+  {
+    "id": "RE-HOD-001",
+    "name": "Garage Crew Hoodie",
+    "department": "Apparel",
+    "category": "Hoodies",
+    "subcategory": "Pullover Hoodies",
+    "gender": "men",
+    "price": 2490,
+    "mrp": 2790,
+    "discountPct": 11,
+    "rating": 4.4,
+    "reviewCount": 109,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "sizeStock": {
+      "S": 15,
+      "M": 11,
+      "L": 16,
+      "XL": 32,
+      "XXL": 40,
+      "3XL": 12
+    },
+    "stock": 126,
+    "colors": [
+      "Black",
+      "Olive"
+    ],
+    "material": "Cotton fleece, 320 GSM",
+    "season": [
+      "winter"
+    ],
+    "riderType": [
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "winter",
+      "gift",
+      "cotton"
+    ],
+    "features": [
+      "Heavy cotton fleece",
+      "Kangaroo pocket"
+    ],
+    "images": [
+      "/products/RE-HOD-001-1.svg",
+      "/products/RE-HOD-001-2.svg"
+    ],
+    "description": "A heavyweight hoodie for cold garage evenings."
+  },
+  {
+    "id": "RE-HOD-002",
+    "name": "Women's Mountain Zip Hoodie",
+    "department": "Apparel",
+    "category": "Hoodies",
+    "subcategory": "Zip Hoodies",
+    "gender": "women",
+    "price": 2690,
+    "mrp": 2690,
+    "discountPct": 0,
+    "rating": 4.4,
+    "reviewCount": 591,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sizeStock": {
+      "XS": 30,
+      "S": 18,
+      "M": 10,
+      "L": 23,
+      "XL": 9
+    },
+    "stock": 90,
+    "colors": [
+      "Maroon",
+      "Grey"
+    ],
+    "material": "Cotton-poly fleece",
+    "season": [
+      "winter"
+    ],
+    "riderType": [
+      "urban",
+      "touring"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "winter",
+      "gift",
+      "womens-fit"
+    ],
+    "features": [
+      "Full zip",
+      "Women's fit",
+      "Mountain print"
+    ],
+    "images": [
+      "/products/RE-HOD-002-1.svg",
+      "/products/RE-HOD-002-2.svg"
+    ],
+    "description": "A zip hoodie with a mountain print."
+  },
+  {
+    "id": "RE-HOD-003",
+    "name": "Windproof Riding Hoodie",
+    "department": "Apparel",
+    "category": "Hoodies",
+    "subcategory": "Riding Hoodies",
+    "gender": "unisex",
+    "price": 3490,
+    "mrp": 3990,
+    "discountPct": 13,
+    "rating": 4.5,
+    "reviewCount": 564,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "sizeStock": {
+      "S": 40,
+      "M": 32,
+      "L": 10,
+      "XL": 35,
+      "XXL": 38,
+      "3XL": 22
+    },
+    "stock": 177,
+    "colors": [
+      "Black"
+    ],
+    "material": "Fleece with windproof membrane",
+    "season": [
+      "winter"
+    ],
+    "riderType": [
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "winter",
+      "windproof",
+      "armour-ready"
+    ],
+    "features": [
+      "Windproof membrane",
+      "Pockets for CE armour (sold separately)"
+    ],
+    "images": [
+      "/products/RE-HOD-003-1.svg",
+      "/products/RE-HOD-003-2.svg"
+    ],
+    "description": "A hoodie that blocks wind and takes armour inserts. Not a substitute for a riding jacket."
+  },
+  {
+    "id": "RE-HOD-004",
+    "name": "Heritage Fleece Pullover",
+    "department": "Apparel",
+    "category": "Hoodies",
+    "subcategory": "Pullover Hoodies",
+    "gender": "men",
+    "price": 2290,
+    "mrp": 2290,
+    "discountPct": 0,
+    "rating": 4.8,
+    "reviewCount": 137,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "sizeStock": {
+      "S": 22,
+      "M": 23,
+      "L": 38,
+      "XL": 37,
+      "XXL": 23,
+      "3XL": 27
+    },
+    "stock": 170,
+    "colors": [
+      "Navy",
+      "Grey"
+    ],
+    "material": "Polar fleece",
+    "season": [
+      "winter"
+    ],
+    "riderType": [
+      "urban",
+      "cruiser"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "winter",
+      "gift",
+      "heritage"
+    ],
+    "features": [
+      "Half zip",
+      "Polar fleece"
+    ],
+    "images": [
+      "/products/RE-HOD-004-1.svg",
+      "/products/RE-HOD-004-2.svg"
+    ],
+    "description": "A warm half-zip fleece with heritage styling."
+  },
+  {
+    "id": "RE-CAP-001",
+    "name": "Classic Logo Cap",
+    "department": "Apparel",
+    "category": "Caps",
+    "subcategory": "Caps",
+    "gender": "unisex",
+    "price": 690,
+    "mrp": 790,
+    "discountPct": 13,
+    "rating": 4.6,
+    "reviewCount": 405,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 11
+    },
+    "stock": 11,
+    "colors": [
+      "Black",
+      "Khaki"
+    ],
+    "material": "Cotton twill",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "gift"
+    ],
+    "features": [
+      "Adjustable strap",
+      "Embroidered logo"
+    ],
+    "images": [
+      "/products/RE-CAP-001-1.svg",
+      "/products/RE-CAP-001-2.svg"
+    ],
+    "description": "An everyday cotton cap."
+  },
+  {
+    "id": "RE-CAP-002",
+    "name": "Trucker Mesh Cap",
+    "department": "Apparel",
+    "category": "Caps",
+    "subcategory": "Caps",
+    "gender": "unisex",
+    "price": 790,
+    "mrp": 790,
+    "discountPct": 0,
+    "rating": 4.3,
+    "reviewCount": 27,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 26
+    },
+    "stock": 26,
+    "colors": [
+      "Olive"
+    ],
+    "material": "Cotton front, mesh back",
+    "season": [
+      "summer"
+    ],
+    "riderType": [
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "gift",
+      "summer"
+    ],
+    "features": [
+      "Snapback",
+      "Mesh back"
+    ],
+    "images": [
+      "/products/RE-CAP-002-1.svg",
+      "/products/RE-CAP-002-2.svg"
+    ],
+    "description": "A breezy trucker cap."
+  },
+  {
+    "id": "RE-CAP-003",
+    "name": "Wool Beanie",
+    "department": "Apparel",
+    "category": "Caps",
+    "subcategory": "Beanies",
+    "gender": "unisex",
+    "price": 590,
+    "mrp": 690,
+    "discountPct": 14,
+    "rating": 4.2,
+    "reviewCount": 500,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 29
+    },
+    "stock": 29,
+    "colors": [
+      "Black",
+      "Grey"
+    ],
+    "material": "Acrylic-wool blend",
+    "season": [
+      "winter"
+    ],
+    "riderType": [
+      "urban",
+      "adventure"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "gift",
+      "winter"
+    ],
+    "features": [
+      "Ribbed knit",
+      "Folded cuff"
+    ],
+    "images": [
+      "/products/RE-CAP-003-1.svg",
+      "/products/RE-CAP-003-2.svg"
+    ],
+    "description": "A warm beanie for cold stops."
+  },
+  {
+    "id": "RE-CAP-004",
+    "name": "Women's Twill Cap",
+    "department": "Apparel",
+    "category": "Caps",
+    "subcategory": "Caps",
+    "gender": "women",
+    "price": 690,
+    "mrp": 690,
+    "discountPct": 0,
+    "rating": 4.8,
+    "reviewCount": 205,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 16
+    },
+    "stock": 16,
+    "colors": [
+      "Maroon"
+    ],
+    "material": "Cotton twill",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "gift",
+      "womens-fit"
+    ],
+    "features": [
+      "Smaller crown",
+      "Adjustable strap"
+    ],
+    "images": [
+      "/products/RE-CAP-004-1.svg",
+      "/products/RE-CAP-004-2.svg"
+    ],
+    "description": "A cap with a smaller fit."
+  },
+  {
+    "id": "RE-MER-001",
+    "name": "Enamel Badge Keychain",
+    "department": "Merch",
+    "category": "Merchandise",
+    "subcategory": "Keychains",
+    "gender": "unisex",
+    "price": 490,
+    "mrp": 490,
+    "discountPct": 0,
+    "rating": 4.6,
+    "reviewCount": 480,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 16
+    },
+    "stock": 16,
+    "colors": [
+      "Brass"
+    ],
+    "material": "Brass and enamel",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "gift"
+    ],
+    "features": [
+      "Enamel badge",
+      "Split ring"
+    ],
+    "images": [
+      "/products/RE-MER-001-1.svg",
+      "/products/RE-MER-001-2.svg"
+    ],
+    "description": "A small gift for any rider."
+  },
+  {
+    "id": "RE-MER-002",
+    "name": "Steel Camping Mug",
+    "department": "Merch",
+    "category": "Merchandise",
+    "subcategory": "Drinkware",
+    "gender": "unisex",
+    "price": 690,
+    "mrp": 790,
+    "discountPct": 13,
+    "rating": 4.8,
+    "reviewCount": 170,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 31
+    },
+    "stock": 31,
+    "colors": [
+      "Cream"
+    ],
+    "material": "Enamelled steel",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "adventure",
+      "touring"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "gift",
+      "camping"
+    ],
+    "features": [
+      "350 ml",
+      "Enamel finish"
+    ],
+    "images": [
+      "/products/RE-MER-002-1.svg",
+      "/products/RE-MER-002-2.svg"
+    ],
+    "description": "For roadside chai on long rides."
+  },
+  {
+    "id": "RE-MER-003",
+    "name": "Leather Card Wallet",
+    "department": "Merch",
+    "category": "Merchandise",
+    "subcategory": "Wallets",
+    "gender": "unisex",
+    "price": 1490,
+    "mrp": 1690,
+    "discountPct": 12,
+    "rating": 3.9,
+    "reviewCount": 69,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 34
+    },
+    "stock": 34,
+    "colors": [
+      "Tan",
+      "Black"
+    ],
+    "material": "Full-grain leather",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "gift",
+      "leather"
+    ],
+    "features": [
+      "Four card slots",
+      "Embossed crest"
+    ],
+    "images": [
+      "/products/RE-MER-003-1.svg",
+      "/products/RE-MER-003-2.svg"
+    ],
+    "description": "A slim leather wallet."
+  },
+  {
+    "id": "RE-MER-004",
+    "name": "Vintage Poster Print Set",
+    "department": "Merch",
+    "category": "Merchandise",
+    "subcategory": "Posters",
+    "gender": "unisex",
+    "price": 1290,
+    "mrp": 1290,
+    "discountPct": 0,
+    "rating": 4.4,
+    "reviewCount": 438,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 29
+    },
+    "stock": 29,
+    "colors": [
+      "Multi"
+    ],
+    "material": "Art paper",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "urban"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "gift",
+      "decor"
+    ],
+    "features": [
+      "Set of three A3 prints"
+    ],
+    "images": [
+      "/products/RE-MER-004-1.svg",
+      "/products/RE-MER-004-2.svg"
+    ],
+    "description": "Three vintage-style riding posters for the garage wall."
+  },
+  {
+    "id": "RE-MER-005",
+    "name": "1:12 Scale Heritage Bike Model",
+    "department": "Merch",
+    "category": "Merchandise",
+    "subcategory": "Models",
+    "gender": "unisex",
+    "price": 3490,
+    "mrp": 3490,
+    "discountPct": 0,
+    "rating": 4.2,
+    "reviewCount": 194,
+    "sizes": [
+      "One Size"
+    ],
+    "sizeStock": {
+      "One Size": 2
+    },
+    "stock": 2,
+    "colors": [
+      "Black"
+    ],
+    "material": "Die-cast metal",
+    "season": [
+      "all-season"
+    ],
+    "riderType": [
+      "cruiser"
+    ],
+    "fitment": "universal",
+    "compatibleBikes": [],
+    "certification": null,
+    "waterproof": false,
+    "isNew": false,
+    "tags": [
+      "gift",
+      "collectible"
+    ],
+    "features": [
+      "Die-cast metal",
+      "Display base"
+    ],
+    "images": [
+      "/products/RE-MER-005-1.svg",
+      "/products/RE-MER-005-2.svg"
+    ],
+    "description": "A detailed die-cast model for the shelf."
+  }
+]

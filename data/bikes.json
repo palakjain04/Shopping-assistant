@@ -1,0 +1,72 @@
+[
+  {
+    "id": "classic-350",
+    "name": "Classic 350",
+    "family": "Heritage"
+  },
+  {
+    "id": "goan-classic-350",
+    "name": "Goan Classic 350",
+    "family": "Heritage"
+  },
+  {
+    "id": "bullet-350",
+    "name": "Bullet 350",
+    "family": "Heritage"
+  },
+  {
+    "id": "classic-650",
+    "name": "Classic 650",
+    "family": "Heritage"
+  },
+  {
+    "id": "hunter-350",
+    "name": "Hunter 350",
+    "family": "Roadster"
+  },
+  {
+    "id": "guerrilla-450",
+    "name": "Guerrilla 450",
+    "family": "Roadster"
+  },
+  {
+    "id": "interceptor-650",
+    "name": "Interceptor 650",
+    "family": "Roadster"
+  },
+  {
+    "id": "continental-gt-650",
+    "name": "Continental GT 650",
+    "family": "Pure Sport"
+  },
+  {
+    "id": "meteor-350",
+    "name": "Meteor 350",
+    "family": "Cruiser"
+  },
+  {
+    "id": "super-meteor-650",
+    "name": "Super Meteor 650",
+    "family": "Cruiser"
+  },
+  {
+    "id": "shotgun-650",
+    "name": "Shotgun 650",
+    "family": "Cruiser"
+  },
+  {
+    "id": "himalayan-450",
+    "name": "Himalayan 450",
+    "family": "Adventure"
+  },
+  {
+    "id": "scram-440",
+    "name": "Scram 440",
+    "family": "Scrambler"
+  },
+  {
+    "id": "bear-650",
+    "name": "Bear 650",
+    "family": "Scrambler"
+  }
+]

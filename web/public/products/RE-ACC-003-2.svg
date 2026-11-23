@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Himalayan 450 Tall Touring Windscreen (demo image)">
+  <rect width="800" height="1000" fill="#1c1c1c"/>
+  <circle cx="400" cy="380.0" r="192.0" fill="#dfe8ec" opacity="0.35"/>
+  <g transform="translate(240.0 220) scale(1.6)" fill="none" stroke="#f2f2f2" stroke-width="4.00" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M55 140 A28 28 0 1 0 55.1 140 M145 140 A28 28 0 1 0 145.1 140 M55 140 L90 85 L130 85 L145 140 M90 85 L80 60 L65 60 M130 85 L140 65 L155 65"/>
+  </g>
+  <text x="400" y="830" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" letter-spacing="4" fill="#9a9a9a">BIKE ACCESSORIES</text>
+  <text x="400" y="875" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="600" fill="#f2f2f2">Himalayan 450 Tall Touring Windscreen</text>
+  <text x="770" y="40" text-anchor="end" font-family="Arial, sans-serif" font-size="20" fill="#9a9a9a">DEMO IMAGE</text>
+</svg>
