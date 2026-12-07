@@ -64,10 +64,11 @@ The full detail is in `docs/CHANGES_2026-12.md`.
 Do these in order. Steps 2-7 are in **Cloud Shell** on the machine with GCP access, inside the project folder.
 
 ### Step 0. Get the new code onto GitHub (this machine)
-The changes are 3 commits on this machine that are not on GitHub yet:
+The changes are commits on this machine that are not on GitHub yet:
 - `f2211d9` kits, popular searches, 24h sessions and memory, export importer
 - `69f86b7` real photos, client photo folder
 - `6f3e0ab` products first, no sample profiles, new suggested questions
+- then this guide (`RE_updated_data.md`)
 
 Push them to `palakjain04/Shopping-assistant` (private), or ask Claude to push them:
 ```bash
@@ -83,7 +84,8 @@ So you can compare and roll back if needed:
 ```bash
 cd ~/re-shopping-assistant        # or wherever you cloned it
 git pull
-git log --oneline -3              # the top line must be 6f3e0ab
+git log --oneline -5              # must list 6f3e0ab and the RE_updated_data.md commit
+ls RE_updated_data.md             # this file must be there
 source scripts/env.sh
 echo $PROJECT_ID $REGION $CATALOG $AGENT_ID
 ```
