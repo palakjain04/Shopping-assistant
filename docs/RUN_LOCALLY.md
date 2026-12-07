@@ -58,7 +58,7 @@ Things to try:
   - "I ride a Himalayan, need a jacket for monsoon under 9000", then "only black, size L", then "add the L to my cart"
   - "Show me helmets", then "compare the first two"
   - "Plan gear for a Ladakh trip in June", then "Himalayan, L, men's", then **Add all**
-  - "Shop as Arjun" (sample customer profile)
+  - "Just got a Hunter 350, what gear should I buy?" (a kit straight away, no questions first)
   - "mujhe winter gloves chahiye"
 - **Bag**: coupon `KITUP1500`, then the demo checkout.
 

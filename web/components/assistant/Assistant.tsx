@@ -4,7 +4,6 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowRight, Mic, Minus, Plus, Sparkles, X } from "lucide-react";
-import { profiles } from "@/lib/catalog";
 import { ASSISTANT_NAME, DISCLAIMER, GREETING_BUBBLE, NOTICE, STARTER_CHIPS, WELCOME_TEXT } from "@/lib/assistant/prompts";
 import { cn } from "@/lib/utils";
 import { useAssistant, type UiMessage } from "@/stores/assistant";
@@ -236,10 +235,7 @@ function Welcome({ compact }: { compact: boolean }) {
       </div>
       <p className="mt-6 text-[16px] leading-relaxed">{WELCOME_TEXT}</p>
       <div className="mt-5">
-        <Chips intro="You can ask me things like:" chips={STARTER_CHIPS} />
-      </div>
-      <div className="mt-5">
-        <Chips intro="Or try a sample customer profile:" chips={profiles.map((p) => `Shop as ${p.name.split(" ")[0]}`)} />
+        <Chips intro="Riders often ask:" chips={STARTER_CHIPS} />
       </div>
     </div>
   );

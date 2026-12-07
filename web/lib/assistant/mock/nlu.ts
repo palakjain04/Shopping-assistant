@@ -3,12 +3,12 @@
  * price, size, colour, bike, season, rider type) and an intent from English or
  * Hinglish. Deliberately simple and predictable so demos can be rehearsed.
  */
-import { bikes, products, profiles } from "../../catalog";
+import { bikes, products } from "../../catalog";
 
 export type Intent =
   | "greeting" | "thanks" | "bike_sales" | "service" | "policy" | "rude" | "delivery" | "offers"
   | "size_help" | "add_to_cart" | "wishlist" | "compare" | "complete_kit" | "bundle" | "gift"
-  | "price_question" | "persona" | "search" | "refine" | "unknown";
+  | "price_question" | "search" | "refine" | "unknown";
 
 export interface Slots {
   category?: string;
@@ -25,7 +25,6 @@ export interface Slots {
   pincode?: string;
   ordinals: number[]; // 0-based references like "first two", "the second one"
   bundleGoal?: "high-altitude" | "monsoon" | "city-summer" | "starter";
-  profileId?: string;
   qty?: number;
   named: string[]; // product ids mentioned by name
 }
@@ -153,7 +152,8 @@ export function parse(raw: string): Parsed {
   if (/\b(touring|tour|long rides?|highway)\b/.test(t)) slots.riderType = "touring";
   else if (/\b(off-?road|trail|dirt)\b/.test(t)) slots.riderType = "off-road";
   else if (/\b(adventure|adv)\b/.test(t)) slots.riderType = "adventure";
-  else if (/\b(city|commute|commuting|urban|daily|office)\b/.test(t)) slots.riderType = "urban";
+  // "monsoon commute": the weather matters more than the riding style, so don't add a style filter on top
+  else if (!slots.season && !slots.waterproof && /\b(city|commute|commuting|urban|daily|office)\b/.test(t)) slots.riderType = "urban";
   else if (/\b(cruis(er|ing))\b/.test(t)) slots.riderType = "cruiser";
 
   // --- ordinals ("first two", "1st and 3rd", "second one", "pehla")
@@ -171,15 +171,18 @@ export function parse(raw: string): Parsed {
   const qty = t.match(/\b(\d)\s*(?:pcs|pieces|units|qty|of them)\b/) ?? t.match(/\b(two|three)\b(?= of)/);
   if (qty) slots.qty = qty[1] === "two" ? 2 : qty[1] === "three" ? 3 : Number(qty[1]);
 
-  // --- trip / bundle goal
-  if (/\b(ladakh|leh|spiti|zanskar|himalayas|mountain|high[- ]?altitude|passes?|kashmir|manali|sikkim)\b/.test(t) && /\b(trip|ride|tour|gear|kit|plan|going|jaa|ja raha|packing|pack)\b/.test(t)) slots.bundleGoal = "high-altitude";
-  else if (/\b(monsoon|rain|rainy) (riding )?(kit|set|gear|gear set|bundle)\b/.test(t)) slots.bundleGoal = "monsoon";
-  else if (/\b(city|commut\w*|summer) (kit|set|bundle)\b/.test(t)) slots.bundleGoal = "city-summer";
-  else if (/\b(first|starter|beginner|new rider|complete) (kit|set|gear)\b/.test(t)) slots.bundleGoal = "starter";
-
-  // --- persona
-  const persona = profiles.find((p) => new RegExp(`\\b(shop as|i am|i'm|im|main|as)\\s+${p.name.split(" ")[0].toLowerCase()}\\b`).test(t));
-  if (persona) slots.profileId = persona.id;
+  // --- the shopper's situation -> a whole kit, shown straight away (only when no single category was asked for)
+  // Mountains: a place on its own is enough ("spiti next week", "leh jaa raha hoon").
+  const mountains = /\b(ladakh|leh|spiti|zanskar|himalayas?|high[- ]?altitude|kashmir|manali|sikkim|kaza|khardung ?la|rohtang|umling ?la|tawang|uttarakhand|mountains?|passes)\b/.test(t);
+  const tripWord = /\b(trip|ride|riding|tour|road ?trip|gear|kit|plan|planning|going|heading|jaa|ja raha|ja rahi|jaana|jana|packing|pack|next (week|month))\b/.test(t);
+  const rain = /\b(monsoon|rain|rainy|raining|barish|baarish|wet weather)\b/.test(t);
+  const commute = /\b(commut\w*|office|daily|city)\b/.test(t);
+  if (mountains && (tripWord || !slots.category)) {
+    if (slots.category) slots.season ??= "winter"; // "jacket for my Ladakh trip": warm, layered jackets
+    else slots.bundleGoal = "high-altitude";
+  } else if (!slots.category && rain && (commute || /\b(kit|set|gear|bundle|ride|riding)\b/.test(t))) slots.bundleGoal = "monsoon";
+  else if (!slots.category && /\b(city|commut\w*|summer|garmi) (riding )?(kit|set|bundle|gear)\b|\b(daily|office) (commute|ride|riding)\b|\bcommut\w* to (office|work|college)\b/.test(t)) slots.bundleGoal = "city-summer";
+  else if (!slots.category && /\b(first|starter|beginner|new rider|complete|basic) (riding )?(kit|set|gear)\b|\b(just (bought|got|picked up)|got my (new )?\w+ (bike|delivered)|first bike|new rider|naya bike li|nayi bike li|new to riding|started riding|learning to ride|getting delivery)\b/.test(t)) slots.bundleGoal = "starter";
 
   slots.named = namedProducts(t, slots.category);
 
@@ -193,9 +196,10 @@ function detectIntent(t: string, s: Slots): Intent {
   if (/^\s*(hi|hello|hey|hii+|namaste|namaskar|yo|good (morning|evening|afternoon))\b[\s!.]*$/.test(t)) return "greeting";
   if (/^\s*(thanks|thank you|thx|ty|shukriya|dhanyavaad|ok thanks|great|cool|perfect)\b[\s!.]*$/.test(t)) return "thanks";
   if (/\b(stupid|idiot|useless|dumb|shut up|bakwas|bekaar|bekar|worst|hate you|f\*+|wtf)\b/.test(t)) return "rude";
-  if (s.profileId) return "persona";
-  if (!productWord && /\b(sell|buy|book|price of|cost of|on-?road|ex-?showroom|test ride|emi|loan|finance|exchange my)\b.*\b(bikes?|motorcycles?|motorbikes?)\b|\b(bikes?|motorcycles?)\b.*\b(sell|for sale|kitne ki|price|cost|buy)\b/.test(t)) return "bike_sales";
-  if (!productWord && s.bike && /\b(buy|book|price|cost|on-?road|test ride|kitne ki|emi)\b/.test(t)) return "bike_sales";
+  // "just got a Hunter 350, what gear should I buy?" is about gear, not buying the motorcycle
+  const aboutGear = /\b(gear|kit|accessor\w*|apparel|riding wear|what (do i|should i) (need|buy|get))\b/.test(t);
+  if (!productWord && !aboutGear && /\b(sell|buy|book|price of|cost of|on-?road|ex-?showroom|test ride|emi|loan|finance|exchange my)\b.*\b(bikes?|motorcycles?|motorbikes?)\b|\b(bikes?|motorcycles?)\b.*\b(sell|for sale|kitne ki|price|cost|buy)\b/.test(t)) return "bike_sales";
+  if (!productWord && !aboutGear && s.bike && /\b(buy|book|price|cost|on-?road|test ride|kitne ki|emi)\b/.test(t)) return "bike_sales";
   if (/\b(servic(e|ing)|repair|mechanic|spare parts?)\b/.test(t) && !productWord) return "service";
   if (/\b(returns?|refunds?|exchange|warranty|guarantee|cancel(lation)?|return policy)\b/.test(t)) return "policy";
   if (s.pincode || /\b(deliver(y|ed)?|ship(ping)?|pincode|pin code|cod|cash on delivery|kab tak aayega)\b/.test(t)) return "delivery";
@@ -205,7 +209,8 @@ function detectIntent(t: string, s: Slots): Intent {
   if (/\b(wish ?list|save (it|this|that)|favourite|favorite|bookmark)\b/.test(t)) return "wishlist";
   if (/\b(compare|comparison|vs\.?|versus|difference|better between|which is better|farak|fark)\b/.test(t)) return "compare";
   if (/\b(goes? with|go with|match(es|ing)?|pair (it |this )?with|complete the (kit|look)|what else|along with|iske saath|iske sath)\b/.test(t)) return "complete_kit";
-  if (s.bundleGoal) return "bundle";
+  // "gift for my brother who just got a Classic 350" is a gift, not the shopper's own starter kit
+  if (s.bundleGoal && !/\b(gift|present|tohfa|birthday|anniversary|surprise)\b/.test(t)) return "bundle";
   if (/\b(gift|present|tohfa|birthday|anniversary|surprise)\b/.test(t)) return "gift";
   if (/\b(price|how much|kitna|kitne ka|kitne ki|cost)\b/.test(t) && (s.ordinals.length || s.named.length || /\b(this|it|that|iska|iski)\b/.test(t))) return "price_question";
   if (productWord) return "search";

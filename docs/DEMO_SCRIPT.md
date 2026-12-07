@@ -6,7 +6,7 @@
 4. Ask to compare two items. Short comparison from tool data. (30s)
 5. Gift / vague request ("something for my brother who rides a Classic 350"). (45s)
 6. Add to cart from the chat; cart updates on the page (demo cart). (30s)
-7. Show a persona (sample customer profile) getting personalised picks. (30s)
+7. Describe a situation in plain words ("just got a Hunter 350", "rain mein office jaata hoon"): the kit appears straight away; add "Women's fit" or "My size is L" and it rebuilds. (30s)
 8. Wrap up: what a real integration adds (real catalog, click data for search terms, login with consent, monitoring). (30s)
 
 ## Demo-day safety

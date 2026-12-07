@@ -88,11 +88,21 @@ royalenfield.store blocks automated access, and the project rules forbid downloa
 - Chats saved on a shopper's device show the catalog's current photo, not the one saved with the message.
 - Some stock photos show a helmet or bag of another make. Swap the key in `data/photos.json` if the client minds.
 
+## 4c. The assistant understands the shopper (no sample profiles)
+
+- **Sample customer profiles removed** from the chat ("Shop as Arjun / Meera / Kabir"). `data/profiles.json` stays only as test data.
+- **Products in the first reply, every time.** Trip and kit requests no longer ask "which bike, size, fit?" first. The kit appears straight away (men's and unisex fit, all sizes), with one-tap chips to tailor it: "I ride a Himalayan 450", "My size is L", "Women's fit". Tapping one rebuilds the same kit.
+- **Understands situations, not just keywords:** "spiti next week", "mujhe ladakh jaana hai", "rain mein office jaata hoon", "daily office commute", "just got a Hunter 350", "first bike", "my wife needs a monsoon kit" (women's fit for that kit only), "jacket for my Ladakh trip" (warm jackets, not a whole kit), "best helmet" (top-rated first), "I ride a Classic 350" (gear for that bike, a full row).
+- Says plainly when a fit or size leaves a kit row empty, instead of silently dropping it.
+- **Suggested questions rewritten** around what riders search and ask most: "Full-face helmet under ₹5,000", "Going to Ladakh in June, what do I need?", "Waterproof jacket for my monsoon commute", "Just got a Hunter 350, what gear should I buy?", "Accessories for my Himalayan 450", "Gift for a rider under ₹3,000". The welcome text says the same thing: describe it in your own words, see gear straight away.
+- The agent's playbook (`agent/playbook.md`) has the same rules for the live Google agent: show products first, the situation-to-kit mapping, women's fit for relatives, price and "best" words, follow-ups keep earlier filters.
+- Tests: every suggested question and 9 everyday phrasings must return products in the first reply with no question before them (`scripts/run_test_prompts.mjs`, #19).
+
 ## 5. What to do on Google Cloud (in this order)
 
 1. **Pull the latest code** in Cloud Shell: `git pull`, then `source scripts/env.sh`.
 2. **Redeploy the tool functions** (kits changed): `bash functions/deploy_all.sh`, then `bash functions/smoke_test.sh` (expect 9 passed).
-3. **Update the agent's playbook:** paste the new instructions from `agent/playbook.md`. Two bullets changed: trip kits, and remembered details.
+3. **Update the agent's playbook:** paste the new instructions from `agent/playbook.md`. Changed: trip kits (no question first; details rebuild the kit), "show products first", "understand the situation", and remembered details. Replace the whole Instructions text so nothing old stays.
 4. **Deploy our chat and store:**
    ```bash
    ACCESS_CODE=pick-a-code bash scripts/deploy_shop.sh
@@ -134,6 +144,12 @@ royalenfield.store blocks automated access, and the project rules forbid downloa
 | `web/app/page.tsx`, `web/components/layout/Header.tsx`, `web/components/layout/Footer.tsx`, `web/components/assistant/Assistant.tsx` | photos instead of placeholder art; footer credit |
 | `web/components/assistant/blocks.tsx` | chat cards use the catalog's current photo |
 | `BRAND_ASSETS/products/README.md` (new) | how to add client photos |
+| `web/lib/assistant/prompts.ts` | new suggested questions, welcome text, "show products first" and "understand the shopper" rules |
+| `web/lib/assistant/mock/nlu.ts`, `web/lib/assistant/mock/respond.ts` | situation understanding, kit shown straight away and rebuilt from details, profiles removed |
+| `web/components/assistant/Assistant.tsx` | sample profile chips removed |
+| `agent/playbook.md` | same rules for the live agent |
+| `scripts/run_test_prompts.mjs` | #8 updated, #19 added |
+| `docs/DEMO_SCRIPT.md`, `docs/RUN_LOCALLY.md` | profile step replaced |
 
 ## Tested (locally, mock mode unless stated)
 

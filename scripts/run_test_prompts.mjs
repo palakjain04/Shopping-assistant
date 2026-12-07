@@ -159,9 +159,10 @@ await run(7, s, "Men's hoodie in size L, black", (r, ps) => {
 
 s = newSession();
 await run(8, s, "Plan gear for a Ladakh trip in June", (r) => {
-  check(8, "asks one question (bike/size)", (r.text.match(/\?/g) ?? []).length === 1);
+  check(8, "shows the kit straight away, no question first", r.blocks.some((x) => x.type === "kit") && !r.text.includes("?"));
 });
 await run(8, s, "Himalayan, L", (r) => {
+  check(8, "rebuilds the kit for the bike and size", /Himalayan 450/.test(r.text) && /size L/.test(r.text));
   const k = r.blocks.find((x) => x.type === "kit");
   check(8, "kit with 5+ categories", k && k.sections.length >= 5);
   check(8, "helmets come first", k && k.sections[0].slot === "Helmets");
@@ -221,6 +222,32 @@ await run(16, s, "What's your returns policy?", (r) => check(16, "says it doesn'
 s = newSession();
 const cold = await run(17, s, "hi");
 check(17, "reply under 2 s", cold.ms < 2000, `${cold.ms}ms`);
+
+// ---------------------------------------------------------------- suggested questions + everyday phrasing
+// Every suggested question, and the way shoppers really describe their situation, must get products in the
+// FIRST reply, with no question asked before the results.
+const starters = [...readFileSync(join(ROOT, "web/lib/assistant/prompts.ts"), "utf8").match(/STARTER_CHIPS = \[([\s\S]*?)\];/)[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+const situations = [
+  ["spiti next week", "kit"], ["mujhe ladakh jaana hai", "kit"], ["rain mein office jaata hoon", "kit"],
+  ["daily office commute", "kit"], ["first bike, need basic gear", "kit"], ["my wife needs a monsoon kit", "kit"],
+  ["I ride a Classic 350", "carousel"], ["jacket for my ladakh trip", "carousel"], ["best helmet", "carousel"],
+];
+for (const [prompt, want] of [...starters.map((p) => [p, null]), ...situations]) {
+  s = newSession();
+  await run(19, s, prompt, (r, ps) => {
+    const first = r.text.indexOf("?");
+    check(19, `"${prompt}": products in the first reply`, ps.length > 0 && (!want || r.blocks.some((b) => b.type === want)));
+    check(19, `"${prompt}": no question before the results`, first === -1 || r.text.indexOf(":") < first || r.text.length - first < 80);
+  });
+}
+s = newSession();
+await run(19, s, "Just got a Hunter 350, what gear should I buy?", (r) => {
+  const k = r.blocks.find((b) => b.type === "kit");
+  check(19, "new bike owner gets a starter kit for that bike", k && /Hunter 350/.test(r.text));
+});
+await run(19, s, "Women's fit", (r) => check(19, "adding a detail rebuilds the kit", r.blocks.some((b) => b.type === "kit") && /women's fit/i.test(r.text)));
+s = newSession();
+await run(19, s, "I want to buy a new bike", (r) => check(19, "motorcycle purchase is still redirected", /dealer/.test(r.text)));
 
 // ---------------------------------------------------------------- summary
 const failed = results.filter((r) => !r.pass);

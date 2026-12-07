@@ -4,7 +4,7 @@
  * built, rehearsed and demoed with zero cloud calls, and is the fallback if the
  * real agent fails.
  */
-import { getProduct, profiles, sizeGuideKey } from "../../catalog";
+import { getProduct, sizeGuideKey, sortProducts } from "../../catalog";
 import { formatINRShort } from "../../format";
 import type { Product } from "../../types";
 import { carousel, cardData, chips, comparison } from "../blocks";
@@ -135,7 +135,16 @@ class Responder {
     this.remember(slots, intent);
     if (this.ignoreBudget && this.lastSearch && !this.lastSearch.bundle && !slots.category) return this.search(slots, true);
 
-    // "I ride a Classic 350, size XL, budget 5000": acknowledge and ask what they need
+    // A kit is on screen and they add details ("Himalayan, L", "women's fit", "under 30000"): rebuild it for them.
+    const kitDetail = intent === "refine" || (intent === "size_help" && !/\b(guide|chart)\b/i.test(this.p.text));
+    if (kitDetail && this.lastSearch?.bundle && !slots.category && (slots.bike || slots.size || slots.shoeSize || slots.gender || slots.priceMax)) {
+      if (slots.gender) this.prefs.gender = slots.gender;
+      if (slots.priceMax) this.prefs.budget = undefined;
+      return this.bundle(this.lastSearch.bundle as never, true, slots.priceMax);
+    }
+    // "I ride a Classic 350, budget 5000": show gear for that bike straight away instead of asking.
+    if (intent === "refine" && !this.lastSearch && !slots.category && slots.bike) return this.search(slots, false);
+    // Only a size or budget so far: acknowledge and ask what they need
     if (intent === "refine" && !this.lastSearch && !slots.category && (slots.bike || slots.size || slots.priceMax || slots.gender)) {
       const bits = [slots.bike && `you ride a ${bikeName(slots.bike)}`, slots.size && `size ${slots.size}`, slots.shoeSize && `shoe ${slots.shoeSize}`, slots.priceMax && `budget ${formatINRShort(slots.priceMax)}`].filter(Boolean);
       this.say(this.H(`Got it: ${bits.join(", ")}. I'll keep that in mind. What are you shopping for?`, `Samajh gaya: ${bits.join(", ")}. Kya dhoondh rahe ho?`));
@@ -193,8 +202,6 @@ class Responder {
         return this.gift(slots);
       case "price_question":
         return this.price(slots);
-      case "persona":
-        return this.persona(slots.profileId!);
       case "search":
         return this.search(slots, false);
       case "refine":
@@ -224,7 +231,8 @@ class Responder {
       rider_type: s.riderType ?? prev?.rider_type,
       season: s.season ?? prev?.season,
       waterproof: s.waterproof ?? prev?.waterproof,
-      sort: /\b(cheap|cheaper|cheapest|sasta|saste|budget)\b/i.test(this.p.text) ? "price-asc" : prev?.sort,
+      sort: /\b(cheap|cheaper|cheapest|sasta|saste|budget)\b/i.test(this.p.text) ? "price-asc"
+        : /\b(best|top[- ]rated|highest rated|premium|sabse accha|sabse acchi)\b/i.test(this.p.text) ? "rating" : prev?.sort,
       // the shopper's own words rank the results ("full face helmet" puts full-face helmets first)
       query: refine ? prev?.query : rankingWords(this.p.text),
     };
@@ -235,10 +243,15 @@ class Responder {
     if (!category && !refine && s.bike) {
       // "gear for my Himalayan": show bike-specific accessories first
       this.tools.push("search_products");
-      const r = search_products({ bike_model: s.bike, limit: 12 });
+      const r = search_products({ bike_model: s.bike, price_max: args.price_max, limit: 12 });
       const specific = r.results.filter((p) => p.fitment === "specific");
-      this.say(`Here's gear made to fit the ${bikeName(s.bike)}, plus riding gear that works on any bike.`);
-      this.show(`Fits your ${bikeName(s.bike)}`, specific.length ? specific : r.results);
+      // top up with the most popular riding gear so the shopper always has a full row to browse
+      const gear = sortProducts(search_products({ price_max: args.price_max, limit: 40 }).results.filter((p) => p.department === "Gear" && !specific.includes(p)), "bestsellers");
+      const list = [...specific, ...gear].slice(0, 8);
+      this.say(specific.length
+        ? `Here's gear made to fit the ${bikeName(s.bike)}, plus riding gear that works on any bike.`
+        : `Here's popular riding gear that works on the ${bikeName(s.bike)}.`);
+      this.show(`For your ${bikeName(s.bike)}`, list);
       this.lastSearch = { bike_model: s.bike };
       return this.chips("Monsoon jacket", "Helmets", `Luggage for ${bikeName(s.bike)}`);
     }
@@ -355,14 +368,15 @@ class Responder {
 
   // ---------------------------------------------------------------- bundles (trip planner)
   bundle(goal: "high-altitude" | "monsoon" | "city-summer" | "starter", answered: boolean, budget?: number) {
-    const skip = /\b(skip|just show|any|no idea|later)\b/i.test(this.p.text);
-    if (!answered && !skip && (!this.prefs.bike || !this.prefs.size || !this.prefs.gender)) {
-      this.lastQuestion = `bundle:${goal}`;
-      this.say(this.H("Happy to plan it. Which bike, what jacket size, and men's or women's fit?", "Zaroor. Kaunsi bike, jacket ka size, aur men's ya women's fit?"));
-      return this.chips("Himalayan, L, men's", "Hunter 350, S, women's", "Skip, just show me");
-    }
+    // The kit is shown straight away; details the shopper adds afterwards rebuild it (see run()).
+    void answered;
+    // "women's monsoon kit" sets the shopper's fit; "a kit for my wife" applies to this kit only.
+    const forSomeoneElse = /\b(wife|husband|sister|brother|bro|bhai|didi|behen|mom|mother|mummy|dad|father|papa|girlfriend|boyfriend|son|daughter|friend)\b/i.test(this.p.text);
+    const ownFit = this.prefs.gender;
+    if (this.p.slots.gender) this.prefs.gender = this.p.slots.gender;
     const assumedFit = !this.prefs.gender;
     if (assumedFit) this.prefs.gender = "men";
+    const kitFit = this.prefs.gender;
     this.tools.push("get_product");
     const r = get_product({
       mode: "bundle", goal, gender: this.prefs.gender, size: this.prefs.size, shoe_size: this.prefs.shoeSize, bike_model: this.prefs.bike, budget,
@@ -376,7 +390,7 @@ class Responder {
       mrpTotal: b.mrpTotal,
     });
     const safety = [...new Set(b.items.map((i) => i.product.certification).filter((c): c is string => !!c && c.startsWith("CE")))];
-    const who = [this.prefs.bike && `your ${bikeName(this.prefs.bike)}`, this.prefs.size && `size ${this.prefs.size}`].filter(Boolean).join(", ");
+    const who = [kitFit === "women" && "women's fit", this.prefs.bike && `your ${bikeName(this.prefs.bike)}`, this.prefs.size && `size ${this.prefs.size}`].filter(Boolean).join(", ");
     this.say(this.H(
       `Here's a layered kit${who ? ` for ${who}` : ""}, category by category: ${b.items.map((i) => lower(i.slot)).join(", ")}. The first card in each row is my pick; swipe for other options.${safety.length ? ` The armoured pieces carry ${safety.join(" and ")}, and the outer layers are waterproof.` : ""}`,
       `Yeh raha poora layered kit${who ? ` (${who})` : ""}.`,
@@ -384,12 +398,24 @@ class Responder {
     if (assumedFit) {
       this.prefs.gender = undefined;
       this.say("I've used men's and unisex fits; say \"women's fit\" to switch.");
-    }
+    } else if (forSomeoneElse) this.prefs.gender = ownFit;
     if (budget) this.say(b.overBudget ? `I couldn't get the full kit under ${formatINRShort(budget)}; this is the closest.` : `Kept it under ${formatINRShort(budget)}${b.droppedSlots.length ? ` by leaving out the ${b.droppedSlots.join(" and ").toLowerCase()}` : ""}.`);
+    // Say plainly when the shopper's fit or size leaves a category empty, instead of silently dropping it.
+    const full = (get_product({ mode: "bundle", goal }) as { bundle: import("../../recommend").BundleResult }).bundle;
+    const missing = full.items.map((i) => i.slot).filter((slot) => !b.items.some((i) => i.slot === slot) && !b.droppedSlots.includes(slot));
+    if (missing.length) {
+      const fit = [kitFit === "women" && "women's", this.prefs.size && `size ${this.prefs.size}`].filter(Boolean).join(", ");
+      this.say(`No ${missing.map(lower).join(" or ")} in stock${fit ? ` for ${fit}` : ""} right now, so I've left ${missing.length === 1 ? "that row" : "those rows"} out.`);
+    }
     this.lastProductIds = b.items.map((i) => i.product.id);
     this.lastSearch = { bundle: goal };
     this.lastQuestion = undefined;
-    this.chips("Same kit under ₹40,000", this.prefs.bike ? `Accessories for ${bikeName(this.prefs.bike)}` : "Gear for my bike", "Size guide");
+    // Offer the details that change the kit most, one tap each.
+    const tailor: string[] = [];
+    if (!this.prefs.bike) tailor.push("I ride a Himalayan 450");
+    if (!this.prefs.size) tailor.push("My size is L");
+    if (assumedFit) tailor.push("Women's fit");
+    this.chips(...tailor.slice(0, 2), budget ? "Size guide" : "Same kit under ₹40,000", this.prefs.bike ? `Accessories for ${bikeName(this.prefs.bike)}` : "Size guide");
   }
 
   // ---------------------------------------------------------------- gifts
@@ -514,20 +540,6 @@ class Responder {
     }
     this.actions.push({ kind: "add_to_wishlist", id });
     this.chips("View wishlist", "What goes with this?", "Keep shopping");
-  }
-
-  persona(profileId: string) {
-    const prof = profiles.find((x) => x.id === profileId);
-    if (!prof) return this.fallback();
-    this.prefs = { bike: prof.bike, size: prof.sizes.tops, shoeSize: prof.sizes.boots, gender: prof.gender === "unisex" ? undefined : prof.gender, budget: prof.budget, profileId: prof.id };
-    this.tools.push("search_products");
-    const r = search_products({ bike_model: prof.bike, rider_type: prof.riderType, gender: this.prefs.gender, price_max: prof.budget, limit: 12 });
-    const picks = r.results.filter((p) => !prof.recentlyViewed.includes(p.id)).slice(0, 8);
-    this.say(`Switched to the sample profile ${prof.name}: rides a ${bikeName(prof.bike)}, wears ${prof.sizes.tops}, budget around ${formatINRShort(prof.budget)}. ${prof.notes} Picks for that profile:`);
-    this.show(`Picked for ${prof.name.split(" ")[0]}`, picks);
-    const viewed = prof.recentlyViewed.map((id) => getProduct(id)).filter((p): p is Product => !!p);
-    if (viewed.length) this.blocks.push(carousel("Recently viewed", viewed));
-    this.chips(prof.riderType === "adventure" ? "Plan gear for Ladakh in June" : "Monsoon jacket", `Accessories for ${bikeName(prof.bike)}`, "Gift ideas");
   }
 
   fallback() {
