@@ -5,7 +5,7 @@ The full detail is in `docs/CHANGES_2026-12.md`.
 
 **Already live (your setup today):** the tool functions, the Agent Search data store, and the Conversational Agents agent, shown to shoppers through Google's Conversational Messenger widget.
 
-**After this update:** the same functions (new version), the same data store and the same agent (new instructions), shown through **our own store and chat** on Cloud Run (service `shop`).
+**After this update:** the same functions (new version), the same data store (new data: 250 products) and the same agent (new instructions), shown through **our own store and chat** on Cloud Run (service `shop`).
 
 ---
 
@@ -51,41 +51,50 @@ The full detail is in `docs/CHANGES_2026-12.md`.
 - `scripts/import_re_export.py` turns the client's product export (CSV or JSON, Shopify-style too) into the catalog. Not used yet: we are waiting for the export.
 - Products without reviews show "No reviews yet" instead of made-up stars.
 
-### What changed in the data, and how it reaches the live site
+### What changed in the data, and where you must update it
 
-| Data file | What changed | Reaches the live site through |
-|---|---|---|
-| `data/products.json` | 250 products instead of 75. The first 75 keep their names, prices and stock, with photos instead of placeholders; 175 are new. | Step 3 (the functions carry a copy) and step 5 (the store carries a copy) |
-| `data/catalog_jsonlines.json` | Rebuilt from products.json: 250 rows | Step 7 (search index) |
-| `data/popular_searches.json` | New: the keyword list | Step 5 |
-| `data/photos.json`, `data/PHOTO_CREDITS.md` | New: photo list and credits | Step 5 (page photos); the credits file is just a record |
+**Yes, the data must be updated on Google Cloud.** It lives in three places, and each one needs the new data:
 
-The data in the repo is never read from GitHub directly: each step copies it into the part it updates.
+| Where the data lives on Google Cloud | What it holds now | What it must hold | Step |
+|---|---|---|---|
+| **Agent Search data store** (`re-catalog`, filled from `catalog_jsonlines.json` in your bucket) | old 75 products | **250 products** | **Step 3** |
+| Tool functions (each carries a copy of `products.json`) | old 75 products | 250 products | Step 4 |
+| Store and chat `shop` (carries a copy of the `data/` folder) | not deployed yet | 250 products, popular searches, photos | Step 6 |
+
+What changed in the files:
+
+| Data file | What changed |
+|---|---|
+| `data/products.json` | 250 products instead of 75. The first 75 keep their names, prices and stock, with photos instead of placeholders; 175 are new. |
+| `data/catalog_jsonlines.json` | The data store file, rebuilt from products.json: 250 rows instead of 75 |
+| `data/popular_searches.json` | New: the keyword list |
+| `data/photos.json`, `data/PHOTO_CREDITS.md` | New: photo list and credits |
 
 ### What this means on Google Cloud
 
 | Part | Changed? | What you do |
 |---|---|---|
-| Tool functions (4) | Yes: kit options, the 250-product catalog they carry | Redeploy (step 3) |
-| Agent instructions (playbook) | Yes | Paste the new text (step 4) |
+| **Agent Search data store** | **Yes: 250 products instead of 75** | **Upload the new file and re-import with Full (step 3)** |
+| Tool functions (4) | Yes: kit options, the 250-product catalog they carry | Redeploy (step 4) |
+| Agent instructions (playbook) | Yes | Paste the new text (step 5) |
 | Agent tools (OpenAPI and function tools) | No | Nothing |
-| Agent Search data store | Yes: 250 products instead of 75 | Re-import with **Full** (step 7), required |
-| Store and chat (`shop` on Cloud Run) | New, replaces Messenger | Deploy (step 5) |
-| Messenger widget | Retired | Remove it (step 6) |
-| Service account, roles, APIs | No | Nothing (`shop` runs as `re-assistant-sa`, which already has `roles/dialogflow.client`) |
+| Store and chat (`shop` on Cloud Run) | New, replaces Messenger | Deploy (step 6) |
+| Messenger widget | Retired | Remove it (step 7) |
+| Data store schema, service account, roles, APIs | No | Nothing (`shop` runs as `re-assistant-sa`, which already has `roles/dialogflow.client`) |
 
 ---
 
 ## Part 2. Step by step
 
-Do these in order. Steps 2-7 are in **Cloud Shell** on the machine with GCP access, inside the project folder.
+Do these in order. Steps 2-6 run in **Cloud Shell** on the machine with GCP access, inside the project folder.
 
 ### Step 0. Get the new code onto GitHub (this machine)
-The changes are commits on this machine that are not on GitHub yet:
+These commits are on this machine and not on GitHub yet:
 - `f2211d9` kits, popular searches, 24h sessions and memory, export importer
 - `69f86b7` real photos, client photo folder
 - `6f3e0ab` products first, no sample profiles, new suggested questions
-- then this guide (`RE_updated_data.md`)
+- `9548226` 250 products with photos
+- plus the commits that add and update this guide
 
 Push them to `palakjain04/Shopping-assistant` (private), or ask Claude to push them:
 ```bash
@@ -94,6 +103,7 @@ git push origin main
 
 ### Step 1. Note what is live now (2 minutes)
 So you can compare and roll back if needed:
+- Console -> **AI Applications** -> **Data stores** -> `re-catalog` -> **Data** tab: note the number of documents (should be 75).
 - Console -> **Cloud Run functions**: note the time of the last deploy of `get_product`.
 - Console -> **Conversational Agents** -> your agent -> **Playbooks** -> open the playbook -> copy the Instructions text into a text file as a backup.
 
@@ -101,21 +111,48 @@ So you can compare and roll back if needed:
 ```bash
 cd ~/re-shopping-assistant        # or wherever you cloned it
 git pull
-git log --oneline -5              # must list 6f3e0ab and the RE_updated_data.md commit
+git log --oneline -10             # must list 9548226 (250 products)
 ls RE_updated_data.md             # this file must be there
 source scripts/env.sh
-echo $PROJECT_ID $REGION $CATALOG $AGENT_ID
+echo $PROJECT_ID $REGION $BUCKET $CATALOG $AGENT_ID
 ```
 Every value must print. `scripts/env.sh` didn't change, so your filled-in values stay. If `git pull` complains about local changes in `env.sh`, run `git stash`, `git pull`, `git stash pop`.
 
-### Step 3. Redeploy the tool functions
+### Step 3. Update the data in the data store (required)
+The data store still holds the old 75 products. Without this step the agent's search can't find the 175 new products. Start it first: indexing takes 10-15 minutes, and you can do steps 4-7 while it runs.
+
+**3a. Check the data and upload the new file to your bucket** (this replaces the old file):
+```bash
+python3 scripts/validate_data.py                         # must end with "0 errors"
+wc -l data/catalog_jsonlines.json                        # must say 250
+gcloud storage cp data/catalog_jsonlines.json gs://$BUCKET/catalog_jsonlines.json
+gcloud storage ls -l gs://$BUCKET/                       # the file's date must be today
+```
+
+**3b. Import it into the data store** (console):
+1. Console -> **AI Applications** -> **Data stores** -> click `re-catalog`.
+2. Click **Import data**.
+3. Source: **Cloud Storage**. File: `gs://<your BUCKET>/catalog_jsonlines.json`.
+4. Data type: **Structured** (may be shown as Tabular / E-commerce), the same as the first import. Not "JSONL with document IDs".
+5. Synchronisation: **One time**.
+6. Reconciliation mode: **Full** (it may be labelled "replace existing documents"). Full makes the data store match the file exactly. **Incremental** would also work today, but Full is the safe habit: when the real export replaces the demo products, Incremental would leave the old ones behind.
+7. Click **Import**.
+
+**3c. Check it worked** (after 10-15 minutes):
+- **Activity** tab: the import says **Succeeded**, with 250 documents and 0 errors.
+- **Data** tab: **250** documents.
+- In the app's **Preview** tab, search `nilgiri helmet`: a "Nilgiri ..." product appears (a new one). `helmet` still works.
+
+You don't need to change the schema: the fields are the same. If the console has no Full option, use Incremental now and tell Claude.
+
+### Step 4. Redeploy the tool functions
 ```bash
 bash functions/deploy_all.sh       # all four, about 2-3 min each
 bash functions/smoke_test.sh
 ```
-Expected: `9 passed, 0 failed`. The functions carry the catalog with the new photos and return up to 5 options per kit row.
+Expected: `9 passed, 0 failed`. The functions carry their own copy of the 250-product catalog (with photos) and return up to 5 options per kit row. If the data store is still indexing, the smoke test's "uses Agent Search" check may fail; run it again after step 3c.
 
-### Step 4. Update the agent's instructions
+### Step 5. Update the agent's instructions
 1. Open `agent/playbook.md` (in Cloud Shell: `cloudshell edit agent/playbook.md`, or read it on GitHub).
 2. Console -> **Conversational Agents** -> your agent -> **Playbooks** -> **RE Gear Guide**.
 3. Replace the whole **Goal** with the text under "## Goal", and the whole **Instructions** with everything under "## Instructions" (down to the CHIPS line). Replace all of it so no old rule, like "ask ONE question before the kit", stays behind.
@@ -126,7 +163,7 @@ Expected: `9 passed, 0 failed`. The functions carry the catalog with the new pho
    - `just got a Hunter 350, what gear should I buy?` -> a starter kit, not "we don't sell bikes".
    - `I want to buy a new bike` -> politely redirected.
 
-### Step 5. Deploy our store and chat (`shop`)
+### Step 6. Deploy our store and chat (`shop`)
 ```bash
 ACCESS_CODE=pick-a-code bash scripts/deploy_shop.sh
 ```
@@ -135,16 +172,9 @@ ACCESS_CODE=pick-a-code bash scripts/deploy_shop.sh
 - If you already deployed `shop` before, the same command updates it in place (same URL).
 - Demo day: add `MIN_INSTANCES=1` in front of the command so the first message isn't slow.
 
-### Step 6. Retire the Messenger widget
+### Step 7. Retire the Messenger widget
 1. Remove the `<df-messenger ...>` snippet from the page where you embedded it.
 2. Optional: Console -> your agent -> **Integrations** -> **Conversational Messenger** -> turn it off, so the old widget can't be used.
-
-### Step 7. Refresh the search index (required)
-The search index still holds the old 75 products. Without this step, vague searches ("gift for my brother", "something for rain") can never find the 175 new products.
-```bash
-gcloud storage cp data/catalog_jsonlines.json gs://$BUCKET/
-```
-Then Console -> **AI Applications** -> **Data stores** -> `re-catalog` -> **Import data** -> Cloud Storage -> `gs://<BUCKET>/catalog_jsonlines.json` -> **Structured** -> choose **Full** (replace existing documents). Wait 10-15 minutes.
 
 ### Step 8. Test the live site
 Automatic, from Cloud Shell:
@@ -154,6 +184,7 @@ BASE=<the shop URL> ACCESS_CODE=pick-a-code node scripts/run_test_prompts.mjs
 A few checks are worded for the built-in assistant, so the real agent may differ in wording. Send the output to Claude to sort real problems from wording.
 
 By hand, on a laptop and a phone:
+- [ ] Data store shows 250 documents (step 3c).
 - [ ] Photos on the home page, category tiles and product pages; RE logo and red look unchanged.
 - [ ] Shop -> Helmets says "33 products found"; every card has a photo.
 - [ ] Click the chat box: "Popular searches" chips. Type `hel`: suggestions appear.
@@ -161,14 +192,17 @@ By hand, on a laptop and a phone:
 - [ ] Welcome screen has the 6 new questions and no "Shop as..." profiles.
 - [ ] `Going to Ladakh in June, what do I need?` -> kit rows straight away, helmets first, "Our pick" on the first card.
 - [ ] Tap `My size is L` -> the kit rebuilds.
+- [ ] `gift for my brother under 2000` -> includes some of the new products (names like Nilgiri, Malabar, Kumaon), which shows the data store update worked.
 - [ ] `I ride a Classic 350` -> a row of gear for that bike.
 - [ ] Reload the page: the chat is still there.
 - [ ] Leave the chat open for 35+ minutes, send another message: it still answers and remembers your bike.
 
 ### Step 9. If something goes wrong
+- **Data store import failed or shows 0 documents:** open the **Activity** tab and the error file it links. Re-import as **Structured** (that fixed the same error last time). The old products stay searchable until an import succeeds.
 - **Logs:** Console -> Cloud Run -> `shop` -> Logs. Each turn logs `[assistant] dialogflow answered in N ms`. `mock-fallback` means the agent call failed and the backup assistant answered: the error is on the line before it.
 - **Roll back the shop:** Console -> Cloud Run -> `shop` -> **Revisions** -> send 100% of traffic to the previous revision.
 - **Roll back the functions:** `git checkout caf1f08 && bash functions/deploy_all.sh && git checkout main`.
+- **Roll back the data store:** `git checkout caf1f08 -- data/catalog_jsonlines.json`, repeat step 3 with that file, then `git checkout main -- data/catalog_jsonlines.json`.
 - **Roll back the agent:** paste back the instructions you saved in step 1.
 - **Build denied** (`gcloud run deploy --source`): you are missing `roles/cloudbuild.builds.editor`, `roles/artifactregistry.writer` or `roles/serviceusage.serviceUsageConsumer` (see `docs/GCP_DEPLOY_GUIDE.md` section 10).
 - **Public access blocked by org policy:** ask the admin for an exception on the `shop` service only, or deploy with `PUBLIC=0`.
@@ -177,9 +211,9 @@ By hand, on a laptop and a phone:
 
 ## Later, when the client sends data
 
-- **Real products:** run `python3 scripts/import_re_export.py <export file> --write`, then steps 3, 5 and 7 (with **Full**). See `docs/CHANGES_2026-12.md` section 1.
-- **Real top searches:** replace the list in `data/popular_searches.json`, then step 5.
-- **Approved photos:** put them in `BRAND_ASSETS/products/`, run `python3 scripts/seed_catalog.py`, then steps 3 and 5.
+- **Real products:** run `python3 scripts/import_re_export.py <export file> --write`, then steps 3 (data store, **Full**), 4 and 6. See `docs/CHANGES_2026-12.md` section 1.
+- **Real top searches:** replace the list in `data/popular_searches.json`, then step 6.
+- **Approved photos:** put them in `BRAND_ASSETS/products/`, run `python3 scripts/seed_catalog.py` and `python3 scripts/build_jsonl.py`, then steps 3, 4 and 6.
 
 ---
 

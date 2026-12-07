@@ -116,7 +116,7 @@ royalenfield.store blocks automated access, and the project rules forbid downloa
    ```
    This prints the public URL. Use that URL for demos from now on.
 5. **Retire the Messenger page:** remove the `<df-messenger>` snippet from wherever you embedded it. Optionally switch off **Agent > Integrations > Conversational Messenger** so the old widget can't be used.
-5b. **Photos:** the new photos reach shoppers through the functions (step 2) and the shop (step 4). Also re-import `data/catalog_jsonlines.json` into the data store (**Full**) so the index matches. Step-by-step for the live version: `RE_updated_data.md`.
+5b. **Data (250 products and photos):** upload `data/catalog_jsonlines.json` to the bucket and re-import it into the data store with **Full**, then redeploy the functions (step 2) and the shop (step 4). For the live version, follow `RE_updated_data.md` (the data store update is its step 3).
 6. **Test** on the live URL: `BASE=<url> ACCESS_CODE=pick-a-code node scripts/run_test_prompts.mjs`. Also leave the chat open for more than 30 minutes, send another message, and check it still answers and remembers your bike.
 7. **When the RE export arrives:** import it (section 1), then upload `data/catalog_jsonlines.json` to the bucket and **re-import it into the data store** (Import, then **Full** so old items are replaced). Then redeploy the functions (step 2) and the shop (step 4).
 
