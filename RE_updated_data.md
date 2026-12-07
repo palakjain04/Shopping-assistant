@@ -41,7 +41,13 @@ The full detail is in `docs/CHANGES_2026-12.md`.
 - Every product, plus the hero, category tiles, banners, menu images and chat banner, now uses free-licence Unsplash photos instead of placeholder drawings. The RE logo and red and black look are unchanged. Credits are in `data/PHOTO_CREDITS.md` and the footer.
 - Client-approved photos placed in `BRAND_ASSETS/products/` (named `RE-HLM-001-1.jpg` and so on) replace the stock photos. See the README in that folder.
 
-### 7. Ready for the client's real products
+### 7. 250 products with photos
+- The catalog grew from 75 to **250 demo products**, every one with photos. Helmets went from 8 to 33.
+- Per category: bike accessories 40, helmets 33, riding jackets 30, gloves 23, tees 21, luggage 20, riding pants 17, boots 17, protection 16, hoodies 12, merchandise 11, caps 10.
+- The first 75 are unchanged. The 175 new ones use invented series names (Nilgiri, Malabar, Kumaon...) or the bike they fit ("Himalayan 450 Tank Bag"); like the first 75 they are fictional and labelled demo.
+- Real RE products can't be taken from royalenfield.store (it blocks automated access). When the client's export arrives, it replaces all 250 (see "Later" below).
+
+### 8. Ready for the client's real products
 - `scripts/import_re_export.py` turns the client's product export (CSV or JSON, Shopify-style too) into the catalog. Not used yet: we are waiting for the export.
 - Products without reviews show "No reviews yet" instead of made-up stars.
 
@@ -49,8 +55,8 @@ The full detail is in `docs/CHANGES_2026-12.md`.
 
 | Data file | What changed | Reaches the live site through |
 |---|---|---|
-| `data/products.json` | Same 75 products; only the `images` field changed (photos instead of placeholders). No prices, stock or names changed. | Step 3 (the functions carry a copy) and step 5 (the store carries a copy) |
-| `data/catalog_jsonlines.json` | Rebuilt from products.json, so its image links changed | Step 7 (search index) |
+| `data/products.json` | 250 products instead of 75. The first 75 keep their names, prices and stock, with photos instead of placeholders; 175 are new. | Step 3 (the functions carry a copy) and step 5 (the store carries a copy) |
+| `data/catalog_jsonlines.json` | Rebuilt from products.json: 250 rows | Step 7 (search index) |
 | `data/popular_searches.json` | New: the keyword list | Step 5 |
 | `data/photos.json`, `data/PHOTO_CREDITS.md` | New: photo list and credits | Step 5 (page photos); the credits file is just a record |
 
@@ -60,10 +66,10 @@ The data in the repo is never read from GitHub directly: each step copies it int
 
 | Part | Changed? | What you do |
 |---|---|---|
-| Tool functions (4) | Yes: kit options, photos in the catalog they carry | Redeploy (step 3) |
+| Tool functions (4) | Yes: kit options, the 250-product catalog they carry | Redeploy (step 3) |
 | Agent instructions (playbook) | Yes | Paste the new text (step 4) |
 | Agent tools (OpenAPI and function tools) | No | Nothing |
-| Agent Search data store | Only the image links in it | Re-import (step 7), so it matches the new data |
+| Agent Search data store | Yes: 250 products instead of 75 | Re-import with **Full** (step 7), required |
 | Store and chat (`shop` on Cloud Run) | New, replaces Messenger | Deploy (step 5) |
 | Messenger widget | Retired | Remove it (step 6) |
 | Service account, roles, APIs | No | Nothing (`shop` runs as `re-assistant-sa`, which already has `roles/dialogflow.client`) |
@@ -133,8 +139,8 @@ ACCESS_CODE=pick-a-code bash scripts/deploy_shop.sh
 1. Remove the `<df-messenger ...>` snippet from the page where you embedded it.
 2. Optional: Console -> your agent -> **Integrations** -> **Conversational Messenger** -> turn it off, so the old widget can't be used.
 
-### Step 7. Refresh the search index (recommended)
-Do this so the search index holds the same data as everything else. (Search works even if you skip it: the index only returns product ids, and the photos come from the catalog inside the functions.)
+### Step 7. Refresh the search index (required)
+The search index still holds the old 75 products. Without this step, vague searches ("gift for my brother", "something for rain") can never find the 175 new products.
 ```bash
 gcloud storage cp data/catalog_jsonlines.json gs://$BUCKET/
 ```
@@ -149,6 +155,7 @@ A few checks are worded for the built-in assistant, so the real agent may differ
 
 By hand, on a laptop and a phone:
 - [ ] Photos on the home page, category tiles and product pages; RE logo and red look unchanged.
+- [ ] Shop -> Helmets says "33 products found"; every card has a photo.
 - [ ] Click the chat box: "Popular searches" chips. Type `hel`: suggestions appear.
 - [ ] Type `hel` in the top search bar: suggestions appear.
 - [ ] Welcome screen has the 6 new questions and no "Shop as..." profiles.
@@ -170,7 +177,7 @@ By hand, on a laptop and a phone:
 
 ## Later, when the client sends data
 
-- **Real products:** run `python3 scripts/import_re_export.py <export file> --write`, then steps 3, 5 and 7 (step 7 is then required, with **Full**). See `docs/CHANGES_2026-12.md` section 1.
+- **Real products:** run `python3 scripts/import_re_export.py <export file> --write`, then steps 3, 5 and 7 (with **Full**). See `docs/CHANGES_2026-12.md` section 1.
 - **Real top searches:** replace the list in `data/popular_searches.json`, then step 5.
 - **Approved photos:** put them in `BRAND_ASSETS/products/`, run `python3 scripts/seed_catalog.py`, then steps 3 and 5.
 
@@ -185,8 +192,8 @@ By hand, on a laptop and a phone:
 | Catalog data | `data/products.json`, `data/catalog_jsonlines.json`, `data/popular_searches.json` (new), `data/photos.json` (new), `data/PHOTO_CREDITS.md` (new), `data/DATA.md` |
 | Store and chat | `web/components/assistant/Assistant.tsx`, `web/components/assistant/blocks.tsx`, `web/components/SuggestList.tsx` (new), `web/components/layout/Header.tsx`, `web/components/layout/Footer.tsx`, `web/components/shop/bits.tsx`, `web/app/page.tsx`, `web/app/product/[id]/page.tsx`, `web/lib/art.ts` (new), `web/lib/suggest.ts` (new), `web/lib/recommend.ts`, `web/next.config.ts`, `web/stores/assistant.ts` |
 | Assistant logic | `web/lib/assistant/prompts.ts`, `web/lib/assistant/protocol.ts`, `web/lib/assistant/blocks.ts`, `web/lib/assistant/mock/nlu.ts`, `web/lib/assistant/mock/respond.ts`, `web/lib/assistant/dialogflow/client.ts`, `web/lib/assistant/dialogflow/translate.ts`, `web/lib/assistant/dialogflow/fake.ts` |
-| Scripts | `scripts/import_re_export.py` (new), `scripts/seed_catalog.py`, `scripts/validate_data.py`, `scripts/run_test_prompts.mjs`, `scripts/check_popular_searches.mjs` (new), `scripts/check_tool_parity.mjs`, `scripts/test_dialogflow_path.mjs`, `scripts/samples/*` (new) |
+| Scripts | `scripts/import_re_export.py` (new), `scripts/catalog_extended.py` (new), `scripts/seed_catalog.py`, `scripts/validate_data.py`, `scripts/run_test_prompts.mjs`, `scripts/check_popular_searches.mjs` (new), `scripts/check_tool_parity.mjs`, `scripts/test_dialogflow_path.mjs`, `scripts/samples/*` (new) |
 | Client photos | `BRAND_ASSETS/products/README.md` (new) |
 | Docs | `RE_updated_data.md` (this file), `docs/CHANGES_2026-12.md`, `docs/GCP_DEPLOY_GUIDE.md`, `docs/DEMO_SCRIPT.md`, `docs/RUN_LOCALLY.md`, `docs/RE_EXPORT_TEMPLATE.csv`, `docs/CLAUDE_messenger_version.md`, `CLAUDE.md`, `START_HERE.md` |
 
-Tested on this machine (built-in assistant): 1,033/1,033 chat checks, 24/24 popular searches, 39/39 tool parity checks, 29/29 function tests; lint, type check and production build pass. Not yet tested against the live Google agent.
+Tested on this machine with 250 products (built-in assistant): 1,264/1,264 chat checks, 24/24 popular searches, 39/39 tool parity checks, 29/29 function tests; lint, type check and production build pass. Not yet tested against the live Google agent.

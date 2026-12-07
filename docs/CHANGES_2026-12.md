@@ -34,7 +34,7 @@ python3 scripts/import_re_export.py path/to/export.csv            # preview: cou
 python3 scripts/import_re_export.py path/to/export.csv --write    # replace data/products.json with the real catalog
 python3 scripts/build_jsonl.py && python3 scripts/validate_data.py
 ```
-Add `--keep-demo` to keep the 75 fictional demo products alongside the real ones. I don't recommend this for a client demo, because made-up products would sit next to real ones.
+Add `--keep-demo` to keep the 250 fictional demo products alongside the real ones. I don't recommend this for a client demo, because made-up products would sit next to real ones.
 
 **What the importer does and doesn't do:**
 - It maps every product into our 12 categories using its category and name; anything unrecognised is listed in the preview.
@@ -58,7 +58,7 @@ Add `--keep-demo` to keep the 75 fictional demo products alongside the real ones
 - Every kit (Ladakh/high-altitude, monsoon, city summer, first kit) now **starts with helmets**, then jackets, pants, gloves, boots, base layers, and extras like neck and face or dry bags.
 - Each category is its **own row of up to 5 cards**. The first card is marked **"Our pick"**; swipe for the others. **"Add our picks"** puts the first card of each row in the bag, in the shopper's size.
 - Rows fill with the best matches first (winter gloves for Ladakh), then the closest items from the same category. Off-season items are skipped: no summer mesh in a Ladakh kit, no winter gear in a city-summer kit. A product never appears in two rows.
-- With the current 75 demo products some rows have only 2-3 options; with the real 250+ catalog they fill to 5.
+- With the 250 demo products most rows fill to 5 options.
 - The same logic is in the Python tool (`functions/logic.py`), so the real agent returns identical kits. **Redeploy the functions** (section 5).
 
 ## 4. No more "something went wrong" after 30 minutes, and memory
@@ -97,6 +97,13 @@ royalenfield.store blocks automated access, and the project rules forbid downloa
 - **Suggested questions rewritten** around what riders search and ask most: "Full-face helmet under ₹5,000", "Going to Ladakh in June, what do I need?", "Waterproof jacket for my monsoon commute", "Just got a Hunter 350, what gear should I buy?", "Accessories for my Himalayan 450", "Gift for a rider under ₹3,000". The welcome text says the same thing: describe it in your own words, see gear straight away.
 - The agent's playbook (`agent/playbook.md`) has the same rules for the live Google agent: show products first, the situation-to-kit mapping, women's fit for relatives, price and "best" words, follow-ups keep earlier filters.
 - Tests: every suggested question and 9 everyday phrasings must return products in the first reply with no question before them (`scripts/run_test_prompts.mjs`, #19).
+
+## 4d. 250 products with photos
+
+- The catalog grew from 75 to **250 demo products**, all with photos. The original 75 are unchanged; 175 were added by `scripts/catalog_extended.py` (the same generator as the Northline version), helmets first because they are the most searched.
+- Per category: bike accessories 40, helmets 33, riding jackets 30, gloves 23, tees 21, luggage 20, riding pants 17, boots 17, protection 16, hoodies 12, merchandise 11, caps 10.
+- New products use invented series names (Nilgiri, Malabar, Kumaon...) or the bike they fit ("Himalayan 450 Tank Bag"). They are fictional and labelled demo, like the first 75. Each gets two free-licence photos of its type of item (144 different photos across the catalog).
+- Real RE products can't be taken from royalenfield.store (it blocks automated access). When the client's export arrives, `scripts/import_re_export.py --write` replaces all 250.
 
 ## 5. What to do on Google Cloud (in this order)
 
@@ -144,6 +151,7 @@ royalenfield.store blocks automated access, and the project rules forbid downloa
 | `web/app/page.tsx`, `web/components/layout/Header.tsx`, `web/components/layout/Footer.tsx`, `web/components/assistant/Assistant.tsx` | photos instead of placeholder art; footer credit |
 | `web/components/assistant/blocks.tsx` | chat cards use the catalog's current photo |
 | `BRAND_ASSETS/products/README.md` (new) | how to add client photos |
+| `scripts/catalog_extended.py` (new), `scripts/seed_catalog.py` | 175 more demo products with photos (250 in total) |
 | `web/lib/assistant/prompts.ts` | new suggested questions, welcome text, "show products first" and "understand the shopper" rules |
 | `web/lib/assistant/mock/nlu.ts`, `web/lib/assistant/mock/respond.ts` | situation understanding, kit shown straight away and rebuilt from details, profiles removed |
 | `web/components/assistant/Assistant.tsx` | sample profile chips removed |
@@ -161,5 +169,5 @@ royalenfield.store blocks automated access, and the project rules forbid downloa
 | Python functions | 29/29 |
 | Agent path with the local stand-in agent (24h session, memory, kit from tool results, fallback) | 23/23 |
 | Importer on a Shopify-style and a simple sample export; full import into `data/` and back | correct; 0 errors |
-| Data checks, lint, type check, production build | pass |
+| Data checks, lint, type check, production build | pass (250 products: 1,264/1,264 chat checks) |
 | Browser | kit rows, "Our pick", popular chips, typed suggestions in chat and site search (keyboard too), memory surviving a page reload |
