@@ -77,6 +77,17 @@ Add `--keep-demo` to keep the 75 fictional demo products alongside the real ones
   - The chat notice says "Your chat is saved on this device only (30 days); Clear chat deletes it."
   - Nothing is stored on a server, so no new cloud service or cost.
 
+## 4b. Product and page photos
+
+royalenfield.store blocks automated access, and the project rules forbid downloading RE images or making fake RE product photos. So:
+
+- Every product now has real photos: free-licence Unsplash photos (the same vetted set as the Northline version), chosen to match the category. They are listed in `data/photos.json`; credits are in `data/PHOTO_CREDITS.md` and the footer.
+- The hero, category tiles, offer banner, rider story, menu images and chat banner use photos too (`web/lib/art.ts`). The RE logo, red and black theme are unchanged. Bike silhouettes stay as artwork.
+- **Client photos win:** put approved photos in `BRAND_ASSETS/products/` named `<product-id>-1.jpg`, `-2.jpg` (see the README there) and run `python scripts/seed_catalog.py`. They are copied to `web/public/catalog/` and replace the stock photo for that product.
+- A real RE export (section 1) brings its own image URLs; those are used as-is.
+- Chats saved on a shopper's device show the catalog's current photo, not the one saved with the message.
+- Some stock photos show a helmet or bag of another make. Swap the key in `data/photos.json` if the client minds.
+
 ## 5. What to do on Google Cloud (in this order)
 
 1. **Pull the latest code** in Cloud Shell: `git pull`, then `source scripts/env.sh`.
@@ -88,6 +99,7 @@ Add `--keep-demo` to keep the 75 fictional demo products alongside the real ones
    ```
    This prints the public URL. Use that URL for demos from now on.
 5. **Retire the Messenger page:** remove the `<df-messenger>` snippet from wherever you embedded it. Optionally switch off **Agent > Integrations > Conversational Messenger** so the old widget can't be used.
+5b. **Photos:** the product photos changed, so upload `data/catalog_jsonlines.json` to the bucket again and re-import it into the data store (**Full**), then redeploy the functions (step 2).
 6. **Test** on the live URL: `BASE=<url> ACCESS_CODE=pick-a-code node scripts/run_test_prompts.mjs`. Also leave the chat open for more than 30 minutes, send another message, and check it still answers and remembers your bike.
 7. **When the RE export arrives:** import it (section 1), then upload `data/catalog_jsonlines.json` to the bucket and **re-import it into the data store** (Import, then **Full** so old items are replaced). Then redeploy the functions (step 2) and the shop (step 4).
 
@@ -115,6 +127,13 @@ Add `--keep-demo` to keep the 75 fictional demo products alongside the real ones
 | `scripts/run_test_prompts.mjs`, `scripts/test_dialogflow_path.mjs`, `scripts/check_tool_parity.mjs`, `functions/tests/test_functions.py` | Tests for kits, memory and 24h sessions; kit budget test moved to ₹40,000. |
 | `scripts/check_popular_searches.mjs` (new) | Checks every popular search gets an answer. |
 | `agent/playbook.md` | Kit and memory instructions. |
+| `data/photos.json`, `data/PHOTO_CREDITS.md` (new) | free-licence photo list, product-to-photo mapping, credits |
+| `scripts/seed_catalog.py` | uses the photos; client photos from `BRAND_ASSETS/products/` win |
+| `data/products.json`, `data/catalog_jsonlines.json` | regenerated: only `images` changed |
+| `web/lib/art.ts` (new) | page photos and footer credit |
+| `web/app/page.tsx`, `web/components/layout/Header.tsx`, `web/components/layout/Footer.tsx`, `web/components/assistant/Assistant.tsx` | photos instead of placeholder art; footer credit |
+| `web/components/assistant/blocks.tsx` | chat cards use the catalog's current photo |
+| `BRAND_ASSETS/products/README.md` (new) | how to add client photos |
 
 ## Tested (locally, mock mode unless stated)
 

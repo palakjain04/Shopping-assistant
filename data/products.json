@@ -58,8 +58,8 @@
       "Reflective panels"
     ],
     "images": [
-      "/products/RE-JKT-001-1.svg",
-      "/products/RE-JKT-001-2.svg"
+      "https://images.unsplash.com/photo-1581425157521-c2948bde6614?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1628035514544-ebd32b766089?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A fully waterproof touring jacket built for long rides through Western Ghats monsoons."
   },
@@ -122,8 +122,8 @@
       "Eight pockets"
     ],
     "images": [
-      "/products/RE-JKT-002-1.svg",
-      "/products/RE-JKT-002-2.svg"
+      "https://images.unsplash.com/photo-1605309339511-eb08e60c216c?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1788421844387-5b14100dd9f5?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A layered adventure jacket for high passes and dusty trails alike."
   },
@@ -185,8 +185,8 @@
       "Adjustable waist"
     ],
     "images": [
-      "/products/RE-JKT-003-1.svg",
-      "/products/RE-JKT-003-2.svg"
+      "https://images.unsplash.com/photo-1628035514544-ebd32b766089?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1605309339511-eb08e60c216c?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Maximum airflow for hot coastal rides without giving up armour."
   },
@@ -250,8 +250,8 @@
       "Waterproof"
     ],
     "images": [
-      "/products/RE-JKT-004-1.svg",
-      "/products/RE-JKT-004-2.svg"
+      "https://images.unsplash.com/photo-1605309339511-eb08e60c216c?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1581425157521-c2948bde6614?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Three jackets in one for cold mornings and warm afternoons on mountain rides."
   },
@@ -310,8 +310,8 @@
       "Reflective piping"
     ],
     "images": [
-      "/products/RE-JKT-005-1.svg",
-      "/products/RE-JKT-005-2.svg"
+      "https://images.unsplash.com/photo-1761747439833-9ab9e385dfc5?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1771427795503-74fa80babf5d?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A touring jacket cut for women riders, waterproof and armoured."
   },
@@ -370,8 +370,8 @@
       "Women's cut"
     ],
     "images": [
-      "/products/RE-JKT-006-1.svg",
-      "/products/RE-JKT-006-2.svg"
+      "https://images.unsplash.com/photo-1761747439833-9ab9e385dfc5?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1627530980937-b8721b91506a?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Light and cool for city rides in the heat."
   },
@@ -434,8 +434,8 @@
       "Bellows pockets"
     ],
     "images": [
-      "/products/RE-JKT-007-1.svg",
-      "/products/RE-JKT-007-2.svg"
+      "https://images.unsplash.com/photo-1654720110542-dddee085756f?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1725386391776-2cbbedb21aa3?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A classic-look waxed jacket with hidden armour. Water-resistant, not waterproof."
   },
@@ -496,8 +496,8 @@
       "Quilted shoulders"
     ],
     "images": [
-      "/products/RE-JKT-008-1.svg",
-      "/products/RE-JKT-008-2.svg"
+      "https://images.unsplash.com/photo-1654720110542-dddee085756f?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1581425157521-c2948bde6614?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A café-racer leather jacket with serious protection."
   },
@@ -557,8 +557,8 @@
       "Jacket zip connector"
     ],
     "images": [
-      "/products/RE-PNT-001-1.svg",
-      "/products/RE-PNT-001-2.svg"
+      "https://images.unsplash.com/photo-1770130697254-d965c05d2ee0?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1782554148809-eee814b5f8b7?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Waterproof pants that pair with the Sahyadri jacket."
   },
@@ -619,8 +619,8 @@
       "Thigh vents"
     ],
     "images": [
-      "/products/RE-PNT-002-1.svg",
-      "/products/RE-PNT-002-2.svg"
+      "https://images.unsplash.com/photo-1782554148809-eee814b5f8b7?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1788421844387-5b14100dd9f5?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Adventure pants built to match the Zanskar jacket."
   },
@@ -679,8 +679,8 @@
       "Looks like regular jeans"
     ],
     "images": [
-      "/products/RE-PNT-003-1.svg",
-      "/products/RE-PNT-003-2.svg"
+      "https://images.unsplash.com/photo-1725386391776-2cbbedb21aa3?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1767268898029-f74b02ed8dfd?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Everyday jeans with hidden protection."
   },
@@ -737,8 +737,8 @@
       "Women's cut"
     ],
     "images": [
-      "/products/RE-PNT-004-1.svg",
-      "/products/RE-PNT-004-2.svg"
+      "https://images.unsplash.com/photo-1782554148809-eee814b5f8b7?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1725387023639-28e9a42a83b1?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Matches the Rohtang women's jacket."
   },
@@ -796,8 +796,8 @@
       "High-rise women's fit"
     ],
     "images": [
-      "/products/RE-PNT-005-1.svg",
-      "/products/RE-PNT-005-2.svg"
+      "https://images.unsplash.com/photo-1725386391776-2cbbedb21aa3?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1725387023639-28e9a42a83b1?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Protective riding jeans cut for women."
   },
@@ -854,8 +854,8 @@
       "Removable washable lining"
     ],
     "images": [
-      "/products/RE-HLM-001-1.svg",
-      "/products/RE-HLM-001-2.svg"
+      "https://images.unsplash.com/photo-1627530980937-b8721b91506a?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1623038868323-7d39ec58eefe?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "An all-round full-face helmet for daily rides and weekend tours."
   },
@@ -914,8 +914,8 @@
       "Goggle-compatible"
     ],
     "images": [
-      "/products/RE-HLM-002-1.svg",
-      "/products/RE-HLM-002-2.svg"
+      "https://images.unsplash.com/photo-1494030575520-dd03dd6aeb04?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1571819507488-0e1dfe7cc22d?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A dual-sport helmet with peak and visor for trails and tarmac."
   },
@@ -974,8 +974,8 @@
       "Leather-look trim"
     ],
     "images": [
-      "/products/RE-HLM-003-1.svg",
-      "/products/RE-HLM-003-2.svg"
+      "https://images.unsplash.com/photo-1623038868323-7d39ec58eefe?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1610900656436-1baa9fbe8d05?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A retro open-face helmet for relaxed city rides."
   },
@@ -1031,8 +1031,8 @@
       "Wide field of view"
     ],
     "images": [
-      "/products/RE-HLM-004-1.svg",
-      "/products/RE-HLM-004-2.svg"
+      "https://images.unsplash.com/photo-1610900656436-1baa9fbe8d05?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1623038868323-7d39ec58eefe?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Vintage looks with modern certification."
   },
@@ -1088,8 +1088,8 @@
       "Intercom pockets"
     ],
     "images": [
-      "/products/RE-HLM-005-1.svg",
-      "/products/RE-HLM-005-2.svg"
+      "https://images.unsplash.com/photo-1779263724237-fcfa6f23a5c2?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1627530980937-b8721b91506a?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Flip up the chin bar at fuel stops. Built for long tours."
   },
@@ -1147,8 +1147,8 @@
       "Chin curtain"
     ],
     "images": [
-      "/products/RE-HLM-006-1.svg",
-      "/products/RE-HLM-006-2.svg"
+      "https://images.unsplash.com/photo-1571819507488-0e1dfe7cc22d?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1494030575520-dd03dd6aeb04?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Keeps the view clear through rain and humidity."
   },
@@ -1203,8 +1203,8 @@
       "Ponytail-friendly lining"
     ],
     "images": [
-      "/products/RE-HLM-007-1.svg",
-      "/products/RE-HLM-007-2.svg"
+      "https://images.unsplash.com/photo-1627530980937-b8721b91506a?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1779263724237-fcfa6f23a5c2?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A full-face helmet sized for smaller heads."
   },
@@ -1260,8 +1260,8 @@
       "Pinlock included"
     ],
     "images": [
-      "/products/RE-HLM-008-1.svg",
-      "/products/RE-HLM-008-2.svg"
+      "https://images.unsplash.com/photo-1610900656436-1baa9fbe8d05?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1571819507488-0e1dfe7cc22d?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Our lightest touring helmet, for long days in the saddle."
   },
@@ -1318,8 +1318,8 @@
       "Visor wiper on thumb"
     ],
     "images": [
-      "/products/RE-GLV-001-1.svg",
-      "/products/RE-GLV-001-2.svg"
+      "https://images.unsplash.com/photo-1792591965213-0df73aff658d?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1763919417453-dea1172b98fa?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Dry hands through the monsoon."
   },
@@ -1379,8 +1379,8 @@
       "Hard knuckle"
     ],
     "images": [
-      "/products/RE-GLV-002-1.svg",
-      "/products/RE-GLV-002-2.svg"
+      "https://images.unsplash.com/photo-1763919417453-dea1172b98fa?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1792591965213-0df73aff658d?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Warm, waterproof gauntlets for cold high-altitude rides."
   },
@@ -1438,8 +1438,8 @@
       "Touchscreen fingertip"
     ],
     "images": [
-      "/products/RE-GLV-003-1.svg",
-      "/products/RE-GLV-003-2.svg"
+      "https://images.unsplash.com/photo-1792591965213-0df73aff658d?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1779791250933-a7f2d709ffc1?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Cool, light gloves for city riding."
   },
@@ -1496,8 +1496,8 @@
       "Short cuff for trail riding"
     ],
     "images": [
-      "/products/RE-GLV-004-1.svg",
-      "/products/RE-GLV-004-2.svg"
+      "https://images.unsplash.com/photo-1779791250933-a7f2d709ffc1?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1763919417453-dea1172b98fa?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Tough gloves for trails and long adventure days."
   },
@@ -1554,8 +1554,8 @@
       "Soft knuckle protection"
     ],
     "images": [
-      "/products/RE-GLV-005-1.svg",
-      "/products/RE-GLV-005-2.svg"
+      "https://images.unsplash.com/photo-1642850470069-769d2dcc85f8?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1605669164963-491b2ddc050b?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "All-season touring gloves sized for women."
   },
@@ -1611,8 +1611,8 @@
       "Women's fit"
     ],
     "images": [
-      "/products/RE-GLV-006-1.svg",
-      "/products/RE-GLV-006-2.svg"
+      "https://images.unsplash.com/photo-1642850470069-769d2dcc85f8?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1792591965213-0df73aff658d?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Warm winter gloves cut for women."
   },
@@ -1671,8 +1671,8 @@
       "Padded palm"
     ],
     "images": [
-      "/products/RE-GLV-007-1.svg",
-      "/products/RE-GLV-007-2.svg"
+      "https://images.unsplash.com/photo-1605669164963-491b2ddc050b?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1642850470069-769d2dcc85f8?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Classic short leather gloves."
   },
@@ -1733,8 +1733,8 @@
       "Oil-resistant sole"
     ],
     "images": [
-      "/products/RE-BOT-001-1.svg",
-      "/products/RE-BOT-001-2.svg"
+      "https://images.unsplash.com/photo-1582716510825-0ea3f7bd8334?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1725387023639-28e9a42a83b1?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Tall adventure boots for rocky trails and river crossings."
   },
@@ -1793,8 +1793,8 @@
       "Ankle protection"
     ],
     "images": [
-      "/products/RE-BOT-002-1.svg",
-      "/products/RE-BOT-002-2.svg"
+      "https://images.unsplash.com/photo-1725387023639-28e9a42a83b1?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1775900556949-4e66ba28abc2?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Mid-height boots that stay dry in heavy rain."
   },
@@ -1854,8 +1854,8 @@
       "Gear-shift pad"
     ],
     "images": [
-      "/products/RE-BOT-003-1.svg",
-      "/products/RE-BOT-003-2.svg"
+      "https://images.unsplash.com/photo-1775900556949-4e66ba28abc2?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1725386391776-2cbbedb21aa3?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Classic lace-up boots you can ride and walk in."
   },
@@ -1916,8 +1916,8 @@
       "Grippy sole"
     ],
     "images": [
-      "/products/RE-BOT-004-1.svg",
-      "/products/RE-BOT-004-2.svg"
+      "https://images.unsplash.com/photo-1725386391776-2cbbedb21aa3?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1582716510825-0ea3f7bd8334?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Riding shoes that look like everyday sneakers."
   },
@@ -1975,8 +1975,8 @@
       "Ankle protection"
     ],
     "images": [
-      "/products/RE-BOT-005-1.svg",
-      "/products/RE-BOT-005-2.svg"
+      "https://images.unsplash.com/photo-1725387023639-28e9a42a83b1?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1775900556949-4e66ba28abc2?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Waterproof touring boots built on a women's last."
   },
@@ -2029,8 +2029,8 @@
       "Dust and water resistant"
     ],
     "images": [
-      "/products/RE-LUG-001-1.svg",
-      "/products/RE-LUG-001-2.svg"
+      "https://images.unsplash.com/photo-1764747995485-e4ce322e8aa9?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1540881515465-a77ee081ac31?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Lockable aluminium panniers made for the Himalayan 450."
   },
@@ -2081,8 +2081,8 @@
       "Universal straps"
     ],
     "images": [
-      "/products/RE-LUG-002-1.svg",
-      "/products/RE-LUG-002-2.svg"
+      "https://images.unsplash.com/photo-1541417770319-381fc687373c?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1540881515465-a77ee081ac31?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A waterproof tail bag that straps onto almost any bike."
   },
@@ -2141,8 +2141,8 @@
       "Rain cover included"
     ],
     "images": [
-      "/products/RE-LUG-003-1.svg",
-      "/products/RE-LUG-003-2.svg"
+      "https://images.unsplash.com/photo-1723121248439-88ffcb5d94c5?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1671834214096-6aa88bd6470d?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A quick-fit tank bag for steel-tank models."
   },
@@ -2197,8 +2197,8 @@
       "Rain covers included"
     ],
     "images": [
-      "/products/RE-LUG-004-1.svg",
-      "/products/RE-LUG-004-2.svg"
+      "https://images.unsplash.com/photo-1723121248439-88ffcb5d94c5?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1575312363468-c8455fb38a76?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Heritage-style saddle bags for the Classic family."
   },
@@ -2249,8 +2249,8 @@
       "Shoulder strap"
     ],
     "images": [
-      "/products/RE-LUG-005-1.svg",
-      "/products/RE-LUG-005-2.svg"
+      "https://images.unsplash.com/photo-1541417770319-381fc687373c?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1575312363468-c8455fb38a76?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A simple waterproof bag for everything that must stay dry."
   },
@@ -2301,8 +2301,8 @@
       "Helmet holder"
     ],
     "images": [
-      "/products/RE-LUG-006-1.svg",
-      "/products/RE-LUG-006-2.svg"
+      "https://images.unsplash.com/photo-1541417770319-381fc687373c?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1771184031738-7ff9bae1965e?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A daily riding backpack with a built-in rain cover."
   },
@@ -2354,8 +2354,8 @@
       "Perforated for airflow"
     ],
     "images": [
-      "/products/RE-PRT-001-1.svg",
-      "/products/RE-PRT-001-2.svg"
+      "https://images.unsplash.com/photo-1699595116019-7aa13eba2bfc?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1788421845004-62ba196cf860?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Upgrade your jacket's back pad to Level 2."
   },
@@ -2402,8 +2402,8 @@
       "Fits most textile jackets"
     ],
     "images": [
-      "/products/RE-PRT-002-1.svg",
-      "/products/RE-PRT-002-2.svg"
+      "https://images.unsplash.com/photo-1788421845004-62ba196cf860?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1788421844387-5b14100dd9f5?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Adds chest protection to your riding jacket."
   },
@@ -2451,8 +2451,8 @@
       "Adjustable straps"
     ],
     "images": [
-      "/products/RE-PRT-003-1.svg",
-      "/products/RE-PRT-003-2.svg"
+      "https://images.unsplash.com/photo-1782554148809-eee814b5f8b7?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1788421844387-5b14100dd9f5?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Strap-on knee guards for trail days."
   },
@@ -2511,8 +2511,8 @@
       "Flat seams"
     ],
     "images": [
-      "/products/RE-PRT-004-1.svg",
-      "/products/RE-PRT-004-2.svg"
+      "https://images.unsplash.com/photo-1571455786673-9d9d6c194f90?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1771427795503-74fa80babf5d?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A warm base layer for cold mornings on high passes."
   },
@@ -2563,8 +2563,8 @@
       "Thin balaclava for under the helmet"
     ],
     "images": [
-      "/products/RE-PRT-005-1.svg",
-      "/products/RE-PRT-005-2.svg"
+      "https://images.unsplash.com/photo-1788421844387-5b14100dd9f5?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1771427795503-74fa80babf5d?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Keeps wind out of your collar and helmet."
   },
@@ -2622,8 +2622,8 @@
       "Hi-vis panels"
     ],
     "images": [
-      "/products/RE-PRT-006-1.svg",
-      "/products/RE-PRT-006-2.svg"
+      "https://images.unsplash.com/photo-1575312363468-c8455fb38a76?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1788421845004-62ba196cf860?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A two-piece rain suit to pull over any jacket."
   },
@@ -2676,8 +2676,8 @@
       "Bolt-on fit"
     ],
     "images": [
-      "/products/RE-ACC-001-1.svg",
-      "/products/RE-ACC-001-2.svg"
+      "https://images.unsplash.com/photo-1762672233490-51df7332f139?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1723121248439-88ffcb5d94c5?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A softer, wider seat for long days on the Classic."
   },
@@ -2727,8 +2727,8 @@
       "Bolt-on fit"
     ],
     "images": [
-      "/products/RE-ACC-002-1.svg",
-      "/products/RE-ACC-002-2.svg"
+      "https://images.unsplash.com/photo-1540881515465-a77ee081ac31?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1762672233490-51df7332f139?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Protects the engine when the trail bites back."
   },
@@ -2780,8 +2780,8 @@
       "Scratch-resistant coating"
     ],
     "images": [
-      "/products/RE-ACC-003-1.svg",
-      "/products/RE-ACC-003-2.svg"
+      "https://images.unsplash.com/photo-1764747995485-e4ce322e8aa9?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1540881515465-a77ee081ac31?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Less wind on your chest on long highway stretches."
   },
@@ -2829,8 +2829,8 @@
       "Bolt-on fit"
     ],
     "images": [
-      "/products/RE-ACC-004-1.svg",
-      "/products/RE-ACC-004-2.svg"
+      "https://images.unsplash.com/photo-1759776421390-a6c66fbcedbe?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1671834214096-6aa88bd6470d?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A small flyscreen for a sharper front end."
   },
@@ -2881,8 +2881,8 @@
       "Bolt-on fit"
     ],
     "images": [
-      "/products/RE-ACC-005-1.svg",
-      "/products/RE-ACC-005-2.svg"
+      "https://images.unsplash.com/photo-1762672233490-51df7332f139?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1771184031738-7ff9bae1965e?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "More comfort for your pillion on long rides."
   },
@@ -2948,8 +2948,8 @@
       "Handlebar clamp"
     ],
     "images": [
-      "/products/RE-ACC-006-1.svg",
-      "/products/RE-ACC-006-2.svg"
+      "https://images.unsplash.com/photo-1671834214096-6aa88bd6470d?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1777228432384-afcc121f1775?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A secure phone mount with charging for navigation."
   },
@@ -3001,8 +3001,8 @@
       "Peel-and-stick"
     ],
     "images": [
-      "/products/RE-ACC-007-1.svg",
-      "/products/RE-ACC-007-2.svg"
+      "https://images.unsplash.com/photo-1759776421390-a6c66fbcedbe?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1723121248439-88ffcb5d94c5?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A small tank pad that protects the paint."
   },
@@ -3052,8 +3052,8 @@
       "Anti-vibration mount"
     ],
     "images": [
-      "/products/RE-ACC-008-1.svg",
-      "/products/RE-ACC-008-2.svg"
+      "https://images.unsplash.com/photo-1777228432384-afcc121f1775?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1671834214096-6aa88bd6470d?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Clean café-style mirrors for the 650 twins."
   },
@@ -3109,8 +3109,8 @@
       "Mounting brackets"
     ],
     "images": [
-      "/products/RE-ACC-009-1.svg",
-      "/products/RE-ACC-009-2.svg"
+      "https://images.unsplash.com/photo-1774133431278-32ee67540eed?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1759776421390-a6c66fbcedbe?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Extra light for fog and night rides. Check local rules on auxiliary lights."
   },
@@ -3177,8 +3177,8 @@
       "Lock holes"
     ],
     "images": [
-      "/products/RE-ACC-010-1.svg",
-      "/products/RE-ACC-010-2.svg"
+      "https://images.unsplash.com/photo-1575312363468-c8455fb38a76?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1762672233490-51df7332f139?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Keeps your bike dry and dust-free when parked."
   },
@@ -3238,8 +3238,8 @@
       "Vintage script print"
     ],
     "images": [
-      "/products/RE-TEE-001-1.svg",
-      "/products/RE-TEE-001-2.svg"
+      "https://images.unsplash.com/photo-1571455786673-9d9d6c194f90?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A soft cotton tee with a vintage script print."
   },
@@ -3298,8 +3298,8 @@
       "Regular fit"
     ],
     "images": [
-      "/products/RE-TEE-002-1.svg",
-      "/products/RE-TEE-002-2.svg"
+      "https://images.unsplash.com/photo-1571455786673-9d9d6c194f90?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1763568088984-e6a507ab4219?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "For riders who'd rather be on a mountain road."
   },
@@ -3357,8 +3357,8 @@
       "Relaxed fit"
     ],
     "images": [
-      "/products/RE-TEE-003-1.svg",
-      "/products/RE-TEE-003-2.svg"
+      "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1571455786673-9d9d6c194f90?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "An easy everyday tee with a small crest."
   },
@@ -3416,8 +3416,8 @@
       "Open-road print"
     ],
     "images": [
-      "/products/RE-TEE-004-1.svg",
-      "/products/RE-TEE-004-2.svg"
+      "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1771427795503-74fa80babf5d?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A soft women's tee with an open-road print."
   },
@@ -3476,8 +3476,8 @@
       "Flat seams under armour"
     ],
     "images": [
-      "/products/RE-TEE-005-1.svg",
-      "/products/RE-TEE-005-2.svg"
+      "https://images.unsplash.com/photo-1571455786673-9d9d6c194f90?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Wear it under your jacket to stay dry on hot rides."
   },
@@ -3530,8 +3530,8 @@
       "Café racer print"
     ],
     "images": [
-      "/products/RE-TEE-006-1.svg",
-      "/products/RE-TEE-006-2.svg"
+      "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1777455163879-92852416eb36?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A cropped tee with a café racer print."
   },
@@ -3592,8 +3592,8 @@
       "Thumb loops"
     ],
     "images": [
-      "/products/RE-TEE-007-1.svg",
-      "/products/RE-TEE-007-2.svg"
+      "https://images.unsplash.com/photo-1579572331145-5e53b299c64e?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1571455786673-9d9d6c194f90?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A warm long-sleeve layer for winter rides."
   },
@@ -3652,8 +3652,8 @@
       "Kangaroo pocket"
     ],
     "images": [
-      "/products/RE-HOD-001-1.svg",
-      "/products/RE-HOD-001-2.svg"
+      "https://images.unsplash.com/photo-1579572331145-5e53b299c64e?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A heavyweight hoodie for cold garage evenings."
   },
@@ -3712,8 +3712,8 @@
       "Mountain print"
     ],
     "images": [
-      "/products/RE-HOD-002-1.svg",
-      "/products/RE-HOD-002-2.svg"
+      "https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1777455163879-92852416eb36?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A zip hoodie with a mountain print."
   },
@@ -3771,8 +3771,8 @@
       "Pockets for CE armour (sold separately)"
     ],
     "images": [
-      "/products/RE-HOD-003-1.svg",
-      "/products/RE-HOD-003-2.svg"
+      "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1579572331145-5e53b299c64e?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A hoodie that blocks wind and takes armour inserts. Not a substitute for a riding jacket."
   },
@@ -3832,8 +3832,8 @@
       "Polar fleece"
     ],
     "images": [
-      "/products/RE-HOD-004-1.svg",
-      "/products/RE-HOD-004-2.svg"
+      "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A warm half-zip fleece with heritage styling."
   },
@@ -3880,8 +3880,8 @@
       "Embroidered logo"
     ],
     "images": [
-      "/products/RE-CAP-001-1.svg",
-      "/products/RE-CAP-001-2.svg"
+      "https://images.unsplash.com/photo-1521369909029-2afed882baee?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "An everyday cotton cap."
   },
@@ -3928,8 +3928,8 @@
       "Mesh back"
     ],
     "images": [
-      "/products/RE-CAP-002-1.svg",
-      "/products/RE-CAP-002-2.svg"
+      "https://images.unsplash.com/photo-1560774358-d727658f457c?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1521369909029-2afed882baee?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A breezy trucker cap."
   },
@@ -3978,8 +3978,8 @@
       "Folded cuff"
     ],
     "images": [
-      "/products/RE-CAP-003-1.svg",
-      "/products/RE-CAP-003-2.svg"
+      "https://images.unsplash.com/photo-1521369909029-2afed882baee?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A warm beanie for cold stops."
   },
@@ -4026,8 +4026,8 @@
       "Adjustable strap"
     ],
     "images": [
-      "/products/RE-CAP-004-1.svg",
-      "/products/RE-CAP-004-2.svg"
+      "https://images.unsplash.com/photo-1777455163879-92852416eb36?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A cap with a smaller fit."
   },
@@ -4073,8 +4073,8 @@
       "Split ring"
     ],
     "images": [
-      "/products/RE-MER-001-1.svg",
-      "/products/RE-MER-001-2.svg"
+      "https://images.unsplash.com/photo-1575908539614-ff89490f4a78?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1614330316567-11d8e572db16?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A small gift for any rider."
   },
@@ -4122,8 +4122,8 @@
       "Enamel finish"
     ],
     "images": [
-      "/products/RE-MER-002-1.svg",
-      "/products/RE-MER-002-2.svg"
+      "https://images.unsplash.com/photo-1481973946307-512988dde8b1?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1763568088984-e6a507ab4219?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "For roadside chai on long rides."
   },
@@ -4171,8 +4171,8 @@
       "Embossed crest"
     ],
     "images": [
-      "/products/RE-MER-003-1.svg",
-      "/products/RE-MER-003-2.svg"
+      "https://images.unsplash.com/photo-1614330316567-11d8e572db16?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1624538000860-24716b9050f2?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A slim leather wallet."
   },
@@ -4218,8 +4218,8 @@
       "Set of three A3 prints"
     ],
     "images": [
-      "/products/RE-MER-004-1.svg",
-      "/products/RE-MER-004-2.svg"
+      "https://images.unsplash.com/photo-1763568088984-e6a507ab4219?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1771427795503-74fa80babf5d?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "Three vintage-style riding posters for the garage wall."
   },
@@ -4266,8 +4266,8 @@
       "Display base"
     ],
     "images": [
-      "/products/RE-MER-005-1.svg",
-      "/products/RE-MER-005-2.svg"
+      "https://images.unsplash.com/photo-1762672233490-51df7332f139?w=900&h=1125&fit=crop&q=75&auto=format",
+      "https://images.unsplash.com/photo-1590507022928-b8db9b188154?w=900&h=1125&fit=crop&q=75&auto=format"
     ],
     "description": "A detailed die-cast model for the shelf."
   }

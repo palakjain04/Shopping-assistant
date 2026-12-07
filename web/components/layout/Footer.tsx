@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { categorySlug, DEPARTMENTS } from "@/lib/catalog";
 import { Logo } from "@/components/shop/bits";
+import { PHOTO_CREDIT } from "@/lib/art";
 
 export function Footer() {
   return (
@@ -31,7 +32,7 @@ export function Footer() {
             <strong className="font-semibold text-gold">Demo - not a live store.</strong> Products, prices, offers and delivery
             times are fictional. No orders are placed and no payments are taken.
           </p>
-          <p>Images are placeholder artwork.</p>
+          <p>{PHOTO_CREDIT}</p>
         </div>
       </div>
     </footer>

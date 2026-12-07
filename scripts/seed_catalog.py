@@ -10,11 +10,44 @@ from __future__ import annotations
 
 import json
 import random
+import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 RNG = random.Random(1901)  # deterministic output
+
+# Product photos, in order of preference:
+#  1. client-approved photos dropped into BRAND_ASSETS/products/<product-id>-1.jpg (-2, -3...; jpg/png/webp/avif)
+#  2. free-licence Unsplash photos mapped in data/photos.json (no brand logos; show the TYPE of item)
+PHOTOS = json.loads((DATA / "photos.json").read_text(encoding="utf-8"))
+PHOTO_PARAMS = "?w=900&h=1125&fit=crop&q=75&auto=format"
+CLIENT_PHOTOS = ROOT / "BRAND_ASSETS" / "products"
+PUBLIC_CATALOG = ROOT / "web" / "public" / "catalog"
+PHOTO_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".avif"}
+client_photo_count = 0
+
+
+def photo_url(key: str, params: str = PHOTO_PARAMS) -> str:
+    return f"https://images.unsplash.com/{PHOTOS['photos'][key]['id']}{params}"
+
+
+def client_photos(pid: str) -> list[str]:
+    """Copies BRAND_ASSETS/products/<pid>[-N].<ext> into web/public/catalog and returns their URLs."""
+    global client_photo_count
+    if not CLIENT_PHOTOS.is_dir():
+        return []
+    files = sorted(f for f in CLIENT_PHOTOS.iterdir()
+                   if f.suffix.lower() in PHOTO_EXTS and (f.stem == pid or f.stem.startswith(pid + "-")))
+    if not files:
+        return []
+    PUBLIC_CATALOG.mkdir(parents=True, exist_ok=True)
+    out = []
+    for f in files:
+        shutil.copy2(f, PUBLIC_CATALOG / f.name)
+        out.append(f"/catalog/{f.name}")
+    client_photo_count += 1
+    return out
 
 APPAREL = ["S", "M", "L", "XL", "XXL", "3XL"]
 WOMEN = ["XS", "S", "M", "L", "XL"]
@@ -97,7 +130,7 @@ def p(name, category, sub, gender, price, mrp, sizes, colors, material, season, 
         "isNew": new,
         "tags": tags,
         "features": features,
-        "images": [f"/products/{pid}-1.svg", f"/products/{pid}-2.svg"],
+        "images": client_photos(pid) or [photo_url(k) for k in PHOTOS["products"][pid]],
         "description": desc,
     })
 
@@ -554,6 +587,15 @@ def main() -> None:
     dump("pincodes.json", [{"pincode": c, "city": city, "state": st, "deliverable": d, "days": days, "cod": cod}
                            for c, city, st, d, days, cod in PINCODES])
     dump("profiles.json", PROFILES)
+    credits = ["# Photo credits", "", "Product and page photos are from [Unsplash](https://unsplash.com) under the",
+               "[Unsplash License](https://unsplash.com/license) (free to use, including commercially; credit is",
+               "appreciated, not required). They show the type of item, not the exact product, and carry no brand logos.",
+               "Client-approved photos placed in BRAND_ASSETS/products/ replace them automatically.", "",
+               "| Photo | Photographer |", "|---|---|"]
+    for key, ph in sorted(PHOTOS["photos"].items()):
+        credits.append(f"| [{key}](https://images.unsplash.com/{ph['id']}?w=600) | [{ph['by']}]({ph['page']}) |")
+    (DATA / "PHOTO_CREDITS.md").write_text("\n".join(credits) + "\n", encoding="utf-8")
+    print(f"Client photos used for {client_photo_count} products (BRAND_ASSETS/products/); the rest use free-licence photos.")
     print(f"Wrote {len(PRODUCTS)} products and supporting files to {DATA}")
 
 

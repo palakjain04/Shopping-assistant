@@ -6,6 +6,7 @@ import { formatINRShort } from "@/lib/format";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { Rail } from "@/components/shop/Rail";
 import { AskButton } from "@/components/assistant/AskButton";
+import { ART } from "@/lib/art";
 
 const featured = sortProducts(products.filter((p) => p.department === "Gear")).slice(0, 10);
 const FAMILIES = [...new Set(bikes.map((b) => b.family))];
@@ -15,7 +16,7 @@ export default function Home() {
     <>
       {/* Hero (brand-site treatment) */}
       <section className="on-dark relative isolate flex min-h-[78vh] items-center justify-center overflow-hidden bg-black text-white">
-        <Image src="/art/hero.svg" alt="" fill preload loading="eager" unoptimized className="-z-10 object-cover opacity-80" />
+        <Image src={ART.hero} alt="" fill preload loading="eager" unoptimized className="-z-10 object-cover opacity-70" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/30 via-black/10 to-black/80" />
         <Ring />
         <div className="relative px-4 text-center">
@@ -43,7 +44,7 @@ export default function Home() {
           {CATEGORY_ORDER.map((c) => (
             <li key={c}>
               <Link href={`/shop?cat=${categorySlug(c)}`} className="group relative block aspect-square overflow-hidden bg-panel text-white">
-                <Image src={`/art/tiles/${categorySlug(c)}.svg`} alt="" fill unoptimized sizes="(min-width:1024px) 16vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                <Image src={ART.tile(c)} alt="" fill unoptimized sizes="(min-width:1024px) 16vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                 <span className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/90 to-transparent px-4 pt-8 pb-3 text-[15px] font-semibold">
                   {c} <ChevronRight className="size-4" />
                 </span>
@@ -89,7 +90,7 @@ export default function Home() {
       {/* Offers banner */}
       <section className="mx-auto mt-16 max-w-[1760px] px-4 md:px-12" aria-labelledby="offer-h">
         <div className="on-dark relative isolate overflow-hidden bg-bar px-6 py-10 text-white md:px-12">
-          <Image src="/art/monsoon.svg" alt="" fill unoptimized className="-z-10 object-cover opacity-60" />
+          <Image src={ART.monsoon} alt="" fill unoptimized className="-z-10 object-cover opacity-45" />
           <p className="t-eyebrow text-gold">Demo offers</p>
           <h2 id="offer-h" className="font-display mt-2 text-[44px] leading-none md:text-[60px]">Ride through the rain</h2>
           <ul className="mt-6 flex flex-wrap gap-3">
@@ -109,7 +110,7 @@ export default function Home() {
       {/* Rider story */}
       <section className="mx-auto mt-16 grid max-w-[1760px] items-center gap-10 px-4 md:grid-cols-2 md:px-12" aria-labelledby="story-h">
         <div className="relative aspect-[4/3] overflow-hidden bg-panel">
-          <Image src="/art/story.svg" alt="" fill unoptimized className="object-cover" />
+          <Image src={ART.story} alt="" fill unoptimized className="object-cover" />
         </div>
         <div>
           <p className="t-eyebrow text-mute">Rider story · sample content</p>

@@ -15,6 +15,9 @@ import { Stars, SwatchRow } from "@/components/shop/bits";
 import { QuickAdd } from "@/components/shop/QuickAdd";
 import { askAssistant } from "./useChat";
 
+/** Saved chats keep the image URL from when they were sent; prefer the catalog's current photo. */
+const photo = (id: string, saved: string) => getProduct(id)?.images[0] ?? saved;
+
 export function BlockView({ block, last }: { block: Block; last: boolean }) {
   switch (block.type) {
     case "carousel":
@@ -70,7 +73,7 @@ function MiniCard({ p, badge }: { p: ProductCardData; badge?: string }) {
     <div className="flex h-full flex-col">
       <Link href={`/product/${p.id}`} onClick={closeOnMobile} className="group block">
         <div className="relative aspect-[4/5] overflow-hidden bg-mist">
-          <Image src={p.image} alt="" fill unoptimized sizes="180px" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+          <Image src={photo(p.id, p.image)} alt="" fill unoptimized sizes="180px" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
           {badge && <span className="font-condensed absolute top-2 left-2 bg-ink px-2 py-0.5 text-[13px] font-semibold text-white">{badge}</span>}
           {p.lowStock && <span className={`font-condensed absolute left-2 bg-white px-1.5 text-[13px] text-sale-red ${badge ? "top-8" : "top-2"}`}>Few left</span>}
         </div>
@@ -121,7 +124,7 @@ function Comparison({ block }: { block: Extract<Block, { type: "comparison" }> }
             {block.products.map((p) => (
               <th key={p.id} scope="col" className="px-2 pb-3 text-left align-top font-normal" style={{ width: `${72 / n}%` }}>
                 <Link href={`/product/${p.id}`} className="block">
-                  <div className="relative aspect-square bg-mist"><Image src={p.image} alt="" fill unoptimized className="object-cover" /></div>
+                  <div className="relative aspect-square bg-mist"><Image src={photo(p.id, p.image)} alt="" fill unoptimized className="object-cover" /></div>
                   <p className="mt-2 line-clamp-2 text-[14px] font-semibold hover:underline">{p.name}</p>
                 </Link>
               </th>
@@ -213,7 +216,7 @@ function Bundle({ block }: { block: Extract<Block, { type: "bundle" }> }) {
       <ul className="divide-y divide-line">
         {block.items.map((it) => (
           <li key={it.product.id} className="flex items-center gap-3 px-4 py-3">
-            <Link href={`/product/${it.product.id}`} className="relative h-16 w-13 shrink-0 bg-mist"><Image src={it.product.image} alt="" fill unoptimized className="object-cover" /></Link>
+            <Link href={`/product/${it.product.id}`} className="relative h-16 w-13 shrink-0 bg-mist"><Image src={photo(it.product.id, it.product.image)} alt="" fill unoptimized className="object-cover" /></Link>
             <div className="min-w-0 flex-1">
               <p className="t-eyebrow text-[10px] text-mute">{it.slot}</p>
               <Link href={`/product/${it.product.id}`} className="line-clamp-1 text-[14px] font-medium hover:underline">{it.product.name}</Link>
@@ -287,7 +290,7 @@ function Delivery({ block: b }: { block: Extract<Block, { type: "delivery_result
 function CartConfirmation({ block: b }: { block: Extract<Block, { type: "cart_confirmation" }> }) {
   return (
     <div className="flex items-center gap-3 border border-ok-green/40 bg-[#eef7f0] p-3" role="status">
-      <div className="relative h-16 w-13 shrink-0 bg-white"><Image src={b.image} alt="" fill unoptimized className="object-cover" /></div>
+      <div className="relative h-16 w-13 shrink-0 bg-white"><Image src={photo(b.id, b.image)} alt="" fill unoptimized className="object-cover" /></div>
       <div className="min-w-0 flex-1 text-[14px]">
         <p className="flex items-center gap-1.5 font-semibold text-ok-green"><Check className="size-4" /> Added to your bag</p>
         <p className="line-clamp-1">{b.name}</p>

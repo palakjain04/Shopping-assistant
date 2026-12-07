@@ -28,4 +28,4 @@ python scripts/validate_data.py
 ```
 The last command must print `0 errors`. It also checks that every prompt in `docs/TEST_PROMPTS.md` has products to answer with, and that there are no pink boots (prompt 12 needs a no-result).
 
-Images are original placeholder SVGs in `web/public/products/`, replaced only by client-approved photos.
+Product images are free-licence Unsplash photos (`data/photos.json`, credits in `data/PHOTO_CREDITS.md`). Client-approved photos in `BRAND_ASSETS/products/` replace them when you run `python scripts/seed_catalog.py`. The old placeholder SVGs in `web/public/products/` are no longer used by the catalog.

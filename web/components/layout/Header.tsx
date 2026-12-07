@@ -11,6 +11,7 @@ import { useCart } from "@/stores/cart";
 import { useWishlist } from "@/stores/wishlist";
 import { useAssistant } from "@/stores/assistant";
 import { Logo } from "@/components/shop/bits";
+import { ART } from "@/lib/art";
 import { SuggestList, useSuggestions } from "@/components/SuggestList";
 
 type MenuKey = string | null;
@@ -168,11 +169,11 @@ export function Header() {
                     ))
                 : active && (
                     <>
-                      <Tile href={`/shop?cat=${categorySlug(active)}`} img={`/art/tiles/${categorySlug(active)}.svg`} label={`Shop ${active}`} />
+                      <Tile href={`/shop?cat=${categorySlug(active)}`} img={ART.tile(active)} label={`Shop ${active}`} />
                       {topIn(active) && (
                         <Tile href={`/product/${topIn(active).id}`} img={topIn(active).images[1]} label={`Bestseller: ${topIn(active).name}`} />
                       )}
-                      <Tile href={`/shop?cat=${categorySlug(active)}&sort=new`} img="/art/story.svg" label="New arrivals" className="hidden xl:block" />
+                      <Tile href={`/shop?cat=${categorySlug(active)}&sort=new`} img={ART.story} label="New arrivals" className="hidden xl:block" />
                     </>
                   )}
             </div>

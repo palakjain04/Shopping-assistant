@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { useAssistant, type UiMessage } from "@/stores/assistant";
 import { useHydrated } from "@/components/useHydrated";
 import { BlockView, Chips } from "./blocks";
+import { ART } from "@/lib/art";
 import { askAssistant } from "./useChat";
 import { SuggestList, useSuggestions } from "@/components/SuggestList";
 
@@ -227,7 +228,7 @@ function Welcome({ compact }: { compact: boolean }) {
   return (
     <div>
       <div className="on-dark relative isolate overflow-hidden bg-bar px-6 py-7 text-white">
-        <Image src="/art/assistant.svg" alt="" fill unoptimized className="-z-10 object-cover opacity-70" />
+        <Image src={ART.assistant} alt="" fill unoptimized className="-z-10 object-cover opacity-45" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/re-logo-white.webp" alt="Royal Enfield" width={238} height={45} className="h-6 w-auto" />
         <p className="font-serif mt-4 text-[28px] leading-tight md:text-[32px]">Describe the ride.<br />We&apos;ll find the gear.</p>
