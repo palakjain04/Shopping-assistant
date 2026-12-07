@@ -38,4 +38,4 @@ export const WELCOME_TEXT =
   "Hi! I'm your gear guide. Tell me what you ride, where you're headed and your budget, like you would a store expert. Or keep it simple and I'll guide you.";
 
 export const DISCLAIMER = "AI can make mistakes. Prices and stock come from the demo catalog.";
-export const NOTICE = "Demo assistant. Fictional products. Chats aren't stored on a server.";
+export const NOTICE = "Demo assistant. Your chat is saved on this device only (30 days); Clear chat deletes it.";

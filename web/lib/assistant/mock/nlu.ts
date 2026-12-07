@@ -173,7 +173,7 @@ export function parse(raw: string): Parsed {
 
   // --- trip / bundle goal
   if (/\b(ladakh|leh|spiti|zanskar|himalayas|mountain|high[- ]?altitude|passes?|kashmir|manali|sikkim)\b/.test(t) && /\b(trip|ride|tour|gear|kit|plan|going|jaa|ja raha|packing|pack)\b/.test(t)) slots.bundleGoal = "high-altitude";
-  else if (/\b(monsoon|rain) (kit|set|gear set|bundle)\b/.test(t)) slots.bundleGoal = "monsoon";
+  else if (/\b(monsoon|rain|rainy) (riding )?(kit|set|gear|gear set|bundle)\b/.test(t)) slots.bundleGoal = "monsoon";
   else if (/\b(city|commut\w*|summer) (kit|set|bundle)\b/.test(t)) slots.bundleGoal = "city-summer";
   else if (/\b(first|starter|beginner|new rider|complete) (kit|set|gear)\b/.test(t)) slots.bundleGoal = "starter";
 

@@ -45,7 +45,11 @@ async function say(s, text) {
 }
 
 const productsIn = (r) =>
-  r.blocks.flatMap((b) => (b.type === "carousel" || b.type === "comparison" ? b.products : b.type === "bundle" ? b.items.map((i) => i.product) : []));
+  r.blocks.flatMap((b) =>
+    b.type === "carousel" || b.type === "comparison" ? b.products
+    : b.type === "bundle" ? b.items.map((i) => i.product)
+    : b.type === "kit" ? b.sections.flatMap((s) => s.products)
+    : []);
 
 const results = [];
 function check(n, name, cond, detail = "") {
@@ -63,6 +67,10 @@ function universal(n, r) {
   for (const b of r.blocks.filter((x) => x.type === "bundle")) {
     check(n, "bundle total = sum of item prices", b.total === b.items.reduce((s, i) => s + catalog.get(i.product.id).price, 0));
   }
+  for (const b of r.blocks.filter((x) => x.type === "kit")) {
+    check(n, "kit total = sum of the recommended picks", b.total === b.sections.reduce((s, sec) => s + catalog.get(sec.products[0].id).price, 0));
+    check(n, "kit: 1-5 options per category, no duplicates", b.sections.every((sec) => sec.products.length >= 1 && sec.products.length <= 5 && new Set(sec.products.map((p) => p.id)).size === sec.products.length));
+  }
   const chips = r.blocks.find((b) => b.type === "chips");
   check(n, "ends with 2-4 follow-up chips", chips && chips.chips.length >= 2 && chips.chips.length <= 4, chips?.chips.join(" | "));
   check(n, "never claims cart action in text", !/\badded (it )?to (your )?(cart|bag)\b/i.test(r.text));
@@ -71,7 +79,7 @@ function universal(n, r) {
     const v = Number(m[1].replace(/,/g, ""));
     const shown = productsIn(r).map((p) => p.price);
     const diffs = shown.flatMap((a) => shown.map((b) => Math.abs(a - b)));
-    const known = [...catalog.values()].some((p) => p.price === v || p.mrp === v) || diffs.includes(v) || [3000, 5000, 9000, 15000, 30000, 2000, 1500].includes(v) || /budget|under/.test(r.text);
+    const known = [...catalog.values()].some((p) => p.price === v || p.mrp === v) || diffs.includes(v) || [3000, 5000, 9000, 15000, 30000, 40000, 2000, 1500].includes(v) || /budget|under/.test(r.text);
     check(n, `text price ₹${m[1]} traceable`, known);
   }
 }
@@ -154,9 +162,12 @@ await run(8, s, "Plan gear for a Ladakh trip in June", (r) => {
   check(8, "asks one question (bike/size)", (r.text.match(/\?/g) ?? []).length === 1);
 });
 await run(8, s, "Himalayan, L", (r) => {
-  const b = r.blocks.find((x) => x.type === "bundle");
-  check(8, "layered bundle", b && b.items.length >= 5);
-  check(8, "includes base layer, jacket, gloves, boots", b && ["Base layer", "Jacket", "Gloves", "Boots"].every((slot) => b.items.some((i) => i.slot === slot)));
+  const k = r.blocks.find((x) => x.type === "kit");
+  check(8, "kit with 5+ categories", k && k.sections.length >= 5);
+  check(8, "helmets come first", k && k.sections[0].slot === "Helmets");
+  check(8, "includes helmets, jackets, gloves, boots, base layers", k && ["Helmets", "Jackets", "Gloves", "Boots", "Base layers"].every((slot) => k.sections.some((sec) => sec.slot === slot)));
+  check(8, "several options per main category", k && k.sections.filter((sec) => sec.products.length >= 3).length >= 3, k?.sections.map((sec) => `${sec.slot}:${sec.products.length}`).join(" "));
+  check(8, "no women's items in a men's kit", k && k.sections.every((sec) => sec.products.every((p) => p.gender !== "women")));
 });
 
 s = newSession();

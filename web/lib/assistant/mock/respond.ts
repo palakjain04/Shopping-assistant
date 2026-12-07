@@ -30,7 +30,8 @@ const CLARIFY: Record<string, { q: string; qh: string; options: string[] }> = {
 };
 
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
-const plural = (cat: string) => cat.toLowerCase();
+const PLURAL: Record<string, string> = { Luggage: "luggage items", Merchandise: "merchandise items", Protection: "protection items" };
+const plural = (cat: string) => PLURAL[cat] ?? cat.toLowerCase();
 
 export function mockReply(req: ChatRequest): Reply {
   const last = [...req.messages].reverse().find((m) => m.role === "user")?.text ?? "";
@@ -224,6 +225,8 @@ class Responder {
       season: s.season ?? prev?.season,
       waterproof: s.waterproof ?? prev?.waterproof,
       sort: /\b(cheap|cheaper|cheapest|sasta|saste|budget)\b/i.test(this.p.text) ? "price-asc" : prev?.sort,
+      // the shopper's own words rank the results ("full face helmet" puts full-face helmets first)
+      query: refine ? prev?.query : rankingWords(this.p.text),
     };
     if (/\b(cheaper|sasta|saste)\b/i.test(this.p.text) && prev?.price_max == null && this.lastProductIds[0]) {
       const ref = getProduct(this.lastProductIds[0]);
@@ -366,16 +369,16 @@ class Responder {
     }) as { bundle: import("../../recommend").BundleResult };
     const b = r.bundle;
     this.blocks.push({
-      type: "bundle",
+      type: "kit",
       title: b.title,
-      items: b.items.map((i) => ({ slot: i.slot, product: cardData(i.product), size: i.size })),
+      sections: b.items.map((i) => ({ slot: i.slot, products: i.options.map(cardData), size: i.size })),
       total: b.total,
       mrpTotal: b.mrpTotal,
     });
     const safety = [...new Set(b.items.map((i) => i.product.certification).filter((c): c is string => !!c && c.startsWith("CE")))];
     const who = [this.prefs.bike && `your ${bikeName(this.prefs.bike)}`, this.prefs.size && `size ${this.prefs.size}`].filter(Boolean).join(", ");
     this.say(this.H(
-      `Here's a layered kit${who ? ` for ${who}` : ""}: ${b.items.map((i) => lower(i.slot)).join(", ")}.${safety.length ? ` The armoured pieces carry ${safety.join(" and ")}, and the outer layers are waterproof.` : ""}`,
+      `Here's a layered kit${who ? ` for ${who}` : ""}, category by category: ${b.items.map((i) => lower(i.slot)).join(", ")}. The first card in each row is my pick; swipe for other options.${safety.length ? ` The armoured pieces carry ${safety.join(" and ")}, and the outer layers are waterproof.` : ""}`,
       `Yeh raha poora layered kit${who ? ` (${who})` : ""}.`,
     ));
     if (assumedFit) {
@@ -386,7 +389,7 @@ class Responder {
     this.lastProductIds = b.items.map((i) => i.product.id);
     this.lastSearch = { bundle: goal };
     this.lastQuestion = undefined;
-    this.chips("Same kit under ₹30,000", this.prefs.bike ? `Accessories for ${bikeName(this.prefs.bike)}` : "Gear for my bike", "Size guide");
+    this.chips("Same kit under ₹40,000", this.prefs.bike ? `Accessories for ${bikeName(this.prefs.bike)}` : "Gear for my bike", "Size guide");
   }
 
   // ---------------------------------------------------------------- gifts
@@ -578,4 +581,14 @@ function relaxLabel(k: string): string {
   return (
     { color: "colour", size: "size", season: "season", rider_type: "riding style", price_max: "budget", price_min: "price", waterproof: "waterproofing", tags: "style", query: "description" } as Record<string, string>
   )[k] ?? k;
+}
+
+/** Words worth ranking on: drops prices, sizes and filler so "full face helmet under 5000" ranks on "full face helmet". */
+function rankingWords(text: string): string | undefined {
+  const words = text
+    .toLowerCase()
+    .replace(/₹|rs\.?|\d[\d,]*\s*k?/g, " ")
+    .split(/[^a-z']+/)
+    .filter((w) => w.length > 2 && !/^(under|below|above|over|budget|size|show|need|want|looking|please|some|any|good|best|mujhe|chahiye|dikhao|riding|gear)$/.test(w));
+  return words.length ? words.join(" ") : undefined;
 }

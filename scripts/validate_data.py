@@ -63,8 +63,12 @@ def main() -> int:
     if len(bike_ids) != len(bikes):
         err("bikes.json: duplicate bike ids")
 
-    if not 60 <= len(products) <= 80:
-        err(f"products.json: {len(products)} products, expected 60-80")
+    real = any(p.get("source") == "re-export" for p in products)
+    if not 60 <= len(products) <= 2000:
+        err(f"products.json: {len(products)} products, expected 60-2000")
+    names = [p.get("name") for p in products]
+    if len(names) != len(set(names)):
+        warnings.append("products.json: some product names repeat (fine for real exports with colour variants)")
 
     seen: set[str] = set()
     for p in products:
@@ -117,8 +121,10 @@ def main() -> int:
             if b not in bike_ids:
                 err(f"{pid}: unknown bike {b!r}")
         for img in p.get("images", []):
+            if img.startswith("https://"):
+                continue  # remote photo (real export); next.config.ts allows its host automatically
             if not img.startswith("/"):
-                err(f"{pid}: image path must start with '/': {img}")
+                err(f"{pid}: image must be an https:// URL or a path under web/public: {img}")
             elif not (PUBLIC / img.lstrip("/")).exists():
                 err(f"{pid}: image file missing web/public{img} (run scripts/make_placeholders.py)")
         if "royal enfield" in p.get("name", "").lower():
@@ -175,19 +181,21 @@ def main() -> int:
         "low-stock item (<=3 in a size)": lambda p: any(0 < q <= 3 for q in p["sizeStock"].values()),
         "discounted item": lambda p: p["price"] < p["mrp"],
     }
+    # With a real export the catalog is what the client sells: missing coverage is a warning, not an error.
+    cover_fail = (lambda m: warnings.append(m + " (real catalog: check test prompts)")) if real else err
     for name, pred in coverage.items():
         if pred is not None and not any_p(pred):
-            err(f"coverage {name}: no matching product")
+            cover_fail(f"coverage {name}: no matching product")
     if sum(p["category"] == "Helmets" for p in products) < 5:
-        err("coverage #2: fewer than 5 helmets")
+        cover_fail("coverage #2: fewer than 5 helmets")
     if sum(p["category"] == "Gloves" and p["gender"] == "women" for p in products) < 2:
-        err("coverage #6: fewer than 2 women's gloves")
+        cover_fail("coverage #6: fewer than 2 women's gloves")
     if not (any_p(lambda p: "thermal" in p["tags"] and p["category"] in ("Protection", "Tees"))
             and any_p(lambda p: p["category"] == "Riding Jackets" and "high-altitude" in p["tags"])
             and any_p(lambda p: p["category"] == "Gloves" and "winter" in p["season"])):
-        err("coverage #8: Ladakh layering set incomplete")
+        cover_fail("coverage #8: Ladakh layering set incomplete")
     if not any(x["pincode"] == "452001" and x["deliverable"] for x in pins):
-        err("coverage #16: pincode 452001 missing or not deliverable")
+        cover_fail("coverage #16: pincode 452001 missing or not deliverable")
     if any_p(lambda p: "pink" in " ".join(p["colors"]).lower() and p["category"] == "Boots"):
         warnings.append("coverage #12 expects NO pink boots (graceful no-result test)")
 

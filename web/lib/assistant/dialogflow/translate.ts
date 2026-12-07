@@ -112,25 +112,28 @@ export function translateTurn(agentText: string, tools: ToolTrace[], allowedAmou
           shownPrices.add(list.reduce((n, p) => n + p.price, 0));
         }
       } else if (mode === "bundle") {
-        const b = (out.bundle ?? {}) as { title?: string; items?: { slot?: string; product?: { id?: string }; size?: string | null }[]; total?: number };
-        const items = (b.items ?? [])
-          .map((i) => ({ slot: String(i.slot ?? ""), p: getProduct(String(i.product?.id ?? "")), size: i.size ?? undefined }))
-          .filter((i): i is { slot: string; p: Product; size: string | undefined } => {
-            if (!i.p) warnings.push("bundle contained an unknown product");
-            return !!i.p;
-          });
-        if (items.length) {
-          const total = items.reduce((n, i) => n + i.p.price, 0);
-          if (b.total != null && b.total !== total) warnings.push(`bundle total from tool ${b.total} != catalog ${total}; using catalog`);
+        type KitItem = { slot?: string; product?: { id?: string }; size?: string | null; options?: { id?: string }[] };
+        const b = (out.bundle ?? {}) as { title?: string; items?: KitItem[]; total?: number };
+        const sections = (b.items ?? [])
+          .map((i) => {
+            const pick = getProduct(String(i.product?.id ?? ""));
+            if (!pick) warnings.push("kit contained an unknown product");
+            const others = lookup(idsOf(i.options), warnings).filter((p) => p.id !== pick?.id);
+            return { slot: String(i.slot ?? ""), size: i.size ?? undefined, products: pick ? [pick, ...others].slice(0, 5) : [] };
+          })
+          .filter((s) => s.products.length);
+        if (sections.length) {
+          const total = sections.reduce((n, s) => n + s.products[0].price, 0);
+          if (b.total != null && b.total !== total) warnings.push(`kit total from tool ${b.total} != catalog ${total}; using catalog`);
           blocks.push({
-            type: "bundle",
+            type: "kit",
             title: b.title ?? "Your kit",
-            items: items.map((i) => ({ slot: i.slot, product: cardData(i.p), size: i.size })),
+            sections: sections.map((s) => ({ slot: s.slot, size: s.size, products: s.products.map(cardData) })),
             total,
-            mrpTotal: items.reduce((n, i) => n + i.p.mrp, 0),
+            mrpTotal: sections.reduce((n, s) => n + s.products[0].mrp, 0),
           });
-          lastProductIds = items.map((i) => i.p.id);
-          note(items.map((i) => i.p));
+          lastProductIds = sections.map((s) => s.products[0].id);
+          note(sections.flatMap((s) => s.products));
           shownPrices.add(total);
         }
       } else if (mode === "size_guide") {

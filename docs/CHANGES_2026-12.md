@@ -1,0 +1,130 @@
+# December 2026 changes (RE version)
+
+Four requests, plus what to do on Google Cloud. All of it was tested locally (results at the end). Nothing in this file has run on Google Cloud yet.
+
+1. **Real Royal Enfield products:** an importer for the client's product export. royalenfield.store blocks automated access, so we don't scrape it.
+2. **Keyword suggestions:** popular searches shown as people type.
+3. **Trip kits by category:** helmets first, then jackets, pants and so on, with up to 5 options each.
+4. **No more "something went wrong" after 30 minutes:** switch to our chat, 24-hour agent sessions, automatic recovery and on-device memory.
+
+---
+
+## 1. Real products from Royal Enfield's export
+
+**What to ask the client for:** a product export from their store (CSV, JSON, or an Excel file saved as CSV) with one row per product, or one row per size/variant as Shopify exports do. These columns are recognised:
+
+| We need | Column names we recognise (any one) |
+|---|---|
+| Name | name, title, product name |
+| Category | category, product type, type, collection |
+| Price (INR) | price, selling price, sale price, variant price |
+| MRP | mrp, compare at price, list price, original price |
+| Sizes | sizes, size, option1 value |
+| Stock | stock, inventory, quantity, variant inventory qty, or size_stock as `S:3\|M:0` |
+| Colours | colors, colour, option2 value |
+| Description | description, body (html), details |
+| Images | images, image src, image urls (several separated by `\|`) |
+| Optional | gender, material, features, compatible bikes, certification, tags, rating, review count, product url |
+
+The template, with one example row of placeholders: **`docs/RE_EXPORT_TEMPLATE.csv`**.
+
+**How to import it:**
+```bash
+python3 scripts/import_re_export.py path/to/export.csv            # preview: counts per category + warnings
+python3 scripts/import_re_export.py path/to/export.csv --write    # replace data/products.json with the real catalog
+python3 scripts/build_jsonl.py && python3 scripts/validate_data.py
+```
+Add `--keep-demo` to keep the 75 fictional demo products alongside the real ones. I don't recommend this for a client demo, because made-up products would sit next to real ones.
+
+**What the importer does and doesn't do:**
+- It maps every product into our 12 categories using its category and name; anything unrecognised is listed in the preview.
+- It merges Shopify variant rows into one product with sizes and stock per size, and keeps real prices, MRP and image links.
+- It detects certifications (ECE 22.06, ISI, DOT, CE levels), waterproof items, women's items and bike fitment. Fitment matches full model names; "Classic" alone isn't enough, because several models share it.
+- **It invents nothing.** Missing ratings stay empty and the store hides the stars ("No reviews yet"). Missing stock is set to 10 per size, and every such product is listed as a warning.
+- Image links stay on Royal Enfield's own servers; `web/next.config.ts` allows those hosts automatically.
+
+**After importing**, the automated test prompts mention demo products by name (Sahyadri, Zanskar…). I'll re-point them at real products once the export is in. Run `node scripts/check_popular_searches.mjs` to see that every popular search still finds products.
+
+## 2. Keyword suggestions (popular searches)
+
+- **`data/popular_searches.json`** holds the list, most searched first. It's a **starter list** (helmet, royal enfield helmet, full face helmet, riding jacket…); replace it with the real top searches from the site's analytics.
+- **Chat:** when the box is empty, a row of "Popular searches" chips. While typing, a suggestion list: popular searches first, then categories, "&lt;bike&gt; accessories" and product names. Typing "rid jac" offers "riding jacket". Use Up/Down then Enter, or click.
+- **Site search** (magnifier in the header): the same suggestions as a dropdown.
+- The shopper's words now also rank results: "full face helmet" puts full-face helmets first, "open face helmet" open-face ones.
+- `scripts/check_popular_searches.mjs` sends every popular search to the assistant and checks each gets products, or one sensible question for trip kits and gifts.
+
+## 3. Trip kits: 4-5 options per category, helmets first
+
+- Every kit (Ladakh/high-altitude, monsoon, city summer, first kit) now **starts with helmets**, then jackets, pants, gloves, boots, base layers, and extras like neck and face or dry bags.
+- Each category is its **own row of up to 5 cards**. The first card is marked **"Our pick"**; swipe for the others. **"Add our picks"** puts the first card of each row in the bag, in the shopper's size.
+- Rows fill with the best matches first (winter gloves for Ladakh), then the closest items from the same category. Off-season items are skipped: no summer mesh in a Ladakh kit, no winter gear in a city-summer kit. A product never appears in two rows.
+- With the current 75 demo products some rows have only 2-3 options; with the real 250+ catalog they fill to 5.
+- The same logic is in the Python tool (`functions/logic.py`), so the real agent returns identical kits. **Redeploy the functions** (section 5).
+
+## 4. No more "something went wrong" after 30 minutes, and memory
+
+**Why it happened:** Google's agent keeps a conversation (a "session") for **30 minutes after the last message** by default. After that, Google's Conversational Messenger widget fails on the next message instead of quietly starting over.
+
+**Billing isn't time-based.** Conversational Agents charges **per request (per message)**, not per minute, and a session staying open costs nothing extra. So the fix isn't a different plan; it's handling sessions properly:
+
+- **Switch the live site to our chat** (section 5). Our chat:
+  - asks Google for **24-hour sessions** (the maximum Google allows; set with `SESSION_TTL_HOURS`, default 24);
+  - **retries once** on a failed call, then answers from the built-in assistant rather than showing an error.
+- **Memory layer, on the shopper's device:**
+  - The conversation, remembered details (bike, size, shoe size, budget, fit) and recently shown products are saved in the shopper's browser for **30 days**.
+  - When they come back, earlier messages appear under an "Earlier conversation · date" divider.
+  - Every message also sends those remembered details to the agent (Google's `endUserMetadata` field), so it remembers even after a Google session has ended.
+  - The chat notice says "Your chat is saved on this device only (30 days); Clear chat deletes it."
+  - Nothing is stored on a server, so no new cloud service or cost.
+
+## 5. What to do on Google Cloud (in this order)
+
+1. **Pull the latest code** in Cloud Shell: `git pull`, then `source scripts/env.sh`.
+2. **Redeploy the tool functions** (kits changed): `bash functions/deploy_all.sh`, then `bash functions/smoke_test.sh` (expect 9 passed).
+3. **Update the agent's playbook:** paste the new instructions from `agent/playbook.md`. Two bullets changed: trip kits, and remembered details.
+4. **Deploy our chat and store:**
+   ```bash
+   ACCESS_CODE=pick-a-code bash scripts/deploy_shop.sh
+   ```
+   This prints the public URL. Use that URL for demos from now on.
+5. **Retire the Messenger page:** remove the `<df-messenger>` snippet from wherever you embedded it. Optionally switch off **Agent > Integrations > Conversational Messenger** so the old widget can't be used.
+6. **Test** on the live URL: `BASE=<url> ACCESS_CODE=pick-a-code node scripts/run_test_prompts.mjs`. Also leave the chat open for more than 30 minutes, send another message, and check it still answers and remembers your bike.
+7. **When the RE export arrives:** import it (section 1), then upload `data/catalog_jsonlines.json` to the bucket and **re-import it into the data store** (Import, then **Full** so old items are replaced). Then redeploy the functions (step 2) and the shop (step 4).
+
+## Files changed
+
+| File | Change |
+|---|---|
+| `CLAUDE.md` | Committed rules restored, plus a note with today's decisions. The Messenger-stack version that appeared in this folder is kept as `docs/CLAUDE_messenger_version.md`. |
+| `web/lib/recommend.ts`, `functions/logic.py` | Kits: helmets first, up to 5 options per category, fill rules, off-season filter, no repeats. |
+| `web/lib/assistant/protocol.ts` | New `kit` block. |
+| `web/components/assistant/blocks.tsx` | Kit block UI (numbered category rows, "Our pick", "Add our picks"). |
+| `web/lib/assistant/mock/respond.ts`, `web/lib/assistant/mock/nlu.ts` | Kits in the mock; ranking by the shopper's words; "monsoon riding gear" starts the monsoon kit; "luggage items" wording; ₹40,000 kit chip. |
+| `web/lib/assistant/dialogflow/translate.ts` | Builds the kit block from the agent's tool results (ids and prices checked against the catalog). |
+| `web/lib/assistant/dialogflow/client.ts` | 24-hour sessions, one retry, remembered details sent as end-user metadata. |
+| `web/lib/assistant/dialogflow/fake.ts` | Local stand-in agent reports session length and memory (for tests). |
+| `data/popular_searches.json` (new), `web/lib/suggest.ts` (new), `web/components/SuggestList.tsx` (new) | Popular searches and suggestions. |
+| `web/components/assistant/Assistant.tsx` | Suggestions in the chat box; "Earlier conversation" dividers. |
+| `web/components/layout/Header.tsx` | Suggestions in site search. |
+| `web/stores/assistant.ts` | Memory saved on the device (localStorage, 30 days, last 60 messages). |
+| `web/lib/assistant/prompts.ts` | New chat notice about memory. |
+| `web/components/shop/bits.tsx`, `web/lib/assistant/blocks.ts`, `web/app/product/[id]/page.tsx` | Ratings hidden when a product has no reviews. |
+| `web/next.config.ts` | Allows image hosts found in the catalog. |
+| `scripts/import_re_export.py` (new), `docs/RE_EXPORT_TEMPLATE.csv` (new), `scripts/samples/*` (new) | Importer, template and two sample exports used to test it. |
+| `scripts/validate_data.py` | Accepts real catalogs (60-2000 products, https image links); for a real export, missing test coverage is a warning, not an error. |
+| `scripts/run_test_prompts.mjs`, `scripts/test_dialogflow_path.mjs`, `scripts/check_tool_parity.mjs`, `functions/tests/test_functions.py` | Tests for kits, memory and 24h sessions; kit budget test moved to ₹40,000. |
+| `scripts/check_popular_searches.mjs` (new) | Checks every popular search gets an answer. |
+| `agent/playbook.md` | Kit and memory instructions. |
+
+## Tested (locally, mock mode unless stated)
+
+| Check | Result |
+|---|---|
+| Chat test prompts | 320/320 checks passed (`docs/test-runs/2026-12-07-mock.txt`) |
+| Popular searches | 24/24 answered |
+| Python vs TypeScript tools | 39/39 identical |
+| Python functions | 29/29 |
+| Agent path with the local stand-in agent (24h session, memory, kit from tool results, fallback) | 23/23 |
+| Importer on a Shopify-style and a simple sample export; full import into `data/` and back | correct; 0 errors |
+| Data checks, lint, type check, production build | pass |
+| Browser | kit rows, "Our pick", popular chips, typed suggestions in chat and site search (keyboard too), memory surviving a page reload |

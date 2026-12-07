@@ -308,40 +308,54 @@ class Slot:
     pick: Callable[[dict], bool]
     optional: bool = False
     apparel: Optional[str] = None  # tops | bottoms | gloves | boots
+    fill: Optional[Callable[[dict], bool]] = None  # looser match to fill the row up to KIT_OPTIONS
 
+
+def _riding_helmet(p: dict) -> bool:
+    return p["category"] == "Helmets" and bool(p.get("certification"))
+
+
+# Kits list categories in this order: helmets first, then outer layers, hands, feet, layers, luggage.
+# Fillers that are ONLY for the avoided season are left out (no summer mesh in a Ladakh kit).
+AVOID_SEASON = {"high-altitude": "summer", "monsoon": "summer", "city-summer": "winter"}
 
 BUNDLES: dict[str, tuple[str, list[Slot]]] = {
     "high-altitude": ("High-altitude layered kit", [
-        Slot("Base layer", lambda p: _has(p, "thermal") and p["category"] in ("Protection", "Tees"), apparel="tops"),
-        Slot("Jacket", lambda p: p["category"] == "Riding Jackets" and _has(p, "high-altitude"), apparel="tops"),
+        Slot("Helmets", lambda p: _riding_helmet(p) and (_has(p, "adventure") or _has(p, "full-face") or _has(p, "modular"))),
+        Slot("Jackets", lambda p: p["category"] == "Riding Jackets" and _has(p, "high-altitude"), apparel="tops"),
         Slot("Pants", lambda p: p["category"] == "Riding Pants" and p["waterproof"] and "adventure" in p["riderType"], apparel="bottoms"),
         Slot("Gloves", lambda p: p["category"] == "Gloves" and "winter" in p["season"], apparel="gloves"),
         Slot("Boots", lambda p: p["category"] == "Boots" and p["waterproof"], apparel="boots"),
-        Slot("Neck & face", lambda p: p["category"] == "Protection" and _has(p, "layering") and "winter" in p["season"] and not _has(p, "thermal"), optional=True),
-        Slot("Dry storage", lambda p: p["category"] == "Luggage" and p["waterproof"] and p["price"] < 5000, optional=True),
+        Slot("Base layers", lambda p: _has(p, "thermal") and p["category"] in ("Protection", "Tees"), apparel="tops",
+             fill=lambda p: p["category"] in ("Protection", "Tees") and (_has(p, "layering") or _has(p, "thermal"))),
+        Slot("Neck & face", lambda p: p["category"] == "Protection" and _has(p, "layering") and "winter" in p["season"] and not _has(p, "thermal"), optional=True,
+             fill=lambda p: (p["category"] == "Caps" and "winter" in p["season"]) or (p["category"] == "Protection" and _has(p, "layering") and not _has(p, "thermal"))),
+        Slot("Dry bags", lambda p: p["category"] == "Luggage" and p["waterproof"] and p["price"] < 5000, optional=True),
     ]),
     "monsoon": ("Monsoon riding kit", [
-        Slot("Jacket", lambda p: p["category"] == "Riding Jackets" and p["waterproof"], apparel="tops"),
+        Slot("Helmets", lambda p: _riding_helmet(p) and (_has(p, "anti-fog") or _has(p, "full-face"))),
+        Slot("Jackets", lambda p: p["category"] == "Riding Jackets" and p["waterproof"], apparel="tops"),
         Slot("Pants", lambda p: p["category"] == "Riding Pants" and p["waterproof"], apparel="bottoms"),
         Slot("Gloves", lambda p: p["category"] == "Gloves" and p["waterproof"] and "winter" not in p["season"], apparel="gloves"),
         Slot("Boots", lambda p: p["category"] == "Boots" and p["waterproof"], apparel="boots"),
-        Slot("Helmet", lambda p: p["category"] == "Helmets" and _has(p, "anti-fog"), optional=True),
         Slot("Luggage", lambda p: p["category"] == "Luggage" and p["waterproof"] and p["price"] < 5000, optional=True),
     ]),
     "city-summer": ("Hot-weather city kit", [
-        Slot("Jacket", lambda p: p["category"] == "Riding Jackets" and _has(p, "mesh"), apparel="tops"),
+        Slot("Helmets", lambda p: _riding_helmet(p) and "urban" in p["riderType"]),
+        Slot("Jackets", lambda p: p["category"] == "Riding Jackets" and _has(p, "mesh"), apparel="tops"),
         Slot("Riding jeans", lambda p: p["category"] == "Riding Pants" and _has(p, "denim"), apparel="bottoms"),
         Slot("Gloves", lambda p: p["category"] == "Gloves" and ("summer" in p["season"] or "all-season" in p["season"]) and "winter" not in p["season"], apparel="gloves"),
         Slot("Shoes", lambda p: p["category"] == "Boots" and "urban" in p["riderType"], apparel="boots"),
-        Slot("Helmet", lambda p: p["category"] == "Helmets" and "urban" in p["riderType"], optional=True),
     ]),
     "starter": ("First riding kit", [
-        Slot("Helmet", lambda p: p["category"] == "Helmets" and bool(p.get("certification"))),
-        Slot("Jacket", lambda p: p["category"] == "Riding Jackets", apparel="tops"),
+        Slot("Helmets", _riding_helmet),
+        Slot("Jackets", lambda p: p["category"] == "Riding Jackets", apparel="tops"),
         Slot("Gloves", lambda p: p["category"] == "Gloves", apparel="gloves"),
         Slot("Boots", lambda p: p["category"] == "Boots", apparel="boots"),
     ]),
 }
+
+KIT_OPTIONS = 5  # options shown per kit category (recommended pick first)
 
 
 def build_bundle(cat: Catalog, goal: str, gender: Optional[str] = None, size: Optional[str] = None,
@@ -393,10 +407,23 @@ def build_bundle(cat: Catalog, goal: str, gender: Optional[str] = None, size: Op
                 chosen = [x for x in chosen if x is not c]
 
     items = []
+    shown: set[str] = set()  # fillers never repeat a product shown in an earlier row
     for c in chosen:
         p = c["list"][c["idx"]]
         sz = size_for(c["s"])
-        items.append({"slot": c["s"].slot, "product": compact(p), "size": sz if sz and sz in p["sizes"] else None})
+        strict = [p] + [x for x in c["list"] if x["id"] != p["id"]]
+        strict_ids = {x["id"] for x in strict}
+        fill_rule = c["s"].fill or (lambda x, cat=c["list"][0]["category"]: x["category"] == cat)
+        fill = [x for x in cat.products
+                if x["id"] not in strict_ids and x["id"] not in shown and fill_rule(x) and x["stock"] > 0 and gender_ok(x, gender)
+                and (not bike or fits_bike(x, bike))
+                and (not sz or sz not in x["sizes"] or x["sizeStock"].get(sz, 0) > 0)
+                and not (AVOID_SEASON.get(goal) and x["season"] == [AVOID_SEASON[goal]])]
+        fill = sorted(fill, key=lambda x: -popularity(x))
+        options = (strict + fill)[:KIT_OPTIONS]
+        shown.update(x["id"] for x in options)
+        items.append({"slot": c["s"].slot, "product": compact(p), "size": sz if sz and sz in p["sizes"] else None,
+                      "options": [compact(x) for x in options]})
     t = sum(i["product"]["price"] for i in items)
     return {
         "goal": goal, "title": title, "items": items, "total": t,

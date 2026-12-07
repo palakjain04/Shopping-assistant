@@ -2,6 +2,7 @@
 // DIALOGFLOW_FAKE=1 (a local stand-in for the Conversational Agents API):
 //   PROVIDER=dialogflow DIALOGFLOW_FAKE=1 ACCESS_CODE=demo123 node web/server.js   (or next dev)
 //   BASE=http://localhost:3100 ACCESS_CODE=demo123 node scripts/test_dialogflow_path.mjs
+//   (against `npm run dev`, add SKIP_PROD_ONLY=1)
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -57,9 +58,9 @@ r = await ask("compare the first two");
 check("comparison block of 2", block(r, "comparison")?.products.length === 2);
 
 r = await ask("plan gear for Ladakh");
-const b = block(r, "bundle");
-check("bundle from tool trace", b && b.items.length >= 5);
-check("bundle total from catalog", b && b.total === b.items.reduce((n, i) => n + catalog.get(i.product.id).price, 0));
+const b = block(r, "kit");
+check("kit from tool trace, helmets first", b && b.sections.length >= 5 && b.sections[0].slot === "Helmets");
+check("kit total from catalog", b && b.total === b.sections.reduce((n, s) => n + catalog.get(s.products[0].id).price, 0));
 
 r = await ask("show me helmets");
 r = await ask("add size L to my cart");
@@ -81,10 +82,18 @@ check("default chips when agent gives none", chipsOf(r).length >= 2);
 r = await ask("deliver to 452001?");
 check("delivery block", block(r, "delivery_result")?.city === "Indore");
 
+session.prefs = { bike: "himalayan-450", size: "L", budget: 9000 };
+r = await ask("what do you remember about me?");
+check("24h agent session requested", /ttl=86400/.test(r.text), r.text);
+check("remembered details passed to the agent", /Himalayan 450/.test(r.text) && /"jacket_size":"L"/.test(r.text) && /9000/.test(r.text), r.text);
+
 r = await ask("please fail now");
 check("agent outage falls back to mock, no raw error", r.done?.source === "mock-fallback" && !r.error);
 
-for (const [path, want] of [["/", 200], ["/product/RE-JKT-001", 200], ["/shop?cat=helmets", 200], ["/brand/re-logo.avif", 200], ["/api/dev/tools", 404]]) {
+// The dev-only tools route must be hidden in production builds (skip with SKIP_PROD_ONLY=1 when testing `npm run dev`).
+const pages = [["/", 200], ["/product/RE-JKT-001", 200], ["/shop?cat=helmets", 200], ["/brand/re-logo.avif", 200]];
+if (process.env.SKIP_PROD_ONLY !== "1") pages.push(["/api/dev/tools", 404]);
+for (const [path, want] of pages) {
   const res = await fetch(BASE + path, { method: path.startsWith("/api") ? "POST" : "GET", body: path.startsWith("/api") ? "{}" : undefined });
   check(`GET ${path} -> ${want}`, res.status === want, `(got ${res.status})`);
 }

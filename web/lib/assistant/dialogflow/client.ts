@@ -7,7 +7,7 @@
  * with a second detectIntent, and so on (max 3 rounds).
  */
 import "server-only";
-import { getProduct } from "../../catalog";
+import { getBike, getProduct } from "../../catalog";
 import type { ChatEvent, ChatRequest, ClientAction } from "../protocol";
 import { jsonToStruct, structToJson, unwrapToolOutput, type PStruct } from "./struct";
 import { translateTurn, type ToolTrace } from "./translate";
@@ -72,6 +72,45 @@ function contextPrefix(req: ChatRequest): string {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+/** Agent session lifetime. Google's default is 30 minutes after the last message; the maximum is 24 hours. */
+const SESSION_TTL_SECONDS = Math.min(24, Math.max(1, Number(process.env.SESSION_TTL_HOURS || 24))) * 3600;
+
+/** What the shopper told us before (kept on their device), passed to the agent as end-user metadata. */
+function memoryFor(req: ChatRequest): Record<string, unknown> | null {
+  const p = req.preferences;
+  const remembered = Object.fromEntries(
+    Object.entries({
+      bike: p.bike ? getBike(p.bike)?.name ?? p.bike : undefined,
+      jacket_size: p.size,
+      shoe_size: p.shoeSize,
+      budget_inr: p.budget,
+      fit: p.gender,
+    }).filter(([, v]) => v != null && v !== ""),
+  );
+  const recent = req.context.lastProductIds.slice(0, 5).map((id) => getProduct(id)?.name).filter(Boolean);
+  const earlier = req.messages.filter((m) => m.role === "user").slice(0, -1).slice(-3).map((m) => m.text.slice(0, 120));
+  if (!Object.keys(remembered).length && !recent.length && !earlier.length) return null;
+  return {
+    note: "Remembered from this shopper's earlier chat on this device. Use it; do not ask again for things listed here.",
+    ...(Object.keys(remembered).length ? { remembered } : {}),
+    ...(recent.length ? { recently_shown_products: recent } : {}),
+    ...(earlier.length ? { earlier_questions: earlier } : {}),
+  };
+}
+
+/** One detectIntent call with a quick retry for transient errors. */
+async function detect(client: SessionsLike, request: Record<string, unknown>): Promise<DetectResponse> {
+  try {
+    const [resp] = await client.detectIntent(request);
+    return resp;
+  } catch (err) {
+    console.warn(`[assistant] detectIntent failed, retrying once: ${(err as Error).message}`);
+    await sleep(400);
+    const [resp] = await client.detectIntent(request);
+    return resp;
+  }
+}
+
 export async function* runDialogflow(req: ChatRequest): AsyncGenerator<ChatEvent> {
   const started = Date.now();
   const project = process.env.PROJECT_ID ?? "fake-project";
@@ -88,10 +127,13 @@ export async function* runDialogflow(req: ChatRequest): AsyncGenerator<ChatEvent
   const actions: ClientAction[] = [];
 
   for (let round = 0; round < 4; round++) {
-    const [resp] = await client.detectIntent({
+    const memory = memoryFor(req);
+    const resp = await detect(client, {
       session,
       queryInput,
       queryParams: {
+        sessionTtl: { seconds: SESSION_TTL_SECONDS },
+        ...(memory ? { endUserMetadata: jsonToStruct(memory) } : {}),
         parameters: jsonToStruct({
           page_product_id: req.pageContext.productId ?? null,
           page_category: req.pageContext.category ?? null,

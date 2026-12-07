@@ -110,13 +110,17 @@ async function ProductContent({ params }: { params: Promise<{ id: string }> }) {
           )}
         </Accordion>
         <Accordion title={`Reviews (${p.reviewCount})`}>
-          <div className="flex items-center gap-6">
-            <p className="font-condensed text-[48px] leading-none font-semibold">{p.rating.toFixed(1)}</p>
-            <div>
-              <Stars rating={p.rating} />
-              <p className="mt-1 text-[14px] text-mute">Based on {p.reviewCount} sample ratings. Review text isn&apos;t included in this demo.</p>
+          {p.reviewCount ? (
+            <div className="flex items-center gap-6">
+              <p className="font-condensed text-[48px] leading-none font-semibold">{p.rating.toFixed(1)}</p>
+              <div>
+                <Stars rating={p.rating} />
+                <p className="mt-1 text-[14px] text-mute">Based on {p.reviewCount} ratings. Review text isn&apos;t included in this demo.</p>
+              </div>
             </div>
-          </div>
+          ) : (
+            <p className="text-mute">No reviews yet.</p>
+          )}
         </Accordion>
       </div>
 

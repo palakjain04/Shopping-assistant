@@ -242,6 +242,11 @@ If `gcloud run deploy --source` is denied: you are missing `roles/serviceusage.s
 
 ---
 
+### Switching from Google's Conversational Messenger
+If you first put the agent on a page with the `<df-messenger>` widget, replace it with this store and chat. Messenger fails after Google's 30-minute session timeout, and it can't show kit rows, typing suggestions or memory. Steps: **docs/CHANGES_2026-12.md section 5**.
+
+---
+
 ## 11. Before the demo
 
 ```bash

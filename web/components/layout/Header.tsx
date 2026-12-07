@@ -11,6 +11,7 @@ import { useCart } from "@/stores/cart";
 import { useWishlist } from "@/stores/wishlist";
 import { useAssistant } from "@/stores/assistant";
 import { Logo } from "@/components/shop/bits";
+import { SuggestList, useSuggestions } from "@/components/SuggestList";
 
 type MenuKey = string | null;
 
@@ -224,26 +225,45 @@ function Tile({ href, img, label, className }: { href: string; img: string; labe
 function SearchBar({ onDone }: { onDone: () => void }) {
   const router = useRouter();
   const [q, setQ] = useState("");
+  const go = (term: string) => {
+    if (!term.trim()) return;
+    router.push(`/search?q=${encodeURIComponent(term.trim())}`);
+    onDone();
+  };
+  const sugg = useSuggestions(q, go);
   return (
     <form
       role="search"
-      className="mx-auto flex max-w-[1760px] gap-2 px-4 pb-4 md:px-12"
+      className="relative mx-auto flex max-w-[1760px] gap-2 px-4 pb-4 md:px-12"
       onSubmit={(e) => {
         e.preventDefault();
-        if (!q.trim()) return;
-        router.push(`/search?q=${encodeURIComponent(q.trim())}`);
-        onDone();
+        go(q);
       }}
     >
       <label htmlFor="site-search" className="sr-only">Search products</label>
-      <input
-        id="site-search"
-        autoFocus
-        value={q}
-        onChange={(e) => setQ(e.target.value)}
-        placeholder="Search helmets, monsoon jackets, gloves..."
-        className="font-condensed h-12 flex-1 bg-white px-4 text-[18px] text-ink outline-none placeholder:text-mute"
-      />
+      <div className="relative flex-1">
+        <input
+          id="site-search"
+          autoFocus
+          value={q}
+          onChange={(e) => {
+            setQ(e.target.value);
+            sugg.open();
+          }}
+          onFocus={sugg.open}
+          onBlur={sugg.close}
+          onKeyDown={sugg.onKeyDown}
+          role="combobox"
+          aria-expanded={sugg.visible}
+          aria-controls="site-suggestions"
+          aria-autocomplete="list"
+          aria-activedescendant={sugg.active >= 0 ? `site-suggestions-${sugg.active}` : undefined}
+          autoComplete="off"
+          placeholder="Search helmets, monsoon jackets, gloves..."
+          className="font-condensed h-12 w-full bg-white px-4 text-[18px] text-ink outline-none placeholder:text-mute"
+        />
+        <SuggestList id="site-suggestions" s={sugg} className="absolute inset-x-0 top-full z-50 mt-1" />
+      </div>
       <button type="submit" className="font-condensed h-12 bg-re-red px-6 text-[18px] font-semibold">Search</button>
     </form>
   );

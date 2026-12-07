@@ -1,0 +1,29 @@
+{
+  "_comment": "Popular searches shown to shoppers (chat box and site search). STARTER LIST: replace with the real top searches from the site's analytics, most searched first. Plain phrases, one per line, 2-40 characters.",
+  "searches": [
+    "helmet",
+    "royal enfield helmet",
+    "full face helmet",
+    "riding jacket",
+    "riding gloves",
+    "riding boots",
+    "waterproof jacket",
+    "open face helmet",
+    "himalayan accessories",
+    "classic 350 accessories",
+    "hunter 350 accessories",
+    "t-shirt",
+    "hoodie",
+    "cap",
+    "saddle bags",
+    "tank bag",
+    "engine guard",
+    "touring seat",
+    "riding jeans",
+    "women's riding jacket",
+    "winter gloves",
+    "ladakh riding gear",
+    "monsoon riding gear",
+    "gift for a rider"
+  ]
+}

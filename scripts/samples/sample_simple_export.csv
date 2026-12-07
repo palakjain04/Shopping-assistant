@@ -1,0 +1,3 @@
+id,name,category,gender,price,mrp,sizes,size_stock,colors,description,features,images,compatible_bikes,certification,tags
+S-1,Sample Winter Gloves,Gloves,unisex,2890,3290,S|M|L|XL,S:3|M:8|L:6|XL:0,Black,Thermal waterproof gloves for cold rides.,Thermal lining|Waterproof insert,https://example.com/img/gloves.jpg,,,"winter, thermal"
+S-2,Sample Saddle Bags,Luggage,unisex,6490,6490,One Size,,Olive,Canvas saddle bags.,Pair of bags|Rain covers,https://example.com/img/bags.jpg,Classic 350|Bullet 350,,

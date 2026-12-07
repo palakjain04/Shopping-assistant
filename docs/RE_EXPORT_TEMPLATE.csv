@@ -1,0 +1,2 @@
+id,name,category,subcategory,gender,price,mrp,sizes,size_stock,colors,material,description,features,images,compatible_bikes,certification,tags,url
+ABC-123,<product name>,<e.g. Riding Jackets / Helmets / T-Shirts>,<optional>,<men / women / unisex>,<selling price in INR>,<MRP in INR>,S|M|L|XL,S:4|M:10|L:0|XL:2,Black|Olive,<material>,<1-3 sentence description>,<feature 1>|<feature 2>|<feature 3>,https://<image 1>|https://<image 2>,<bike names for accessories e.g. Himalayan 450|Scram 440>,<e.g. CE Level 2 armour / ISI / DOT>,<comma or | separated keywords>,https://<product page>

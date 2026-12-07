@@ -38,6 +38,12 @@ export class FakeSessions implements SessionsLike {
       return reply(out.ok ? `Done, it's in your bag at ${"₹" + Number(out.price ?? 0).toLocaleString("en-IN")}.\nCHIPS: View bag | Keep shopping` : `I couldn't add that (${String(out.reason)}).\nCHIPS: Pick another size | View bag`);
     }
     const text = (qi.text?.text ?? "").toLowerCase();
+    const qp = (req.queryParams ?? {}) as { sessionTtl?: { seconds?: number }; endUserMetadata?: PStruct };
+    if (text.includes("what do you remember")) {
+      const mem = qp.endUserMetadata ? structToJson(qp.endUserMetadata) : {};
+      return reply(`ttl=${qp.sessionTtl?.seconds ?? 0}; remembered=${JSON.stringify((mem as { remembered?: unknown }).remembered ?? {})}
+CHIPS: Show helmets | Gift ideas`);
+    }
     const remember = (ids: string[]) => memory.set(session, ids);
 
     if (text.includes("fail")) throw new Error("simulated agent outage");

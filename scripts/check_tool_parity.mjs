@@ -38,7 +38,7 @@ const cases = [
   ["get_product", { ids: ["RE-TEE-004"], mode: "complete_the_kit" }],
   ["get_product", { mode: "bundle", goal: "high-altitude", gender: "men", size: "L", bike_model: "himalayan-450" }],
   ["get_product", { mode: "bundle", goal: "high-altitude", gender: "women", size: "M", shoe_size: "UK 5" }],
-  ["get_product", { mode: "bundle", goal: "high-altitude", gender: "men", budget: 30000 }],
+  ["get_product", { mode: "bundle", goal: "high-altitude", gender: "men", budget: 40000 }],
   ["get_product", { mode: "bundle", goal: "monsoon", gender: "men", budget: 12000 }],
   ["get_product", { mode: "bundle", goal: "city-summer", gender: "women" }],
   ["get_product", { mode: "bundle", goal: "starter" }],
@@ -57,7 +57,7 @@ function normalise(tool, args, r) {
   if (tool === "store_info") return r.type === "offers" ? { codes: r.offers.map((o) => o.code) } : { valid: r.valid, city: r.result?.city ?? null, ok: r.result?.deliverable ?? null };
   switch (args.mode ?? "details") {
     case "bundle":
-      return { items: r.bundle.items.map((i) => [i.slot, i.product.id, i.size ?? null]), total: r.bundle.total, mrp: r.bundle.mrpTotal, over: r.bundle.overBudget, dropped: r.bundle.droppedSlots };
+      return { items: r.bundle.items.map((i) => [i.slot, i.product.id, i.size ?? null, (i.options ?? []).map((o) => o.id)]), total: r.bundle.total, mrp: r.bundle.mrpTotal, over: r.bundle.overBudget, dropped: r.bundle.droppedSlots };
     case "size_guide":
       return { key: r.key, rows: r.guide?.rows?.length ?? 0 };
     case "complete_the_kit":

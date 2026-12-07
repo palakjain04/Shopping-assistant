@@ -1,0 +1,9 @@
+Handle,Title,Body (HTML),Type,Tags,Option1 Name,Option1 Value,Option2 Name,Option2 Value,Variant Price,Variant Compare At Price,Variant Inventory Qty,Image Src
+sample-touring-jacket,Sample Touring Jacket,"<p>A waterproof touring jacket with CE Level 2 armour.</p><ul><li>Waterproof membrane</li><li>CE Level 2 shoulder and elbow armour</li></ul>",Riding Jackets,"touring, new",Size,M,Color,Black,9990,11990,4,https://example.com/img/jacket-1.jpg
+sample-touring-jacket,,,,,Size,L,Color,Black,9990,11990,0,https://example.com/img/jacket-2.jpg
+sample-touring-jacket,,,,,Size,XL,Color,Black,9990,11990,2,
+sample-open-face-helmet,Sample Open Face Helmet,<p>ISI certified open face helmet.</p>,Helmets,,Size,M,Color,Gloss White,3290,3290,7,https://example.com/img/helmet.jpg
+sample-open-face-helmet,,,,,Size,L,Color,Gloss White,3290,3290,5,
+sample-himalayan-guard,Sample Himalayan 450 Engine Guard,<p>Steel engine guard for the Himalayan 450.</p>,Motorcycle Accessories,,Title,Default Title,,,4500,,12,https://example.com/img/guard.jpg
+sample-tee,Sample Graphic T-shirt for Women,<p>Cotton tee.</p>,T-Shirts,,Size,S,Color,White,1290,1490,9,//example.com/img/tee.jpg
+sample-tee,,,,,Size,M,Color,White,1290,1490,3,

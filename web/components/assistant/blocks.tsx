@@ -21,6 +21,8 @@ export function BlockView({ block, last }: { block: Block; last: boolean }) {
       return <ChatCarousel title={block.title} products={block.products} />;
     case "comparison":
       return <Comparison block={block} />;
+    case "kit":
+      return <Kit block={block} />;
     case "bundle":
       return <Bundle block={block} />;
     case "size_guide":
@@ -59,7 +61,7 @@ export function Chips({ chips, intro }: { chips: string[]; intro?: string }) {
   );
 }
 
-function MiniCard({ p }: { p: ProductCardData }) {
+function MiniCard({ p, badge }: { p: ProductCardData; badge?: string }) {
   const [quick, setQuick] = useState(false);
   const setOpen = useAssistant((s) => s.setOpen);
   const full = getProduct(p.id);
@@ -69,7 +71,8 @@ function MiniCard({ p }: { p: ProductCardData }) {
       <Link href={`/product/${p.id}`} onClick={closeOnMobile} className="group block">
         <div className="relative aspect-[4/5] overflow-hidden bg-mist">
           <Image src={p.image} alt="" fill unoptimized sizes="180px" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
-          {p.lowStock && <span className="font-condensed absolute top-2 left-2 bg-white px-1.5 text-[13px] text-sale-red">Few left</span>}
+          {badge && <span className="font-condensed absolute top-2 left-2 bg-ink px-2 py-0.5 text-[13px] font-semibold text-white">{badge}</span>}
+          {p.lowStock && <span className={`font-condensed absolute left-2 bg-white px-1.5 text-[13px] text-sale-red ${badge ? "top-8" : "top-2"}`}>Few left</span>}
         </div>
         <p className="mt-2.5 line-clamp-2 text-[14px] leading-snug font-medium group-hover:underline">{p.name}</p>
       </Link>
@@ -138,29 +141,72 @@ function Comparison({ block }: { block: Extract<Block, { type: "comparison" }> }
   );
 }
 
-function Bundle({ block }: { block: Extract<Block, { type: "bundle" }> }) {
-  const add = useCart((s) => s.add);
-  const [result, setResult] = useState<string | null>(null);
-  const addAll = () => {
-    const done: string[] = [];
-    const skipped: string[] = [];
-    for (const it of block.items) {
-      const p = getProduct(it.product.id);
-      if (!p) continue;
-      const prefs = useAssistant.getState().prefs;
-      const inStock = (s?: string) => (s && (p.sizeStock[s] ?? 0) > 0 ? s : undefined);
-      const size = inStock(it.size) ?? (p.sizes.length === 1 ? p.sizes[0] : undefined) ?? inStock(prefs.size) ?? inStock(prefs.shoeSize);
-      if (!size) {
-        skipped.push(p.name);
-        continue;
-      }
-      const r = add(p.id, size, p.colors[0], 1);
-      (r.ok ? done : skipped).push(p.name);
+/** Adds several items to the bag (size from the kit, one-size, or the shopper's remembered size) and reports what really happened. */
+function addManyToBag(items: { id: string; size?: string }[]): string {
+  const add = useCart.getState().add;
+  const prefs = useAssistant.getState().prefs;
+  const done: string[] = [];
+  const skipped: string[] = [];
+  for (const it of items) {
+    const p = getProduct(it.id);
+    if (!p) continue;
+    const inStock = (s?: string) => (s && (p.sizeStock[s] ?? 0) > 0 ? s : undefined);
+    const size = inStock(it.size) ?? (p.sizes.length === 1 ? p.sizes[0] : undefined) ?? inStock(prefs.size) ?? inStock(prefs.shoeSize);
+    if (!size) {
+      skipped.push(p.name);
+      continue;
     }
-    setResult(
-      `${done.length ? `Added ${done.length} item${done.length > 1 ? "s" : ""} to your bag.` : "Nothing added."}${skipped.length ? ` Pick a size for: ${skipped.join(", ")}.` : ""}`,
-    );
-  };
+    const r = add(p.id, size, p.colors[0], 1);
+    (r.ok ? done : skipped).push(p.name);
+  }
+  return `${done.length ? `Added ${done.length} item${done.length > 1 ? "s" : ""} to your bag.` : "Nothing added."}${skipped.length ? ` Pick a size for: ${skipped.join(", ")}.` : ""}`;
+}
+
+function Kit({ block }: { block: Extract<Block, { type: "kit" }> }) {
+  const [result, setResult] = useState<string | null>(null);
+  return (
+    <div className="border border-line">
+      <p className="border-b border-line px-4 py-3 text-[17px] font-bold">{block.title}</p>
+      <ol className="divide-y divide-line">
+        {block.sections.map((s, i) => (
+          <li key={s.slot} className="px-4 py-4">
+            <p className="mb-3 flex items-baseline justify-between gap-3">
+              <span className="text-[16px] font-bold">
+                <span className="mr-2 text-re-red">{i + 1}</span>
+                {s.slot}
+              </span>
+              <span className="text-[12px] text-mute">
+                {s.products.length} option{s.products.length > 1 ? "s" : ""}
+                {s.size ? ` · size ${s.size}` : ""}
+              </span>
+            </p>
+            <Rail label={`${s.slot} options`} slideClass="basis-[46%] sm:basis-[31%]" controls="bottom">
+              {s.products.map((p, j) => <MiniCard key={p.id} p={p} badge={j === 0 ? "Our pick" : undefined} />)}
+            </Rail>
+          </li>
+        ))}
+      </ol>
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-mist px-4 py-3">
+        <p className="text-[15px]">
+          Our picks total <span className="font-bold">{formatINRShort(block.total)}</span>
+          {block.mrpTotal > block.total && <span className="ml-2 text-mute line-through">{formatINRShort(block.mrpTotal)}</span>}
+        </p>
+        <button
+          type="button"
+          onClick={() => setResult(addManyToBag(block.sections.map((s) => ({ id: s.products[0].id, size: s.size }))))}
+          className="font-condensed inline-flex h-10 items-center gap-2 rounded-full bg-ink px-5 text-[16px] font-semibold text-white"
+        >
+          <ShoppingBag className="size-4" /> Add our picks
+        </button>
+      </div>
+      {result && <p role="status" className="px-4 py-2 text-[13px]">{result}</p>}
+    </div>
+  );
+}
+
+function Bundle({ block }: { block: Extract<Block, { type: "bundle" }> }) {
+  const [result, setResult] = useState<string | null>(null);
+  const addAll = () => setResult(addManyToBag(block.items.map((it) => ({ id: it.product.id, size: it.size }))));
   return (
     <div className="border border-line">
       <p className="border-b border-line px-4 py-3 text-[17px] font-bold">{block.title}</p>

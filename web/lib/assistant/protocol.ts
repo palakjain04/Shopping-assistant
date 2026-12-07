@@ -74,6 +74,15 @@ export type Block =
       total: number;
       mrpTotal: number;
     }
+  | {
+      /** Trip kit: one section per category, up to 5 options each; products[0] is the recommended pick */
+      type: "kit";
+      title: string;
+      sections: { slot: string; products: ProductCardData[]; size?: string }[];
+      /** total of the recommended picks */
+      total: number;
+      mrpTotal: number;
+    }
   | { type: "size_guide"; key: string; guide: SizeGuide; productName?: string }
   | { type: "chips"; chips: string[] }
   | { type: "offer_card"; offers: Offer[] }

@@ -64,6 +64,7 @@ export function Price({ price, mrp, size = "md", short = false }: { price: numbe
 }
 
 export function Stars({ rating, count, className }: { rating: number; count?: number; className?: string }) {
+  if (!rating) return null; // no reviews in the data: show nothing rather than a made-up rating
   return (
     <div className={cn("flex items-center gap-1 text-[13px]", className)}>
       <span className="sr-only">Rated {rating} out of 5</span>

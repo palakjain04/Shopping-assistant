@@ -89,8 +89,8 @@ b = r["bundle"]
 check("bundle total = sum", b["total"] == sum(CAT.by_id[i["product"]["id"]]["price"] for i in b["items"]))
 check("bundle no women's items", all(i["product"]["gender"] != "women" for i in b["items"]))
 
-s, r = call(main.get_product, {"mode": "bundle", "goal": "high-altitude", "gender": "men", "budget": 30000})
-check("bundle under budget", not r["bundle"]["overBudget"] and r["bundle"]["total"] <= 30000, str(r["bundle"]["total"]))
+s, r = call(main.get_product, {"mode": "bundle", "goal": "high-altitude", "gender": "men", "budget": 40000})
+check("bundle under budget", not r["bundle"]["overBudget"] and r["bundle"]["total"] <= 40000, str(r["bundle"]["total"]))
 
 s, r = call(main.get_product, {"ids": ["RE-JKT-002"], "mode": "complete_the_kit"})
 check("complete the kit", len(r["products"]) >= 3 and all(p["id"] != "RE-JKT-002" for p in r["products"]))

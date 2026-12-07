@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowRight, Mic, Minus, Plus, Sparkles, X } from "lucide-react";
 import { profiles } from "@/lib/catalog";
 import { ASSISTANT_NAME, DISCLAIMER, GREETING_BUBBLE, NOTICE, STARTER_CHIPS, WELCOME_TEXT } from "@/lib/assistant/prompts";
@@ -11,6 +11,7 @@ import { useAssistant, type UiMessage } from "@/stores/assistant";
 import { useHydrated } from "@/components/useHydrated";
 import { BlockView, Chips } from "./blocks";
 import { askAssistant } from "./useChat";
+import { SuggestList, useSuggestions } from "@/components/SuggestList";
 
 export function Assistant() {
   const open = useAssistant((s) => s.open);
@@ -83,6 +84,7 @@ function Panel({ onClose }: { onClose: () => void }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [atBottom, setAtBottom] = useState(true);
   const streaming = messages.some((m) => m.status === "streaming");
+  const [openedAt] = useState(() => Date.now()); // when the panel opened; used to label earlier visits
   const needsCode = !accessCode && messages.at(-1)?.blocks.some((b) => b.type === "error" && /access code/i.test(b.message));
 
   const scrollToEnd = useCallback((smooth = true) => {
@@ -161,7 +163,12 @@ function Panel({ onClose }: { onClose: () => void }) {
         <div ref={scrollRef} onScroll={onScroll} className="relative flex-1 overflow-y-auto px-5 pt-5 pb-6 md:px-10" aria-live="polite" aria-busy={streaming}>
           <Welcome compact={messages.length > 0} />
           <ol className="mt-6 flex flex-col gap-6">
-            {messages.map((m, i) => <Message key={m.id} m={m} last={i === messages.length - 1} />)}
+            {messages.map((m, i) => (
+              <Fragment key={m.id}>
+                {startsNewVisit(messages, i, openedAt) && <VisitDivider ts={m.ts!} now={openedAt} />}
+                <Message m={m} last={i === messages.length - 1} />
+              </Fragment>
+            ))}
           </ol>
         </div>
 
@@ -191,6 +198,27 @@ function Panel({ onClose }: { onClose: () => void }) {
         </div>
       </motion.aside>
     </>
+  );
+}
+
+/** A gap of 2+ hours (or a first message from an earlier visit) starts a new visit in the history. */
+const VISIT_GAP_MS = 2 * 3600_000;
+function startsNewVisit(messages: UiMessage[], i: number, now: number): boolean {
+  const ts = messages[i].ts;
+  if (!ts) return false;
+  const prev = i > 0 ? messages[i - 1].ts : undefined;
+  return prev ? ts - prev > VISIT_GAP_MS : now - ts > VISIT_GAP_MS;
+}
+
+function VisitDivider({ ts, now }: { ts: number; now: number }) {
+  const when = new Date(ts).toLocaleString("en-IN", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+  const earlier = now - ts > VISIT_GAP_MS;
+  return (
+    <li aria-hidden className="flex items-center gap-3 text-[12px] text-mute">
+      <span className="h-px flex-1 bg-line" />
+      {earlier ? `Earlier conversation · ${when}` : `Today · ${when}`}
+      <span className="h-px flex-1 bg-line" />
+    </li>
   );
 }
 
@@ -270,6 +298,7 @@ function Composer({ inputRef, disabled }: { inputRef: React.RefObject<HTMLInputE
     setText("");
     setShowIdeas(false);
   };
+  const sugg = useSuggestions(text, (s) => send(s));
 
   const toggleVoice = () => {
     if (!voice) return;
@@ -291,6 +320,9 @@ function Composer({ inputRef, disabled }: { inputRef: React.RefObject<HTMLInputE
 
   return (
     <div>
+      {!showIdeas && (
+        <SuggestList id="assistant-suggestions" s={sugg} popularAs="chips" className="mb-2 rounded-2xl" />
+      )}
       {showIdeas && (
         <div className="mb-3 flex flex-wrap gap-2">
           {STARTER_CHIPS.map((c) => (
@@ -313,7 +345,18 @@ function Composer({ inputRef, disabled }: { inputRef: React.RefObject<HTMLInputE
           id="assistant-input"
           ref={inputRef}
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => {
+            setText(e.target.value);
+            sugg.open();
+          }}
+          onFocus={sugg.open}
+          onBlur={sugg.close}
+          onKeyDown={sugg.onKeyDown}
+          role="combobox"
+          aria-expanded={sugg.visible}
+          aria-controls="assistant-suggestions"
+          aria-autocomplete="list"
+          aria-activedescendant={sugg.active >= 0 ? `assistant-suggestions-${sugg.active}` : undefined}
           placeholder={listening ? "Listening..." : "I'm looking for..."}
           autoComplete="off"
           maxLength={500}

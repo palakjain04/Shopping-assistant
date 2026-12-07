@@ -47,7 +47,7 @@ export function comparison(list: Product[]): Block {
       row("Season", (p) => p.season.join(", ")),
       row("Best for", (p) => p.riderType.join(", ")),
       row("Sizes in stock", (p) => p.sizes.filter((s) => (p.sizeStock[s] ?? 0) > 0).join(", ") || "Sold out"),
-      row("Rating", (p) => `${p.rating} (${p.reviewCount})`),
+      row("Rating", (p) => (p.reviewCount ? `${p.rating} (${p.reviewCount})` : "No reviews yet")),
     ],
   };
 }
