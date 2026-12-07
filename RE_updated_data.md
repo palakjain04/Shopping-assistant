@@ -45,6 +45,17 @@ The full detail is in `docs/CHANGES_2026-12.md`.
 - `scripts/import_re_export.py` turns the client's product export (CSV or JSON, Shopify-style too) into the catalog. Not used yet: we are waiting for the export.
 - Products without reviews show "No reviews yet" instead of made-up stars.
 
+### What changed in the data, and how it reaches the live site
+
+| Data file | What changed | Reaches the live site through |
+|---|---|---|
+| `data/products.json` | Same 75 products; only the `images` field changed (photos instead of placeholders). No prices, stock or names changed. | Step 3 (the functions carry a copy) and step 5 (the store carries a copy) |
+| `data/catalog_jsonlines.json` | Rebuilt from products.json, so its image links changed | Step 7 (search index) |
+| `data/popular_searches.json` | New: the keyword list | Step 5 |
+| `data/photos.json`, `data/PHOTO_CREDITS.md` | New: photo list and credits | Step 5 (page photos); the credits file is just a record |
+
+The data in the repo is never read from GitHub directly: each step copies it into the part it updates.
+
 ### What this means on Google Cloud
 
 | Part | Changed? | What you do |
@@ -52,7 +63,7 @@ The full detail is in `docs/CHANGES_2026-12.md`.
 | Tool functions (4) | Yes: kit options, photos in the catalog they carry | Redeploy (step 3) |
 | Agent instructions (playbook) | Yes | Paste the new text (step 4) |
 | Agent tools (OpenAPI and function tools) | No | Nothing |
-| Agent Search data store | Only the image links in it | Optional re-import (step 7) |
+| Agent Search data store | Only the image links in it | Re-import (step 7), so it matches the new data |
 | Store and chat (`shop` on Cloud Run) | New, replaces Messenger | Deploy (step 5) |
 | Messenger widget | Retired | Remove it (step 6) |
 | Service account, roles, APIs | No | Nothing (`shop` runs as `re-assistant-sa`, which already has `roles/dialogflow.client`) |
@@ -122,8 +133,8 @@ ACCESS_CODE=pick-a-code bash scripts/deploy_shop.sh
 1. Remove the `<df-messenger ...>` snippet from the page where you embedded it.
 2. Optional: Console -> your agent -> **Integrations** -> **Conversational Messenger** -> turn it off, so the old widget can't be used.
 
-### Step 7. Optional: refresh the search index
-The search index only returns product ids; the photos come from the catalog inside the functions (step 3). So this is only to keep the index tidy:
+### Step 7. Refresh the search index (recommended)
+Do this so the search index holds the same data as everything else. (Search works even if you skip it: the index only returns product ids, and the photos come from the catalog inside the functions.)
 ```bash
 gcloud storage cp data/catalog_jsonlines.json gs://$BUCKET/
 ```
